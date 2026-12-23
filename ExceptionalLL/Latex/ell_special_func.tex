@@ -1,0 +1,258 @@
+In \autoref{sec:app:overview_ell_gf}, we give a brief overview of the technical results that were skipped during the evaluation of the \gls{gf} of the \gls{ell} in \autoref{sec:gf}.
+In \autoref{sec:app:detailed_ell_gf}, we then derive these results in more detail.
+\subsection{Overview of the results}\label{sec:app:overview_ell_gf}
+Computing correlators can then be done directly on the operator level and we define $\tilde{\Phi}(y) = \bra*{\varphi_\R(y) \varphi_\R(0)}_0$.
+Dropping the label $\ell=\R$ for notational convenience, this evaluates to
+\begin{align*}
+\sum_{q,q'>0} &\frac{1}{\sqrt{n_qn_{q'}}} \powe{-\alpha \frac{q+q'}{2} } \bra*{\kla*{\powe{-qy} b_q + \powe{qy} b_q^\dagger} \kla*{b_{q'} + b_{q'}^\dagger}}_0 \\
+&= \sum_{q>0} \frac{1}{n_q} \powe{-\alpha q} \klb*{\frac{2\cosh(qy)}{\powe{\beta vq} - 1} + \powe{-qy}}.
+\end{align*}
+where $y=v\tau+\i x$.
+Expanding the hyperbolic cosine and the Bose function yields \footnote{$\sum_{n\ge 1} \frac{1}{n} x^n = -\log\kla*{1 - x}$ for $|x|<1$}
+\begin{align*}
+\sum_{n_q\ge 1} &\frac{1}{n_q} \powe{- \frac{2\pi}{L} n_q(\alpha + y)} + \sum_{s=\pm 1} \sum_{m\ge 1} \sum_{n_q\ge 1} \frac{1}{n_q} \powe{-\frac{2\pi}{L} n_q (\alpha + \beta vm + sy)} \\
+&= \bsplit{&-\log\klb*{1 - \powe{-\frac{2\pi}{L}(\alpha + y)}} \\
+&- \sum_{s=\pm 1} \sum_{m\ge 1} \log\klb*{1 - \powe{-\frac{2\pi}{L} (\alpha + \beta vm + sy)}}.}
+\end{align*}
+In the thermodynamic limit, this result is plagued by an \gls{ir} divergence, so we instead consider the regularized expression $\Phi(z) = \tilde{\Phi}(z) - \tilde{\Phi}(0)$,  which gives
+\begin{align*}
+-\log\klb*{1 + \frac{z}{w}} - \sum_{m\ge 1} \log \klb*{1 - \kla[\Big]{\frac{z}{w + \pi m}}^2}
+\end{align*}
+where $z=\frac{\pi}{\beta v} y$ ($z_+$ in \autoref{sec:gf}).
+Utilizing the product representation of the Gamma function one can readily verify that $\prod_{m\ge 1} \kla*{1 - \frac{x^2}{(a+m)^2}} = \frac{\Gamma(1+a)^2}{\Gamma(1+a+x)\Gamma(1+a-x)}$, which yields the expression stated in \autoref{sec:gf}.
+
+For the calculation of the single-particle \gls{gf} of the \gls{ell}, we define the set of special functions
+\begin{align*}
+J_{b,N}(k,\omega) &= \powe{-\i \frac{\pi}{2}N} \sin(\pi b) I_b\kla*{\omega+k} I_{b+N}\kla*{\omega-k} \numberthis \label{eqn:app:J_bN_function},
+\end{align*}
+%N=2; n = 1; om = 1j * (2*n + (N % 2)); k=0.43; L=5; b=0.3
+%def i_b(z, b):
+%    return 2**(b-1)*_gamma_real(1-b)*_gamma_rel(b/2-1j*z, 1-b/2-1j*z)
+%print(c_quad(lambda tau: np.exp(om*tau) * c_quad(lambda x: np.exp(-1j*k*x) / np.sin(tau+1j*x)**(b+N) / np.sin(tau-1j*x)**b,-L, L)[0], 0, np.pi))
+%print(np.sin(np.pi*b)*np.exp(-1j*np.pi/2*N)*i_b((om+k)/4, b)*i_b((om-k)/4, b+N))
+%print(_j_bn(k, om, b, N))
+where $I_b(z) = 2^{b-1}\Gamma(1-b) \frac{\Gamma\kla*{\frac{b}{2} - \i \frac{z}{4}}}{\Gamma\kla*{1 - \frac{b}{2} - \i \frac{z}{4}}}$.
+One can show that at $\omega=\i 2n$ (for $N$ even) and at $\omega=\i (2n+1)$ (for $N$ odd), these functions admit the integral representation (see \appref{sec:app:detailed_ell_gf})
+\begin{align*}
+\intx{0}{\pi}{\intr{\powe{\omega \tau - \i k x} \csc\kla*{z_+}^{b+N} \csc\kla*{z_-}^b }{x} }{\tau},
+\end{align*}
+where $z_\pm = \tau \pm \i x$ and $n\in\mathbb{Z}$.
+Thus, $J_{b,1}$ corresponds to the \gls{ft} of the free \gls{gf}.
+At first order \acrlong{pt}, we encounter the integral
+\begin{align*}
+\sum_{s_a=\pm 1} \int_{0}^{\pi}\int_\mathbb{R} \powe{\omega\tau - \i kx} \csc(z_+)^{b+1} \csc(z_-)^b \cot(z_s + \i s_aa)
+\end{align*}
+with $\omega=\i (2n+1)$.
+The solution is given by (see \appref{sec:app:detailed_ell_gf})
+\begin{align*}
+S_{b,1,s}(k,\omega,a)&=\frac{2}{\sinh(a)} \sum_{m\in\mathbb{Z}} \klc[\bigg]{P_{1} + \sum_{l\ge 0} \sum_{\ell=\pm 1} C_\ell P_{2}},
+\end{align*}
+where, with $\delta\equiv \delta_{s,-1}$ and $k_l = k + 2\i\ell (2l + m + b - \ell\delta)$,
+\begin{align*}
+P_{1} &= \bsplit{&J_{b-\delta, 2\delta}(k -2\i ms + s\omega, 2\i m) \\
+&\quad\times \powe{-\i (\omega + 2m)a \sgn(2m - \Im \omega)},}\\
+P_{2} &=  \frac{\powe{\i k_l a \sgn(\Im k_l)}}{k_l + s \omega - 2\i ms},\\
+C_\ell &= \bsplit{&-\i \sin(\pi b) 4^b \frac{\Gamma(1-b+\delta)}{\Gamma(b+\delta)} \\
+&\quad\times \frac{\Gamma(b+l+m)}{\Gamma(1-\ell\delta + l + m)} \frac{\Gamma(b-\ell\delta + l)}{l!}.}
+\end{align*}
+\subsection{Detailed derivations}\label{sec:app:detailed_ell_gf}
+\paragraph*{Derivation of $J_{b,N}(k,\omega)$.}
+In the following, one should think of the function $J_{b,N}$ as being defined by the integral representation; the goal is to show that this reduces to \autoref{eqn:app:J_bN_function}.
+It is sufficient to solve the integral for a single $N$, because one can then recursively obtain the general result.
+To illustrate the idea behind this recursion, consider $N$ to be odd and note that $J_{b,N-1}(k,\i 2n)$ equals
+\begin{align*}
+&\intx{0}{\pi}{\intr{\powe{\i 2n\tau - \i kx} \csc(z_+)^{b+N-1} \csc(z_-)^b}{x} }{\tau}\\
+& \quad = \int_{0}{\pi} \int_{\mathbb{R}} \powe{\i 2n\tau - \i kx} \csc(z_+)^{b+N} \csc(z_-)^b \frac{\powe{\i \tau - x} - \powe{-\i\tau + x}}{2\i}\\
+& \quad = \frac{1}{2\i} J_{b,N}(k-\i, \i 2n + \i) - \frac{1}{2\i} J_{b,N}(k+\i, \i 2n - \i).
+\end{align*}
+Of course a similar relation holds for $N$ even, as well as different frequency arguments.
+In the spirit of an inductive argument, we assume that \autoref{eqn:app:J_bN_function} holds for $N$ and insert it to get
+\begin{align*}
+J_{b,N-1}(k,\i 2n) &= \bsplit{&\pi \powe{\i \frac{\pi}{2}(N-1)} 2^{b-1+(N-1)} \frac{I_b\kla*{\i 2n + k}}{\Gamma(b+N)} \\
+&\times\klc*{f_+\kla*{\frac{\i 2n - k}{4}} - f_-\kla*{\frac{\i 2n - k}{4}} },}
+\end{align*}
+%from scipy.special import gamma
+%n=3; k=0.351; omega=2j*5; b=0.536
+%i_b=lambda z,b: 2**(b-1) * gamma(1-b)*gamma(b/2-1j*z/4)/gamma(1-b/2-1j*z/4)
+%z=(omega-k)/4
+%fp = gamma((b+n-1)/2-1j*z+1)/gamma(1-(b+n-1)/2-1j*z)
+%fm = gamma((b+n-1)/2-1j*z)/gamma(1-(b+n-1)/2-1j*z-1)
+%print(gf._j_bn(k,omega,b,n-1))
+%print((gf._j_bn(k-1j,omega+1j,b,n) - gf._j_bn(k+1j,omega-1j,b,n))/2j)
+%print(np.pi*np.exp(1j*np.pi/2*(n-1))*2**(b-1+n-1) * i_b(omega+k,b) / gamma(b+n) * (fp - fm))
+%print(np.pi*np.exp(1j*np.pi/2*(n-1))*2**(b-1+n-1) * (b+n-1)/gamma(b+n) * i_b(omega+k,b) * gamma((b+n-1)/2 - 1j*z)/gamma(1-(b+n-1)/2 - 1j*z))
+where $f_\pm(z) = \Gamma\kla*{\frac{b+N}{2} - \i z \pm  \frac{1}{2}} / \Gamma\kla*{1-\frac{b+N}{2} - \i z \pm \frac{1}{2}}$.
+Using the recursive property of the Gamma function, $\Gamma(z+1)=z\Gamma(z)$, these can be rewritten as
+\begin{align*}
+f_+(z) &= \frac{\Gamma\kla*{\frac{b+N-1}{2} - \i z + 1} }{\Gamma\kla*{1-\frac{b+N-1}{2} - \i z}} \\
+&= \frac{\Gamma\kla*{\frac{b+N-1}{2} - \i z} }{\Gamma\kla*{1-\frac{b+N-1}{2} - \i z}} \kla*{\frac{b+N-1}{2} - \i z},\\
+f_-(z) &= \frac{\Gamma\kla*{\frac{b+N-1}{2} - \i z} }{\Gamma\kla*{1-\frac{b+N-1}{2} - \i z - 1}} \\
+&= \frac{\Gamma\kla*{\frac{b+N-1}{2} - \i z} }{\Gamma\kla*{1-\frac{b+N-1}{2} - \i z}} \kla*{-\frac{b+N-1}{2} - \i z}.
+\end{align*}
+Plugging this into our previous result yields
+\begin{align*}
+J_{b,N-1}(k,\i 2n) &= \bsplit{&\pi \powe{\i \frac{\pi}{2}(N-1)} 2^{b-1+(N-1)} \frac{b+N-1}{\Gamma(b+N)} \\
+&\times I_b\kla*{\i 2n + k} \frac{\Gamma\kla*{\frac{b+N-1}{2} - \i \frac{\i 2n - k}{4}} }{\Gamma\kla*{1-\frac{b+N-1}{2} - \i \frac{\i 2n - k}{4}}},}
+\end{align*}
+which corresponds to \autoref{eqn:app:J_bN_function}.
+Similarly, one can verify that the relation also holds for $N\rightarrow N+1$, and of course the case of even $N$ is analogous too.
+
+Now all that is left to do is to solve the integral for some $N$.
+While a direct calculation for $N=0$ might be doable due to the additional symmetry of the integral, there exists a more elegant approach for the case of $N=1$.
+Since this is equivalent to the \gls{ft} of \autoref{eqn:gf_order0_matsubara_real_space}, it must correspond to the retarded \gls{gf} of an interacting \gls{ll} (whose \gls{ft} turns out to be much easier to compute).
+Similar to the calculation for the Matsubara \gls{gf}, we define $\xi_\pm = \frac{\pi}{\beta v} \kla*{vt \pm x}$ and find that $\bra[\big]{\psi_\ell(\xi_+, \xi_-) \psi_{\ell'}^\dagger(0,0)}_0$ yields
+\begin{align*}
+&\frac{2\delta_{\ell,\ell'}}{2\pi\alpha} \prod_{s=\pm 1} \powe{-\frac{1}{4} \klb*{-K - \frac{1}{K} + 2\ell s} \Phi(\xi_s)} \\
+&\quad = \frac{2\delta_{\ell,\ell'}}{2\pi\alpha} \prod_{s=\pm 1} \klb*{-\i w \csch(\xi_s)}^{M+\delta_{-\ell,s}} \\
+&\quad \asymeq{\alpha\rightarrow 0} \frac{\delta_{\ell,\ell'} w^{2M}}{\beta v\i} \powe{-\i\pi M} \csch(\xi_{-\ell})^{M+1} \csch(\xi_{\ell})^M.
+\end{align*}
+The retarded \gls{gf} also contains a similar term from the anti-commutator, which we can obtain from the above by substituting $\xi_\pm \rightarrow - \xi_\pm$.
+This replacement has a rather subtle consequence that originates from the fractional exponentiation of real numbers:
+In our case, this leads to the phase factors
+\begin{align*}
+&\sinh(-\xi_{-\ell})^{M+1} \sinh(-\xi_{\ell})^M \\
+&\quad = \powe{\i\pi (M+1) \sgn(\xi_{-\ell})} \sinh(\xi_{-\ell})^{M+1} \powe{\i\pi M \sgn(\xi_{\ell})} \sinh(\xi_{\ell})^M,
+\end{align*}
+%t=1.0; x=-1.5; xi_p = t + x; xi_m = t - x
+%sinh_pp = np.sinh(xi_p + 0j); sinh_mp = np.sinh(xi_m + 0j)
+%sinh_pm = np.sinh(-xi_p + 0j); sinh_mm = np.sinh(-xi_m + 0j)
+%print(sinh_pp**(b+1) * sinh_mp**b, sinh_pm**(b+1) * sinh_mm**b)
+%print(sinh_pp * sinh_pp**b * sinh_mp**b, sinh_pm * sinh_pm**b * sinh_mm**b)
+%print(sinh_pp * (sinh_pp * sinh_mp)**b, sinh_pm * (sinh_pm * sinh_mm)**b)
+%#essentially boils down to this :: 
+%y=-0.5; print(np.sinh(-y+0j)**b, np.sinh(y+0j)**b * np.exp(1j*np.pi*b*np.sign(y)))
+and hence a global minus sign if $\xi_+\xi_- < 0$.
+Combining the two terms is thus equivalent to multiplication by an additional factor of the form
+\begin{align*}
+&1 + \powe{\i\pi (M+1) \sgn(\xi_{-\ell}) + \i\pi M \sgn(\xi_{\ell})} \\
+&\quad = \Theta(\xi_+\xi_-) \klc*{1 - \powe{\i 2\pi M \sgn(\xi_{-\ell}) }} = -\powe{\i \pi M} 2\i\sin(\pi M)
+\end{align*}
+for $\xi_\ell\ge 0$.
+The latter is a valid assumption, because the retarded \gls{gf} contains a factor of $\Theta(t) = \Theta(\xi_++\xi_-)$, and thus $G^\ret_{0,\ell,\ell'}(\xi_+, \xi_-) = -\i\Theta(t) \bra[\big]{\klc[\big]{\psi_\ell(\xi_+, \xi_-), \psi_{\ell'}^\dagger(0)}}_0$ evaluates to (only $\ell=\ell'$ is non-zero)
+\begin{align*}
+\i\Theta(t) \Theta(\xi_+\xi_-) \frac{w^{2M}}{\beta v} 2\sin(\pi M) \csch(\xi_{-\ell})^{M+1} \csch(\xi_{\ell})^M,
+\end{align*}
+where $\Theta(t) \equiv \Theta(\xi_+ + \xi_-)$.
+The two-dimensional \gls{ft} can also be rewritten in terms of the light-cone variables $\xi_\pm$, i.e. $G^\ret_{0,\ell,\ell}(k,\omega) = \intr{ \intr{\powe{\i \omega t - \i kx} G^\ret_{0,\ell,\ell}(x,t)}{x} }{t}$ becomes
+\begin{align*}
+\frac{\beta^2}{2v\pi^2} \int_{0}^{\infty} \int_{0}^{\infty} \powe{\i\omega \frac{\beta}{2\pi} (\xi_+ + \xi_-) - \i k \frac{\beta v}{2\pi} (\xi_+ - \xi_-)} G^\ret_{0,\ell,\ell}(\xi_+, \xi_-) .
+\end{align*}
+This is valid, because the Heaviside function $\Theta(t)$ limits the integration region to $t\ge 0$, which corresponds to $\xi_\pm \ge 0$.
+With $k_\pm = \frac{\beta}{\pi} (\omega \pm vk)$, inserting our expression for the retarded \gls{gf} and using $\intx{0}{\infty}{\powe{\i zx/2} \csch(x)^b }{x} = I_b(z)$ finally yields
+\begin{align*}
+G^\ret_{0,\ell,\ell}(k,\omega) &= \frac{\i\beta^2}{2v\pi^2} \frac{w^{2M}}{\beta v} 2\sin(\pi M) I_M(k_{-\ell}) I_{M+1}(k_{\ell}).
+\end{align*}
+The idea at this point is to realize that, if the analytic continuation $\i\omega_n\rightarrow \omega + \i \eta$ is possible for the result of the \gls{ft} of \autoref{eqn:gf_order0_matsubara_real_space}, it must be identical to the above.
+More explicitly, rescaling the integration variables gives
+\begin{align*}
+&G^\M_{0,\ell,\ell}(k,\i\omega_n^\F) = \intx{0}{\beta}{\intr{\powe{\i\omega_n^\F\tau - \i kx} G^\M_{0,\ell,\ell}(x,\tau)}{x} }{\tau} = \\
+&\frac{-w^{2M}}{2\beta v} \frac{\beta^2}{v\pi^2} \int_{0}^{\pi}\int_{\mathbb{R}} \powe{\i \omega_n^\F \frac{\beta }{\pi} \tau + \i k \ell \frac{\beta v}{\pi} x} \csc\kla*{z_+}^{M+1} \csc\kla*{z_-}^M.
+\end{align*}
+This is consistent with our result for the retarded \gls{gf} if, and only if,
+\begin{align*}
+&\intx{0}{\pi}{\intr{\powe{\i (2n+1) \tau - \i k x} \csc\kla*{\tau + \i x}^{M+1} \csc\kla*{\tau - \i x}^M }{x} }{\tau} \\
+&\quad = -\i \sin(\pi M) I_M\kla*{\i(2n+1) + k} I_{M+1}\kla*{\i(2n+1) - k},
+\end{align*}
+which is clearly equivalent to \autoref{eqn:app:J_bN_function} for $N=1$.
+%k=0.85; n=3; om=1j*(2*n+1); b=0.3
+%mybeta = lambda x,y: special.gamma(x) * special.gamma(y) / special.gamma(x+y)
+%i_m = lambda z, b: 2**(b-1) * mybeta(1 - b, b/2 - 1j*z)
+%print(c_quad(lambda tau: np.exp(1j*(2*n+1)*tau)* c_quad(lambda x: np.exp(-1j*k*x) / np.sin(tau+1j*x)**(b+1) / np.sin(tau-1j*x)**b,-4, 4)[0], 0, np.pi))
+%print(-1j*np.sin(np.pi*b) * i_m((om+k)/4, b) * i_m((om-k)/4, b+1))
+\paragraph*{Derivation of $S_{b,1,s}(k,\omega,a)$.}
+The integral representation only holds $\omega = \i w_n$, where $w_n = 2n+1$.
+Since we already know the \gls{ft} without the extra cotangent, it would be natural to split off this factor via the \gls{ct}.
+We choose to split off an additional cosecant factor as well, because this later makes the convolution in momentum space more symmetric.
+This is made possible by the remarkable identity
+\begin{align*}
+T &= \sum_{s_a=\pm 1} \intx{0}{\pi}{\intr{\powe{\i w_n \tau - \i kx} \csc(z_+) \cot(z_+ + \i s_aa)}{x} }{\tau}\\
+&= \frac{4\pi}{\i w_n + k} \frac{\sin(ka)}{\sinh(a)}.
+\end{align*}
+%om=1j*(2*2+1); k=-0.43; b=0.3; a=1.223; s=1; L=5
+%print(c_quad(lambda tau: np.exp(om*tau) * c_quad(lambda x: np.exp(-1j*k*x)*(1 / np.tan(tau+1j*s*(x+a)) + 1/ np.tan(tau+1j*s*(x-a))) / np.sin(tau+1j*x), -L, L)[0], 0, np.pi))
+%print(4*np.pi*np.sin(k*a)/np.sinh(a)/(om+k))
+We only consider the case $n\ge 0$ here.
+Reading the complex substitution $z=\powe{\i 2\tau}$ backwards, the $\tau$-integration turns into a contour integral around the unit disk,
+\begin{align*}
+T&= \sum_{s_a=\pm 1} \oint_{|z|=1} \intr{ z^n\powe{- \i kx} \frac{\powe{x}}{z - \powe{2x}} \i \frac{z + \powe{2(x+s_aa)}}{z - \powe{2(x+s_aa)}} }{x} \,\d z.
+\end{align*}
+The contribution from the first pole at $z=\powe{2x}$ vanishes upon summation over $s_a$, since
+\begin{align*}
+\sum_{s_a=\pm 1} &2\pi\i \intx{-\infty}{0}{\powe{(w_n-\i k)x} \i \frac{1 + \powe{2s_aa}}{1 - \powe{2s_aa}}}{x} \\
+&= \sum_{s_a=\pm 1} \frac{2\pi \coth(s_aa)}{w_n -\i k} = 0.
+\end{align*}
+For the second pole at $z=\powe{2(x+s_aa)}$, we instead obtain
+\begin{align*}
+\sum_{s_a=\pm 1} &2\pi\i \intx{-\infty}{-s_aa}{\powe{(w_n-\i k)x} \i\csch(s_aa) \powe{s_aaw_n}}{x} \\
+&= \frac{2\pi}{\i w_n + k} \sum (-\i) \frac{s_a\powe{s_aaw_n}}{\sinh(a)} \powe{-s_aa(w_n-\i k)} \\
+&= \frac{4\pi}{\i w_n + k} \frac{\sin(ka)}{\sinh(a)}.
+\end{align*}
+Combined with the \gls{ft} of the remaining cosecant-product and $\delta \equiv \delta_{s,-1}$, the \gls{ct} now gives
+\begin{align*}
+S_{b,1,s} &= \frac{1}{2\pi^2} \sum_{m\in\mathbb{Z}} \bsplit{\intr{ &J_{b - \delta, 2\delta}(k-k', 2\i m)\\
+&\times \frac{4\pi}{s\i w_{n-m} + k'} \frac{\sin(k'a)}{\sinh(a)}}{k'}.}
+\end{align*}
+The integrand only contains simple poles, albeit infinitely many.
+Thus a cumbersome, but conceptually straight-forward solution via the residue theorem is possible.
+Alternatively, one could perform the Matsubara sum first, but the result seems to perform quite a bit worse with respect to the rate of convergence.
+
+For the oscillatory factor $\powe{\i k'a}$, the contour has to be closed in the upper half of the complex plane to ensure that the integral along the arc vanishes as the radius tends to infinity.
+Similarly, for $\powe{-\i k'a}$ we have to close it in the lower half and include an extra minus sign due to the changed orientation.
+As before, we consider the poles separately, starting with the simple one at $k'=-s\i w_{n-m}$.
+Its residue is
+\begin{align*}
+\frac{1}{2\i} \powe{sw_{n-m} a} J_{b-\delta, 2\delta}(k+s\i w_{n-m}, 2\i m) \Theta\kla*{- s\Im \i w_{n-m}} 
+\end{align*}
+for $\powe{\i k'a}$, and for $\powe{-\i k'a}$ it is
+\begin{align*}
+\frac{-1}{2\i} \powe{-sw_{n-m} a} J_{b-\delta, 2\delta}(k+s\i w_{n-m}, 2\i m) \Theta\kla*{s\Im \i w_{n-m}} .
+\end{align*}
+Combining both contributions then yields the first part of our result,
+\begin{align*}
+\frac{2}{\sinh(a)} \sum_{m\in\mathbb{Z}} \bsplit{&J_{b-\delta, 2\delta}(k+s\i w_{n-m}, 2\i m) \\
+&\times \powe{w_{n-m} a \sgn(-\Im \i w_{n-m})}.}
+\end{align*}
+In order to deal with the other poles, we start by writing
+\begin{align*}
+J_{b,N}(k,\omega) &= C_{b,N} \prod_{\ell=\pm 1} \frac{\Gamma\kla[\big]{\frac{b_\ell}{2} - \i k_\ell}}{\Gamma\kla[\big]{1 - \frac{b_\ell}{2} - \i k_\ell}},
+\end{align*}
+where $k_\ell = \frac{\omega + \ell k}{4}$, $C_{b,N} = \pi \i^N 2^{2b-2+N} \frac{\Gamma(1-b)}{\Gamma(b+N)}$ and $b_\ell = b + \frac{1 - \ell}{2}N$.
+The poles correspond to the zeros of the argument of the Gamma functions in the numerator, and are thus located at $-l = \frac{b_\ell}{2} - \i k_\ell$, or equivalently,
+\begin{align*}
+k_l &= -2\i\ell (2l + b_\ell) - \ell\omega,
+\end{align*}
+where $l\ge 0$.
+Using $\eta \Gamma(-l+\eta) \rightarrow \frac{(-1)^l}{l!}$, the residue of $J_{b,N}$ at these poles, i.e. $\Res[J_{b,N}](k_l)$, becomes
+\begin{align*}
+C_{b,N} &\lim_{\eta\rightarrow 0} \eta \frac{\Gamma\kla[\big]{\frac{b_{\ell}}{2} - \i \frac{\omega + \ell (k_l + \eta)}{4}}}{\Gamma\kla[\big]{1 - \frac{b_{\ell}}{2} - \i \frac{\omega + \ell k_l}{4}}} \frac{\Gamma\kla[\big]{\frac{b_{-\ell}}{2} - \i \frac{\omega - \ell k_l}{4}}}{\Gamma\kla[\big]{1 - \frac{b_{-\ell}}{2} - \i \frac{\omega - \ell k_l}{4}}}\\
+&= C_{b,N} \frac{(-1)^l}{l!} \frac{-4\i \ell}{\Gamma\kla{1 - b_\ell - l}} \frac{\Gamma\kla[\big]{b + \frac{N}{2} + l -\i \frac{\omega}{2}}}{\Gamma\kla[\big]{1 - \ell \frac{N}{2} + l -\i \frac{\omega}{2}}}.
+\end{align*}
+%\frac{b_{-\ell}}{2} - \i \frac{\omega - \ell [-2\i\ell (2l+b_\ell) - \ell\omega]}{4} = \frac{b_{-\ell} + b_\ell}{2} + l -\i \frac{\omega}{2}
+In our case, $\omega=2\i m$, and due to the argument being $k-k'$ rather than $k'$, the poles are at $k_l = k + 2\i\ell (2l+m+b_\ell)$ with $b_\ell = b - \delta + \frac{1-\ell}{2} 2\delta = b - \delta \ell$.
+The contribution from these poles is thus given by
+\begin{align*}
+\frac{2}{\sinh(a)} \sum_{m\in\mathbb{Z}} \sum_{l\ge 0} \sum_{\ell=\pm 1} \bsplit{&\frac{(-1)^l}{l!} \frac{-4\i\ell C_{b - \delta,2\delta} }{\Gamma(1-b + \delta_{s,-1}\ell - l)} \\
+&\times \frac{\Gamma\kla*{b + l +m}}{\Gamma\kla*{1 - \delta \ell + l +m}} \frac{\powe{\i k_l a \sgn(\Im k_l)}}{k_l + s\i w_{n-m}}.}
+\end{align*}
+%om=1j*(2*2+1); k=0.43; b=0.3; a=1.223; s=-1; L=5; mmax=100
+%print(tlk.c_quad(lambda tau: np.exp(om*tau) * tlk.c_quad(lambda x: np.exp(-1j*k*x)*(1 / np.tan(tau+1j*s*(x+a)) + 1/ np.tan(tau+1j*s*(x-a))) / np.sin(tau+1j*x)**(1+b) / np.sin(tau-1j*x)**b, -L, L)[0], 0, np.pi))
+%print(gf.s_b1s(k, om, b, a, s, mmax=mmax, lmax=mmax))
+%@njit(fastmath=True, error_model="numpy")
+%def s_b1s(k, omega, b=0.3, a=1.0, s=1, mmax=9, lmax=5):
+%    """Integral e^(i_omega_n tau - I k x) csc b+1 csc b sum cot(tau + I sx + I s_a a)"""
+%    sm1 = (s == -1)     # s is minus 1 --> some parameters change
+%    coeff = -1j * 4**b * _gamma_real(1-b + sm1) / _gamma_real(b + sm1) * np.sin(np.pi* b)
+%    res = 0
+%    for m in range(-mmax, mmax+1):
+%        res += (_j_bn(k+s*(omega-2j*m), 2j*m, b - sm1, 1-s)
+%                * np.exp((-1j*omega - 2*m) * a * np.sign(2*m - omega.imag)))
+%        for ell in [+1,-1]:
+%            for l in range(lmax+1):
+%                kl = k + 2j*ell * (2*l+m+b-sm1*ell)
+%                ratio = _gamma_rel(b+l+m, 1-sm1*ell + l + m + 1e-14) * _gamma_rel(b-sm1*ell + l, 1+l)
+%                res += ratio * coeff* np.exp(1j*kl*a*np.sign(kl.imag)) / (kl + s*(omega - 2j*m))*ell
+%    return res * 2/np.sinh(a)
+Performing the analytic continuation $\i (2n+1)\rightarrow \omega + \i \eta$ finally yields the result stated in \appref{sec:app:overview_ell_gf}.
+
+As a final remark, the complexity of the integrand makes a closed solution unlikely, so some series representation is probably unavoidable (although there may exist various different forms).
+The main difficulty lies in the shift of the cotangent argument, hence the integral is not analytic at $a=0$, and it is to be expected that small values of $a$ are harder to resolve.

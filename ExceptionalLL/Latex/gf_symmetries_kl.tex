@@ -1,0 +1,85 @@
+The \nameKallen--Lehmann representation of the \gls{gf} can be written in terms of eigenvectors $\klc*{\Ket{E_{\mu}}}$ of the full Hamiltonian $H$,
+\begin{align}
+G_{j,l}(z) = \sum_{\mu,\nu} f_{\mu,\nu}(z) \brc{E_\mu }{c_j}{E_\nu }\brc{E_\nu }{c_l^\dagger}{E_\mu }, \label{eqn:app:kaellen_lehmann}
+\end{align}
+where the weights $f_{\mu,\nu}(z) = \frac{1}{Z} \frac{\powe{-\beta E_\mu} + \powe{-\beta E_\nu }}{z + E_\mu - E_\nu}$ have the symmetry $f_{\nu,\mu}(z) = -f_{\mu,\nu}(-z)$.
+In general, complex conjugation $\K$ leads to 
+\begin{align*}
+G_{j,l}(z)^\ast &= \sum_{\mu,\nu} f_{\mu,\nu}(z^\ast) \brc{E_\nu }{c_j^\dagger}{E_\mu }\brc{E_\mu }{c_l}{E_\nu } = G_{l,j}(z^\ast),
+\end{align*}
+which in matrix notation reads $G(z)^\ast = G(z^\ast)^\transpose$, or
+\begin{align}
+G(z)^\dagger = G(z^\ast). \label{eqn:app:G_dagger_G_star}
+\end{align}
+
+\subsection{Time-Reversal Symmetry}\label{sec:app:trs}
+Under \gls{trs}, fermionic operators transform as
+\begin{align*}
+\T c_j\T^{-1} &= \kla*{U_T}_{jj'}c_{j'} \quad \text{and} \quad \T c_j^\dagger\T^{-1} = \kla*{U_T^\ast}_{jj'}c_{j'}^\dagger,
+\end{align*}
+where repeated indices are implicitly summed over \cite{NHT_Classification_Chiu_2016}.
+If the Hamiltonian is invariant under time-reversal, i.e. $\T H \T^{-1} = H$, the application of $\T$ to an eigenstate yields a (possibly different) eigenstate with the same energy: $\T \Ket{E_\nu} =: \Ket{\bar E_\nu}$.
+Since $\T$ is anti-unitary, we have $\T=\U_T\K$ where $\U_T$ denotes the unitary part.
+Anti-unitarity by definition implies $\brb{\T x}{\T y}  = \brb{x}{y}^\ast$ and thus $\brb{x}{\T^{-1} y}  = \brb{\T^{-1} \T x}{\T^{-1} y} = \brb{\T x}{y}^\ast$. For any two eigenstates of a \gls{trs}-invariant Hamiltonian, it follows that $\brc{E_\mu }{\T^{-1} A \T}{E_\nu }= \brc{\T E_\mu }{A}{ \T E_\nu }^\ast = \brc{\bar E_\mu }{A}{ \bar E_\nu }^\ast$ for any operator $A$. 
+If the Hamiltonian is invariant under time-reversal, we can then rewrite \autoref{eqn:app:kaellen_lehmann} as
+\allowdisplaybreaks
+\begin{align*}
+G_{j,l}(z) &= f_{\mu,\nu}(z)\brc{E_\mu }{\T^{-1} \T c_j \T^{-1} \T }{E_\nu }\\
+&\hspace{1.53cm}\times\brc{E_\nu }{\T^{-1} \T  c_l^\dagger \T^{-1} \T }{E_\mu }\\
+&= f_{\mu,\nu}(z) \brc{E_\mu }{\T^{-1} \kla*{U_T}_{j,j'} c_{j'} \T }{E_\nu }\\
+&\hspace{1.53cm}\times \brc{E_\nu }{\T^{-1} \kla*{U_T^\ast}_{l,l'} c_{l'}^\dagger \T }{E_\mu }\\
+&= \kla*{U_T^\ast}_{j,j'} \kla*{U_T}_{l,l'} f_{\mu,\nu}(z)\\
+&\hspace{1.53cm}\times \brc{\bar E_\mu }{c_{j'}}{\bar E_\nu }^\ast \brc{\bar E_\nu }{c_{l'}^\dagger }{\bar E_\mu }^\ast\\
+&= \kla*{U_T^\ast}_{j,j'} \kla*{U_T}_{l,l'} G_{j',l'}(z^\ast)^\ast,
+\end{align*}
+which in matrix notation reads $G(z) = U_T^\ast G(z^\ast)^\ast U_T^\transpose$, or equivalently $G(z)^\transpose = U_T G(z) U_T^\dagger$.
+
+\subsection{Particle-Hole Symmetry}\label{sec:app:phs}
+\gls{phs} is a unitary symmetry under which fermionic operators transform as \cite{NHT_Classification_Chiu_2016}
+\begin{align*}
+\C c_j\C^{-1} &= \kla*{U_C^\ast}_{jj'}c_{j'}^\dagger \quad \text{and} \quad \C c_j^\dagger\C^{-1} = \kla*{U_C}_{jj'}c_{j'}.
+\end{align*}
+Assuming invariance of the Hamiltonian under \gls{phs} implies that $\C \Ket{E_\nu} =: \Ket{\bar E_\nu}$ is an eigenstate with the same energy, and the \gls{gf} becomes
+\begin{align*}
+G_{j,l}(z) &= f_{\mu,\nu}(z) \brc{E_\mu }{\C^{-1} \C c_j \C^{-1} \C }{E_\nu }\\
+&\hspace{1.53cm}\times \brc{E_\nu }{\C^{-1} \C c_l^\dagger \C^{-1} \C }{E_\mu }\\
+&= f_{\mu,\nu}(z) \brc{E_\mu }{\C^{-1} \kla*{U_C^\ast}_{j,j'} c_{j'}^\dagger \C }{E_\nu }\\
+&\hspace{1.53cm}\times\brc{E_\nu }{\C^{-1} \kla*{U_C}_{l,l'} c_{l'} \C }{E_\mu } \\
+&= \kla*{U_C^\ast}_{j,j'} \kla*{U_C}_{l,l'} \kla*{-f_{\nu,\mu}(-z)}\\
+&\hspace{1.53cm}\times \brc{\bar E_\mu }{c_{j'}^\dagger}{\bar E_\nu } \brc{\bar E_\nu }{c_{l'} }{\bar E_\mu }\\
+&= -\kla*{U_C^\ast}_{j,j'} \kla*{U_C}_{l,l'} G_{l',j'}(-z),
+\end{align*}
+which can be written as $G(z) = -U_C G(-z) U_C^\dagger$.
+
+\subsection{Chiral Symmetry}\label{sec:app:cs}
+Under \gls{cs}, the combination of \gls{trs} and \gls{phs}, fermionic operators transform as \cite{NHT_Classification_Chiu_2016}
+\begin{align*}
+\S c_j\S^{-1} &= \kla*{U^\ast_S}_{jj'}c_{j'}^\dagger \quad \text{and} \quad \S c_j^\dagger \S^{-1} = \kla*{U_S}_{jj'}c_{j'}.
+\end{align*}
+Since $\S = \T \C$ is also anti-unitary, we once again have $\S=\U_S \K$ with some unitary part $\U_S$.
+The unitary transformation matrix is related to the ones representing \gls{trs} and \gls{phs} via $U_S = U_C^\ast U_T$.
+The \gls{gf} thus satisfies
+\begin{align*}
+G_{j,l}(z) &= f_{\mu,\nu}(z) \brc{E_\mu }{\S^{-1} \S c_j \S^{-1} \S }{E_\nu }\\
+&\hspace{1.53cm}\times\brc{E_\nu }{\S^{-1} \S c_l^\dagger \S^{-1} \S }{E_\mu }\\
+&= f_{\mu,\nu}(z)\brc{E_\mu }{\S^{-1} \kla*{U_S^\ast}_{j,j'} c_{j'}^\dagger \S }{E_\nu }\\
+&\hspace{1.53cm}\times\brc{E_\nu }{\S^{-1} \kla*{U_S}_{l,l'} c_{l'} \S }{E_\mu }\\
+&= \kla*{U_S}_{j,j'} \kla*{U_S^\ast}_{l,l'} \kla*{-f_{\nu,\mu}(-z)}\\
+&\hspace{1.53cm}\times \brc{\bar E_\mu }{c_{j'}^\dagger}{\bar E_\nu }^\ast \brc{\bar E_\nu }{c_{l'} }{\bar E_\mu }^\ast \\
+&= -\kla*{U_S}_{j,j'} \kla*{U_S^\ast}_{l,l'} G_{l',j'}(-z^\ast)^\ast,
+\end{align*}
+which is equivalent to $G(z) = -U_S G(-z^\ast)^\dagger$ or, via \autoref{eqn:app:G_dagger_G_star}, $U_S^\dagger = -U_S G(-z) U_S^\dagger$.
+
+%\allowdisplaybreaks[0]
+\subsection{Summary}
+To summarize, assuming the respective symmetry, the \gls{gf} for general complex $z$ satisfies
+\begin{align}
+\text{\gls{trs}} \quad &: & G(z)^\transpose &= U_TG(z) U_T^\dagger, \\
+\text{\gls{phs}} \quad &: & G(z)^\transpose &= -U_CG(-z) U_C^\dagger,\\
+\text{\gls{cs}} \quad &: & G(z) &= -U_SG(-z) U_S^\dagger
+\end{align}
+or any equivalent forms obtained by inserting the symmetry-independent result from \autoref{eqn:app:G_dagger_G_star} (i.e. $G(z)^\dagger = G(z^\ast)$).
+At zero temperature, the same symmetry constraints have already been derived by \cite{GF_Symmetry_Gurarie_2011}. 
+The translation to the Matsubara \gls{gf} is trivial by replacing $z=\i\omega_n^\F$.
+For the real time \gls{gf}, \autoref{eqn:app:G_dagger_G_star} yields $G^\ret(\omega)^\dagger = G^\text{adv}(\omega)$.
+Then, \gls{cs} for the retarded \gls{gf} can be obtained by $z=\omega+\i\eta$, which gives $G^\ret(\omega) = -U_SG^\text{adv}(-\omega) U_S^\dagger = -U_S G^\ret(-\omega)^\dagger U_S^\dagger$.

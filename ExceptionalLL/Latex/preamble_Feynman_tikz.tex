@@ -1,0 +1,316 @@
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{decorations.markings}
+
+\tikzfeynmanset{ 
+arrow/.style={thick, shorten >=5pt,shorten <=5pt,->},
+photon/.style={decorate, decoration={snake}, style={thick}},
+electron/.style = {
+decoration={
+markings,
+mark=at position 0.5 with {\arrow[xshift=1mm]{Stealth[width=1mm,length=2mm]}}},
+postaction=decorate,
+style={thick}},
+electronNoMu/.style = {
+decoration={
+markings,
+mark=at position 0.5 with {\arrow[xshift=1mm]{Stealth[width=1mm,length=2mm]}}},
+postaction=decorate,
+style = {thick, dashed} }
+}
+
+
+\newcommand{\SSoOne}[1]{\begin{tikzpicture}[baseline={([yshift=-.5ex]current bounding box.center)}]
+	  \begin{scope}[scale=#1]
+\begin{feynman}
+	      \fill (0,0) circle (1pt) coordinate (lb);
+	      \fill (0,1) circle (1pt) coordinate (lt);
+	      \fill (1,0) circle (1pt) coordinate (rb);
+	      \fill (1,1) circle (1pt) coordinate (rt);	
+	      % edges
+	      \draw (lb) edge[fermion] node[below] {\tiny $(k - q, \i
+\omega_n - \i
+\nu^B_n$)} (rb);
+	      \draw (lt) edge[fermion,out= 45,in=135] node[above] {\tiny $(q + q', \i
+\nu_B + \i
+\nu_n'$)} (rt);
+	      \draw (rt) edge[fermion,out=-135,in=-45] node[below] {\tiny $(q', \i
+\nu_n'$)} (lt);
+	      \draw (lb) edge[photon] node[left] {\tiny $(q, \i
+\nu^B_n$)} (lt);
+	      \draw (rt) edge[photon] node[left] {\tiny $(q, \i
+\nu^B_n$)} (rb);	
+	      \node [left] at (lt) {$\sigma$};
+	       \node [left] at (lb) {$s_1$};
+      	      \node [right] at (rt) {$\sigma'$};
+                \node [right] at (rb) {$s_2$};
+\end{feynman}
+	  \end{scope}
+	\end{tikzpicture}}
+
+\newcommand{\SSoOneNoLabel}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (10pt) coordinate (a);
+\fill (5,0) circle (10pt) coordinate (b);
+\fill (10,0) circle (10pt) coordinate (c);
+\fill (15,0) circle (10pt) coordinate (d);
+%\node [left] at (a) {\footnotesize$s$};
+%\node [above] at (b) {\footnotesize$\sigma$};
+%\node [below] at (c) {\footnotesize$\sigma'$};
+%\node [right] at (d) {\footnotesize$s'$};
+\diagram* {
+(d) --[electron] (c),
+(c) --[electron] (b),
+(b) --[electron] (a),
+(d) --[photon, half left] (b),
+(c) -- [photon, half right] (a)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+\newcommand{\SSoTwoNoLabel}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (10pt) coordinate (a);
+\fill (0,5) circle (10pt) coordinate (b);
+\fill (5,5) circle (10pt) coordinate (c);
+\fill (5,0) circle (10pt) coordinate (d);
+%\node [left] at (a) {\footnotesize$s$};
+%\node [left] at (b) {\footnotesize$\sigma$};
+%\node [right] at (c) {\footnotesize$\sigma'$};
+%\node [right] at (d) {\footnotesize$s'$};
+\diagram* {
+(d) --[electron] (a),
+(d) --[photon] (c) -- [electron, half right] (b) -- [electron, half right] (c),
+(b) --[photon] (a)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+
+\newcommand{\GfreenoLabel}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (15pt) coordinate (a);
+\fill (10,0) circle (15pt) coordinate (b);
+%\node [left] at (a) {\footnotesize $s$};
+%\node [right] at (b) {\footnotesize $s'$};
+\diagram* {(b) --[electron] (a)};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+
+\newcommand{\GHTnoLabel}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (15pt) coordinate (a);
+\fill (10,0) circle (15pt) coordinate (b);
+\fill (10,10) circle (15pt) coordinate (c);
+\coordinate (d) at (10, 20);
+\fill (20,0) circle (10pt) coordinate (e);
+%\node [left] at (a) {\footnotesize $s$};
+%\node [below] at (b) {\footnotesize $\sigma$};
+%\node [above] at (c) {\footnotesize $\sigma'$};
+%\node [right] at (e) {\footnotesize $s'$};
+\diagram* {
+(e) --[electron]  (b) --[electron] (a) ,
+(c)-- [half right, out= -90, in=-90, style = thick] (d) -- [electron, half right, out= -90, in=-90] (c),
+b --[photon] (c)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+
+\newcommand{\GFocknoLabel}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (15pt) coordinate (a);
+\fill (10,0) circle (15pt) coordinate (b);
+\fill (20,0) circle (15pt) coordinate (c);
+\fill (30,0) circle (15pt) coordinate (d);
+%\node [left] at (a) {\footnotesize $s$};
+%\node [above] at (b) {\footnotesize $\sigma$};
+%\node [above] at (c) {\footnotesize $\sigma'$};
+%\node [right] at (d) {\footnotesize $s'$};
+\diagram* {
+(d) --[electron]  (c) --[electron] (b) --[electron] (a),
+(c) --[photon, half right] (b)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+
+\newcommand{\GfreeU}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (6pt) coordinate (a);
+\fill (10,0) circle (6pt) coordinate (b);
+\node [left] at (a) {\footnotesize $s$};
+\node [right] at (b) {\footnotesize $s'$};
+\diagram* {(b) --[electron, edge label= {\footnotesize $(k, \i
+ \omega_n)$}] (a)};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+
+\newcommand{\Gfree}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (6pt) coordinate (a);
+\fill (10,0) circle (6pt) coordinate (b);
+\node [left] at (a) {\footnotesize $s$};
+\node [right] at (b) {\footnotesize $s'$};
+\diagram* {(b) --[electronNoMu, edge label= {\footnotesize $(k, \i
+ \omega_n)$}] (a)};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+\newcommand{\Vint}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (6pt) coordinate (a);
+\fill (10,0) circle (6pt) coordinate (b);
+\node [left] at (a) {\footnotesize $s$};
+\node [right] at (b) {\footnotesize $s'$};
+\diagram* {(b) --[photon, edge label= {\footnotesize $(k, \i
+ \omega_n)$}] (a)};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+\newcommand{\SHTnoLabel}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (10pt) coordinate (a);
+\fill (0,5) circle (10pt) coordinate (b);
+\coordinate (c) at (0,8);
+%\node [left] at (a) {\footnotesize $s$};
+%\node [right] at (a) {\footnotesize $s'$};
+%\node [above] at (b) {\footnotesize $\sigma$};
+\diagram* {
+(a) --[photon]  (b) -- [half right, out= -90, in=-90] (c) -- [electron, half right, out= -90, in=-90] (b)};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+\newcommand{\SFnoLabel}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (10pt) coordinate (a);
+\fill (5,0) circle (10pt) coordinate (b);
+%\node [left] at (a) {\footnotesize $s$};
+%\node [right] at (b) {\footnotesize $s'$};
+\diagram* {
+(b) --[electron] (a) -- [photon, half left] (b)};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+
+
+\newcommand{\SSoOneLabelledOLD}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (4pt) coordinate (a);
+\fill (5,0) circle (4pt) coordinate (b);
+\fill (10,0) circle (4pt) coordinate (c);
+\fill (15,0) circle (4pt) coordinate (d);
+\node [left] at (a) {\footnotesize $s$};
+\node [above] at (b) {\footnotesize $s'$};
+\node [below] at (c) {\footnotesize $s$};
+\node [right] at (d) {\footnotesize $s'$};
+\diagram* {
+(d) --[electronNoMu, edge label= {\tiny $(q_1, \i
+ \nu_n)$}] (c),
+(c) --[electronNoMu, edge label= {\tiny $(q_2, \i
+ \nu_n')$}] (b),
+(b) --[electronNoMu, edge label= {\tiny $\substack{(k - q_1 + q_2, \\ \i
+ \omega_n - \i
+ \nu_n + \i
+ \nu_n')}$}] (a),
+(d) --[photon, half left, edge label'= {\tiny $(k-q_1)$}] (b),
+(c) -- [photon, half right,  edge label=  {\tiny $(q_1 - q_2)$}] (a)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\SSoOneLabelled}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (4pt) coordinate (a);
+\fill (3,0) circle (4pt) coordinate (b);
+\fill (6.3,0) circle (4pt) coordinate (c);
+\fill (9.2,0) circle (4pt) coordinate (d);
+\node [left] at (a) {\footnotesize $s$};
+\node [above] at (b) {\footnotesize $s'$};
+\node [below] at (c) {\footnotesize $s$};
+\node [right] at (d) {\footnotesize $s'$};
+\diagram* {
+(d) --[electronNoMu, near start, edge label'= {\tiny $(q_1, \i
+ \nu_n)$}] (c),
+(c) --[electronNoMu, edge label= {\tiny $(q_2, \i
+ \nu_n')$}] (b),
+(b) --[electronNoMu, near end, edge label= {\tiny $\substack{(k - q_1 + q_2, \\ \i
+ \omega_n - \i
+ \nu_n + \i
+ \nu_n')}$}] (a),
+(d) --[photon, half left, edge label'= {\tiny $(k-q_1)$}] (b),
+(c) -- [photon, half right,  edge label=  {\tiny $(q_1 - q_2)$}] (a)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}} 
+
+\newcommand{\SSoTwoLabelledOLD}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (4pt) coordinate (a);
+\fill (0,7) circle (4pt) coordinate (b);
+\fill (5,7) circle (4pt) coordinate (c);
+\fill (5,0) circle (4pt) coordinate (d);
+\node [left] at (a) {\footnotesize $s$};
+\node [left] at (b) {\footnotesize $s$};
+\node [right] at (c) {\footnotesize $s'$};
+\node [right] at (d) {\footnotesize $s'$};
+\diagram* {
+(d) --[electronNoMu, ,edge label= {\tiny $(q_1, \i
+ \nu_n)$}] (a),
+(d) --[photon,  edge label= {\tiny $(k-q_1)$}] (c) -- [electronNoMu, half right, edge label'= {\tiny $\substack{(k - q_1 + q_2, \\ \i
+ \omega_n - \i
+ \nu_n + \i
+ \nu_n')}$}] (b) -- [electronNoMu, half right, edge label= {\tiny $(q_2, \i
+ \nu_n')$}] (c),
+(b) --[photon,  edge label= {\tiny $(k-q_1)$}, near end] (a)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\SSoTwoLabelled}[1]{\begin{tikzpicture}[baseline={(0,0)}]
+\begin{scope}[scale=#1]
+\begin{feynman}
+\fill (0,0) circle (4pt) coordinate (a);
+\fill (0,3.5) circle (4pt) coordinate (b);
+\fill (4,3.5) circle (4pt) coordinate (c);
+\fill (4,0) circle (4pt) coordinate (d);
+\node [left] at (a) {\footnotesize $s$};
+\node [left] at (b) {\footnotesize $s$};
+\node [right] at (c) {\footnotesize $s'$};
+\node [right] at (d) {\footnotesize $s'$};
+\diagram* {
+(d) --[electronNoMu, edge label= {\tiny $(q_1, \i
+ \nu_n)$}] (a),
+(d) --[photon,  edge label'= {\tiny $(k-q_1)$}] (c) -- [electronNoMu, half right, edge label'= {\tiny $\substack{(k - q_1 + q_2, \\ \i
+ \omega_n - \i
+ \nu_n + \i
+ \nu_n')}$}] (b) -- [electronNoMu, half right, edge label= {\tiny $(q_2, \i \nu_n')$}] (c),
+(b) --[photon, near end, edge label= {\tiny $(k-q_1)$}] (a)
+};
+\end{feynman}
+\end{scope}
+\end{tikzpicture}}

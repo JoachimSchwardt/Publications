@@ -1,0 +1,985 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{88}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{Note1()}]{Note1}%
+  \BibitemOpen
+  \bibinfo {note} {Tomonaga-Luttinger Liquids \cite
+  {Bosonization_DelftSchoeller_1998,QImpurity_review_Furusaki_2005,LL_EntanglementEntropy_Furukawa_2010,NHT_TLL_ExpVals_Yamamoto_2022,NH_LL_dissipative_BetheAnsatz_Exponents_2023,TLL_Kitaev_Gamma_Gohlke_2024}
+  (or even Landau-Luttinger Liquids \cite {FermiLiquid_LL_review_Voit_1995}),
+  originate from the Tomonaga-Luttinger model \cite
+  {Tomonaga_1950,Luttinger_1963,Bosonization_Schulz_1995,LL_FiniteT_FiniteL_Properties_Mattson_1997,Bosonization_LL_LectureNotes_Schulz_1998,FermiLiquid_Breakdown_Castellani_1999,Bosonization_FiniteT_Bowen_2001,LL_TLL_review_Schonhammer_2003,Bosonization_Senechal_2004,RG_LL_Boundary_Grap_2009}
+  and are often simply referred to as \acrlongpl {ll} \cite
+  {Bosonization_LowE_1d_fluids_Haldane_1981,Bosonization_LL_LectureNotes_Schulz_1998,Bosonization_Rao_2001,Bosonization_FiniteT_Bowen_2001,Bosonization_Senechal_2004,RG_LL_Boundary_Grap_2009}
+  in analogy to Landau's Fermi Liquid \cite
+  {FermiLiquid_Theory_Landau_1956,FermiLiquid_Oscillations_Landau_1957,FermiLiquid_Landau_Luttinger_1962,FermiLiquid_LL_review_Voit_1995,Bosonization_Schulz_1995,FermiLiquid_review_Neilson_1996,LL_FiniteT_FiniteL_Properties_Mattson_1997,Bosonization_LL_LectureNotes_Schulz_1998,Bosonization_Rao_2001,FermiLiquid_Vignale_2022}.}\BibitemShut
+  {Stop}%
+\bibitem [{\citenamefont
+  {Haldane}(1981)}]{Bosonization_LowE_1d_fluids_Haldane_1981}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~D.~M.}\
+  \bibnamefont {Haldane}},\ }\bibfield  {title} {\bibinfo {title} {Effective
+  harmonic-fluid approach to low-energy properties of one-dimensional quantum
+  fluids},\ }\href {https://doi.org/10.1103/PhysRevLett.47.1840} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {47}},\ \bibinfo {pages} {1840} (\bibinfo {year}
+  {1981})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shankar}(1994)}]{Bosonization_Shankar_1994}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Shankar}},\ }\bibfield  {title} {\bibinfo {title} {Renormalization-group
+  approach to interacting fermions},\ }\href
+  {https://doi.org/10.1103/revmodphys.66.129} {\bibfield  {journal} {\bibinfo
+  {journal} {Reviews of Modern Physics}\ }\textbf {\bibinfo {volume} {66}},\
+  \bibinfo {pages} {129–192} (\bibinfo {year} {1994})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Voit}(1995)}]{FermiLiquid_LL_review_Voit_1995}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Voit}},\ }\bibfield  {title} {\bibinfo {title} {One-dimensional fermi
+  liquids},\ }\href {https://doi.org/10.1088/0034-4885/58/9/002} {\bibfield
+  {journal} {\bibinfo  {journal} {Reports on Progress in Physics}\ }\textbf
+  {\bibinfo {volume} {58}},\ \bibinfo {pages} {977} (\bibinfo {year}
+  {1995})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schulz}(1995)}]{Bosonization_Schulz_1995}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~J.}\ \bibnamefont
+  {Schulz}},\ }\bibinfo {title} {Fermi liquids and non-fermi liquids},\ in\
+  \href@noop {} {\emph {\bibinfo {booktitle} {Mesoscopic Quantum Physics}}},\
+  \bibinfo {editor} {edited by\ \bibinfo {editor} {\bibfnamefont {E.~A.}\
+  \bibnamefont {et~al.}}}\ (\bibinfo  {publisher} {Elsevier},\ \bibinfo
+  {address} {Amsterdam},\ \bibinfo {year} {1995})\ pp.\ \bibinfo {pages}
+  {533--592}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {von Delft}\ and\ \citenamefont
+  {Schoeller}(1998)}]{Bosonization_DelftSchoeller_1998}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {von
+  Delft}}\ and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Schoeller}},\ }\bibfield  {title} {\bibinfo {title} {Bosonization for
+  beginners {\textemdash} refermionization for experts},\ }\href
+  {https://doi.org/10.1002/andp.19985100401} {\bibfield  {journal} {\bibinfo
+  {journal} {Annalen der Physik}\ }\textbf {\bibinfo {volume} {510}},\ \bibinfo
+  {pages} {225} (\bibinfo {year} {1998})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gogolin}\ \emph
+  {et~al.}(1999{\natexlab{a}})\citenamefont {Gogolin}, \citenamefont
+  {Nersesyan},\ and\ \citenamefont {Tsvelik}}]{Bosonization_Gogolin_1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~O.}\ \bibnamefont
+  {Gogolin}}, \bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
+  {Nersesyan}},\ and\ \bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Tsvelik}},\ }\href@noop {} {\bibinfo {title} {Bosonization and strongly
+  correlated systems}} (\bibinfo {year} {1999}{\natexlab{a}}),\ \Eprint
+  {https://arxiv.org/abs/cond-mat/9909069} {arXiv:cond-mat/9909069
+  [cond-mat.str-el]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rao}\ and\ \citenamefont
+  {Sen}(2001)}]{Bosonization_Rao_2001}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Rao}}\ and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Sen}},\
+  }\bibinfo {title} {An introduction to bosonization and some of its
+  applications},\ in\ \href {https://doi.org/10.1007/978-93-86279-07-1_6}
+  {\emph {\bibinfo {booktitle} {Field Theories in Condensed Matter Physics}}}\
+  (\bibinfo  {publisher} {Hindustan Book Agency},\ \bibinfo {address}
+  {Gurgaon},\ \bibinfo {year} {2001})\ pp.\ \bibinfo {pages}
+  {239--333}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bowen}\ and\ \citenamefont
+  {Gulácsi}(2001)}]{Bosonization_FiniteT_Bowen_2001}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Bowen}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Gulácsi}},\ }\bibfield  {title} {\bibinfo {title} {Finite-temperature
+  bosonization},\ }\href {https://doi.org/10.1080/13642810108208563} {\bibfield
+   {journal} {\bibinfo  {journal} {Philosophical Magazine B}\ }\textbf
+  {\bibinfo {volume} {81}},\ \bibinfo {pages} {1409} (\bibinfo {year}
+  {2001})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schonhammer}(2003)}]{LL_TLL_review_Schonhammer_2003}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Schonhammer}},\ }\href {https://arxiv.org/abs/cond-mat/0305035} {\bibinfo
+  {title} {Luttinger liquids: The basic concepts}} (\bibinfo {year} {2003}),\
+  \Eprint {https://arxiv.org/abs/cond-mat/0305035} {arXiv:cond-mat/0305035
+  [cond-mat.str-el]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Miranda}(2003)}]{Bosonization_Miranda_2003}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Miranda}},\ }\bibfield  {title} {\bibinfo {title} {Introduction to
+  bosonization},\ }\href {https://doi.org/10.1590/S0103-97332003000100002}
+  {\bibfield  {journal} {\bibinfo  {journal} {Brazilian Journal of Physics}\
+  }\textbf {\bibinfo {volume} {33}},\ \bibinfo {pages} {3} (\bibinfo {year}
+  {2003})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Giamarchi}(2004)}]{Giamarchi_2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Giamarchi}},\ }\href
+  {https://doi.org/10.1093/acprof:oso/9780198525004.001.0001} {\emph {\bibinfo
+  {title} {Quantum physics in one dimension}}},\ International series of
+  monographs on physics\ (\bibinfo  {publisher} {Clarendon Press},\ \bibinfo
+  {address} {Oxford},\ \bibinfo {year} {2004})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {S{\'e}n{\'e}chal}(2004)}]{Bosonization_Senechal_2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {S{\'e}n{\'e}chal}},\ }\bibinfo {title} {An introduction to bosonization},\
+  in\ \href {https://doi.org/10.1007/0-387-21717-7_4} {\emph {\bibinfo
+  {booktitle} {Theoretical Methods for Strongly Correlated Electrons}}},\
+  \bibinfo {editor} {edited by\ \bibinfo {editor} {\bibfnamefont
+  {D.}~\bibnamefont {S{\'e}n{\'e}chal}}, \bibinfo {editor} {\bibfnamefont
+  {A.-M.}\ \bibnamefont {Tremblay}},\ and\ \bibinfo {editor} {\bibfnamefont
+  {C.}~\bibnamefont {Bourbonnais}}}\ (\bibinfo  {publisher} {Springer New
+  York},\ \bibinfo {address} {New York, NY},\ \bibinfo {year} {2004})\ pp.\
+  \bibinfo {pages} {139--186}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Landau}(1957{\natexlab{a}})}]{FermiLiquid_Oscillations_Landau_1957}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {Oscillations in a fermi
+  liquid},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {JETP}\
+  }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages} {101} (\bibinfo {year}
+  {1957}{\natexlab{a}})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Qian}\ and\ \citenamefont
+  {Vignale}(2005)}]{Lifetime_QP_Qian_2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Qian}}\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Vignale}},\
+  }\bibfield  {title} {\bibinfo {title} {Lifetime of a quasiparticle in an
+  electron liquid},\ }\href {https://doi.org/10.1103/PhysRevB.71.075112}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo
+  {volume} {71}},\ \bibinfo {pages} {075112} (\bibinfo {year}
+  {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Vignale}(2022)}]{FermiLiquid_Vignale_2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Vignale}},\ }\bibinfo {title} {Fermi liquids},\ in\ \href@noop {} {\emph
+  {\bibinfo {booktitle} {Dynamical mean-field theory of correlated electrons
+  lecture notes of the {Autumn} {School} on {Correlated} {Electrons} 2022}}},\
+  \bibinfo {editor} {edited by\ \bibinfo {editor} {\bibfnamefont {A.~L.}\
+  \bibnamefont {E.~Pavarini}, \bibfnamefont {E.~Koch}}\ and\ \bibinfo {editor}
+  {\bibfnamefont {D.}~\bibnamefont {Vollhardt}}}\ (\bibinfo  {publisher}
+  {Forschungszentrum Jülich GmbH, Institute for Advanced Simulation},\
+  \bibinfo {address} {Jülich},\ \bibinfo {year} {2022})\ pp.\ \bibinfo {pages}
+  {53--92}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gornyi}\ \emph {et~al.}(2005)\citenamefont {Gornyi},
+  \citenamefont {Mirlin},\ and\ \citenamefont
+  {Polyakov}}]{LL_Electron_Dephasing_Gornyi_2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.~V.}\ \bibnamefont
+  {Gornyi}}, \bibinfo {author} {\bibfnamefont {A.~D.}\ \bibnamefont {Mirlin}},\
+  and\ \bibinfo {author} {\bibfnamefont {D.~G.}\ \bibnamefont {Polyakov}},\
+  }\bibfield  {title} {\bibinfo {title} {Dephasing and weak localization in
+  disordered luttinger liquid},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.95.046404} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {95}},\
+  \bibinfo {pages} {046404} (\bibinfo {year} {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Le~Hur}(2006)}]{LL_Electron_Lifetime_LeHur_2006}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Le~Hur}},\ }\bibfield  {title} {\bibinfo {title} {Electron lifetime in
+  luttinger liquids},\ }\href {https://doi.org/10.1103/PhysRevB.74.165104}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo
+  {volume} {74}},\ \bibinfo {pages} {165104} (\bibinfo {year}
+  {2006})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Giamarchi}\ and\ \citenamefont
+  {Schulz}(1988)}]{Bosonization_AndersonLocal_Giamarchi_1988}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Giamarchi}}\ and\ \bibinfo {author} {\bibfnamefont {H.~J.}\ \bibnamefont
+  {Schulz}},\ }\bibfield  {title} {\bibinfo {title} {Anderson localization and
+  interactions in one-dimensional metals},\ }\href
+  {https://doi.org/10.1103/PhysRevB.37.325} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {37}},\ \bibinfo
+  {pages} {325} (\bibinfo {year} {1988})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wen}(1990)}]{QHallEdgeStates_LL_Wen_1990}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.~G.}\ \bibnamefont
+  {Wen}},\ }\bibfield  {title} {\bibinfo {title} {Chiral luttinger liquid and
+  the edge excitations in the fractional quantum hall states},\ }\href
+  {https://doi.org/10.1103/PhysRevB.41.12838} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {41}},\ \bibinfo
+  {pages} {12838} (\bibinfo {year} {1990})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nersesyan}\ \emph {et~al.}(1993)\citenamefont
+  {Nersesyan}, \citenamefont {Luther},\ and\ \citenamefont
+  {Kusmartsev}}]{Bosonization_TwoChainScaling_Nersesyan_1993}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Nersesyan}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Luther}},\
+  and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Kusmartsev}},\
+  }\bibfield  {title} {\bibinfo {title} {Scaling properties of the two-chain
+  model},\ }\href
+  {https://doi.org/https://doi.org/10.1016/0375-9601(93)90934-R} {\bibfield
+  {journal} {\bibinfo  {journal} {Physics Letters A}\ }\textbf {\bibinfo
+  {volume} {176}},\ \bibinfo {pages} {363} (\bibinfo {year}
+  {1993})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schulz}(1996)}]{LL_Phases_2LLs_Schulz_1996}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~J.}\ \bibnamefont
+  {Schulz}},\ }\bibfield  {title} {\bibinfo {title} {Phases of two coupled
+  luttinger liquids},\ }\href {https://doi.org/10.1103/PhysRevB.53.R2959}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo
+  {volume} {53}},\ \bibinfo {pages} {R2959} (\bibinfo {year}
+  {1996})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mattsson}\ \emph {et~al.}(1997)\citenamefont
+  {Mattsson}, \citenamefont {Eggert},\ and\ \citenamefont
+  {Johannesson}}]{LL_FiniteT_FiniteL_Properties_Mattson_1997}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~E.}\ \bibnamefont
+  {Mattsson}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Eggert}},\
+  and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Johannesson}},\
+  }\bibfield  {title} {\bibinfo {title} {Properties of a {Luttinger} liquid
+  with boundaries at finite temperature and size},\ }\href
+  {https://doi.org/10.1103/PhysRevB.56.15615} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {56}},\ \bibinfo
+  {pages} {15615} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Capponi}\ \emph {et~al.}(2000)\citenamefont
+  {Capponi}, \citenamefont {Poilblanc},\ and\ \citenamefont
+  {Giamarchi}}]{LL_LongRangeElectricInteractions_Giamarchi_2000}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Capponi}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Poilblanc}},\
+  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Giamarchi}},\
+  }\bibfield  {title} {\bibinfo {title} {Effects of long-range electronic
+  interactions on a one-dimensional electron system},\ }\href
+  {https://doi.org/10.1103/PhysRevB.61.13410} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {61}},\ \bibinfo
+  {pages} {13410} (\bibinfo {year} {2000})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wu}\ \emph {et~al.}(2003)\citenamefont {Wu},
+  \citenamefont {Vincent~Liu},\ and\ \citenamefont
+  {Fradkin}}]{LL_CompetingOrders_Wu_2003}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Wu}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Vincent~Liu}},\
+  and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Fradkin}},\
+  }\bibfield  {title} {\bibinfo {title} {Competing orders in coupled luttinger
+  liquids},\ }\href {https://doi.org/10.1103/PhysRevB.68.115104} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume}
+  {68}},\ \bibinfo {pages} {115104} (\bibinfo {year} {2003})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Dolcini}\ \emph {et~al.}(2005)\citenamefont
+  {Dolcini}, \citenamefont {Trauzettel}, \citenamefont {Safi},\ and\
+  \citenamefont {Grabert}}]{LL_ImpuritySingleQuantumWires_Dolcini_2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Dolcini}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Trauzettel}},
+  \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Safi}},\ and\ \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Grabert}},\ }\bibfield  {title}
+  {\bibinfo {title} {Transport properties of single-channel quantum wires with
+  an impurity: Influence of finite length and temperature on average current
+  and noise},\ }\href {https://doi.org/10.1103/PhysRevB.71.165309} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume}
+  {71}},\ \bibinfo {pages} {165309} (\bibinfo {year} {2005})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Furusaki}(2005)}]{QImpurity_review_Furusaki_2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Furusaki}},\ }\bibfield  {title} {\bibinfo {title} {Kondo problems in
+  tomonaga-luttinger liquids},\ }\href {https://doi.org/10.1143/JPSJ.74.73}
+  {\bibfield  {journal} {\bibinfo  {journal} {Journal of the Physical Society
+  of Japan}\ }\textbf {\bibinfo {volume} {74}},\ \bibinfo {pages} {73}
+  (\bibinfo {year} {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Imambekov}\ \emph {et~al.}(2008)\citenamefont
+  {Imambekov}, \citenamefont {Gritsev},\ and\ \citenamefont
+  {Demler}}]{Bosonization_SG_interior_Imambekov_2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Imambekov}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Gritsev}},\
+  and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Demler}},\
+  }\bibfield  {title} {\bibinfo {title} {Mapping of coulomb gases and
+  sine-gordon models to statistics of random surfaces},\ }\href
+  {https://doi.org/10.1103/PhysRevA.77.063606} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {77}},\ \bibinfo
+  {pages} {063606} (\bibinfo {year} {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Grap}\ and\ \citenamefont
+  {Meden}(2009)}]{RG_LL_Boundary_Grap_2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Grap}}\ and\ \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Meden}},\
+  }\bibfield  {title} {\bibinfo {title} {Renormalization-group study of
+  luttinger liquids with boundaries},\ }\href
+  {https://doi.org/10.1103/PhysRevB.80.193106} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {80}},\ \bibinfo
+  {pages} {193106} (\bibinfo {year} {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Furukawa}\ and\ \citenamefont
+  {Kim}(2010)}]{LL_EntanglementEntropy_Furukawa_2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Furukawa}}\ and\ \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Kim}},\
+  }\bibfield  {title} {\bibinfo {title} {Entanglement entropy between two
+  coupled tomonaga-luttinger liquids},\ }\href
+  {https://doi.org/10.1103/PhysRevB.83.085112} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {83}} (\bibinfo
+  {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Str\"om}\ \emph {et~al.}(2010)\citenamefont
+  {Str\"om}, \citenamefont {Johannesson},\ and\ \citenamefont
+  {Japaridze}}]{Helical_Rashba_SpinOrbit_QSH_Stroem_2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Str\"om}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Johannesson}},\ and\ \bibinfo {author} {\bibfnamefont {G.~I.}\ \bibnamefont
+  {Japaridze}},\ }\bibfield  {title} {\bibinfo {title} {Edge dynamics in a
+  quantum spin hall state: Effects from rashba spin-orbit interaction},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.104.256804} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {104}},\
+  \bibinfo {pages} {256804} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Budich}\ \emph {et~al.}(2012)\citenamefont {Budich},
+  \citenamefont {Dolcini}, \citenamefont {Recher},\ and\ \citenamefont
+  {Trauzettel}}]{Helical_Edge_PhononBackscat_Budich_2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Budich}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Dolcini}},
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Recher}},\ and\ \bibinfo
+  {author} {\bibfnamefont {B.}~\bibnamefont {Trauzettel}},\ }\bibfield  {title}
+  {\bibinfo {title} {Phonon-induced backscattering in helical edge states},\
+  }\href {https://doi.org/10.1103/PhysRevLett.108.086602} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {108}},\
+  \bibinfo {pages} {086602} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cr\'epin}\ \emph {et~al.}(2012)\citenamefont
+  {Cr\'epin}, \citenamefont {Budich}, \citenamefont {Dolcini}, \citenamefont
+  {Recher},\ and\ \citenamefont
+  {Trauzettel}}]{Helical_RashbaImp_RG_Crepin_2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Cr\'epin}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Budich}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Dolcini}},
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Recher}},\ and\ \bibinfo
+  {author} {\bibfnamefont {B.}~\bibnamefont {Trauzettel}},\ }\bibfield  {title}
+  {\bibinfo {title} {Renormalization group approach for the scattering off a
+  single rashba impurity in a helical liquid},\ }\href
+  {https://doi.org/10.1103/PhysRevB.86.121106} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {86}},\ \bibinfo
+  {pages} {121106} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Japaridze}\ \emph {et~al.}(2013)\citenamefont
+  {Japaridze}, \citenamefont {Johannesson},\ and\ \citenamefont
+  {Malard}}]{Helical_SyntheticQWire_Japaridze_2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Japaridze}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Johannesson}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Malard}},\ }\bibfield  {title} {\bibinfo {title} {Synthetic helical liquid
+  in a quantum wire},\ }\href {https://doi.org/10.1103/PhysRevB.89.201403}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review B}\ }\textbf
+  {\bibinfo {volume} {89}} (\bibinfo {year} {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schmidt}\ and\ \citenamefont
+  {Pedder}(2016)}]{Helical_RashbaNanowires_LowElectronDensity_Schmidt_2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~L.}\ \bibnamefont
+  {Schmidt}}\ and\ \bibinfo {author} {\bibfnamefont {C.~J.}\ \bibnamefont
+  {Pedder}},\ }\bibfield  {title} {\bibinfo {title} {Helical gaps in
+  interacting rashba wires at low electron densities},\ }\href
+  {https://doi.org/10.1103/PhysRevB.94.125420} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {94}},\ \bibinfo
+  {pages} {125420} (\bibinfo {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rylands}\ and\ \citenamefont
+  {Andrei}(2016)}]{QImpurity_LL_Rylands_2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Rylands}}\ and\ \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Andrei}},\ }\bibfield  {title} {\bibinfo {title} {Quantum impurity in a
+  luttinger liquid: Exact solution of the kane-fisher model},\ }\href
+  {https://doi.org/10.1103/PhysRevB.94.115142} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {94}},\ \bibinfo
+  {pages} {115142} (\bibinfo {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Jin}\ \emph {et~al.}(2023)\citenamefont {Jin},
+  \citenamefont {Ruggiero},\ and\ \citenamefont
+  {Giamarchi}}]{Bosonization_SSH_Giamarchi_2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Jin}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Ruggiero}},\ and\
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Giamarchi}},\ }\bibfield
+  {title} {\bibinfo {title} {Bosonization of the interacting
+  su-schrieffer-heeger model},\ }\href
+  {https://doi.org/10.1103/PhysRevB.107.L201111} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {107}},\
+  \bibinfo {pages} {L201111} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gohlke}\ \emph {et~al.}(2024)\citenamefont {Gohlke},
+  \citenamefont {Pelayo},\ and\ \citenamefont
+  {Suzuki}}]{TLL_Kitaev_Gamma_Gohlke_2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Gohlke}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont {Pelayo}},\
+  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Suzuki}},\
+  }\bibfield  {title} {\bibinfo {title} {Proximate tomonaga-luttinger liquid in
+  an anisotropic kitaev-gamma model},\ }\href
+  {https://doi.org/10.1103/PhysRevB.109.L220410} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {109}},\
+  \bibinfo {pages} {L220410} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rudner}\ and\ \citenamefont
+  {Levitov}(2009)}]{NHT_QWalk_Transition_Rudner_2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~S.}\ \bibnamefont
+  {Rudner}}\ and\ \bibinfo {author} {\bibfnamefont {L.~S.}\ \bibnamefont
+  {Levitov}},\ }\bibfield  {title} {\bibinfo {title} {Topological transition in
+  a non-hermitian quantum walk},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.102.065703} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {102}},\
+  \bibinfo {pages} {065703} (\bibinfo {year} {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lee}(2016)}]{NHT_AnomalousEdgeState_Lee_2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~E.}\ \bibnamefont
+  {Lee}},\ }\bibfield  {title} {\bibinfo {title} {Anomalous edge state in a
+  non-hermitian lattice},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.116.133903} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {116}},\
+  \bibinfo {pages} {133903} (\bibinfo {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lieu}(2018)}]{NHT_SSH_phases_Lieu_2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Lieu}},\ }\bibfield  {title} {\bibinfo {title} {Topological phases in the
+  non-hermitian su-schrieffer-heeger model},\ }\href
+  {https://doi.org/10.1103/PhysRevB.97.045106} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {97}},\ \bibinfo
+  {pages} {045106} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gong}\ \emph {et~al.}(2018)\citenamefont {Gong},
+  \citenamefont {Ashida}, \citenamefont {Kawabata}, \citenamefont {Takasan},
+  \citenamefont {Higashikawa},\ and\ \citenamefont
+  {Ueda}}]{NH_TopologicalPhases_Gong_2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Gong}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Ashida}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kawabata}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Takasan}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Higashikawa}},\ and\ \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Ueda}},\ }\bibfield  {title} {\bibinfo
+  {title} {Topological phases of non-hermitian systems},\ }\href
+  {https://doi.org/10.1103/PhysRevX.8.031079} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. X}\ }\textbf {\bibinfo {volume} {8}},\ \bibinfo {pages}
+  {031079} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Budich}\ \emph {et~al.}(2019)\citenamefont {Budich},
+  \citenamefont {Carlstr\"om}, \citenamefont {Kunst},\ and\ \citenamefont
+  {Bergholtz}}]{NHT_SymmetryProtectedNodalPhases_Budich_2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Budich}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Carlstr\"om}},
+  \bibinfo {author} {\bibfnamefont {F.~K.}\ \bibnamefont {Kunst}},\ and\
+  \bibinfo {author} {\bibfnamefont {E.~J.}\ \bibnamefont {Bergholtz}},\
+  }\bibfield  {title} {\bibinfo {title} {Symmetry-protected nodal phases in
+  non-hermitian systems},\ }\href {https://doi.org/10.1103/PhysRevB.99.041406}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo
+  {volume} {99}},\ \bibinfo {pages} {041406} (\bibinfo {year}
+  {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Luitz}\ and\ \citenamefont
+  {Piazza}(2019)}]{NHT_EPs_QMBP_Luitz_2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~J.}\ \bibnamefont
+  {Luitz}}\ and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Piazza}},\
+  }\bibfield  {title} {\bibinfo {title} {Exceptional points and the topology of
+  quantum many-body spectra},\ }\href
+  {https://doi.org/10.1103/PhysRevResearch.1.033051} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Res.}\ }\textbf {\bibinfo {volume} {1}},\
+  \bibinfo {pages} {033051} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yoshida}\ \emph {et~al.}(2019)\citenamefont
+  {Yoshida}, \citenamefont {Peters}, \citenamefont {Kawakami},\ and\
+  \citenamefont
+  {Hatsugai}}]{NHT_SymmetryProtectedExceptRings_Chiral_Yoshida_2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Yoshida}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Peters}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Kawakami}},\ and\
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Hatsugai}},\ }\bibfield
+  {title} {\bibinfo {title} {Symmetry-protected exceptional rings in
+  two-dimensional correlated systems with chiral symmetry},\ }\href
+  {https://doi.org/10.1103/PhysRevB.99.121101} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {99}},\ \bibinfo
+  {pages} {121101} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Budich}\ and\ \citenamefont
+  {Bergholtz}(2020)}]{NH_Topology_Sensors_Budich_2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Budich}}\ and\ \bibinfo {author} {\bibfnamefont {E.~J.}\ \bibnamefont
+  {Bergholtz}},\ }\bibfield  {title} {\bibinfo {title} {Non-hermitian
+  topological sensors},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.125.180403} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {125}},\
+  \bibinfo {pages} {180403} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Okuma}\ \emph {et~al.}(2020)\citenamefont {Okuma},
+  \citenamefont {Kawabata}, \citenamefont {Shiozaki},\ and\ \citenamefont
+  {Sato}}]{NHT_SkinEffect_Okuma_2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Okuma}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kawabata}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Shiozaki}},\ and\
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Sato}},\ }\bibfield
+  {title} {\bibinfo {title} {Topological origin of non-hermitian skin
+  effects},\ }\href {https://doi.org/10.1103/PhysRevLett.124.086801} {\bibfield
+   {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {124}},\ \bibinfo {pages} {086801} (\bibinfo {year}
+  {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lin}\ \emph {et~al.}(2023)\citenamefont {Lin},
+  \citenamefont {Tai}, \citenamefont {Li},\ and\ \citenamefont
+  {Lee}}]{NH_Topology_SkinEffect_Lin_2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Lin}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Tai}}, \bibinfo
+  {author} {\bibfnamefont {L.}~\bibnamefont {Li}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.~H.}\ \bibnamefont {Lee}},\ }\bibfield  {title} {\bibinfo
+  {title} {Topological non-hermitian skin effect},\ }\href
+  {https://doi.org/10.1007/s11467-023-1309-z} {\bibfield  {journal} {\bibinfo
+  {journal} {Frontiers of Physics}\ }\textbf {\bibinfo {volume} {18}},\
+  \bibinfo {pages} {53605} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Micallo}\ \emph {et~al.}(2023)\citenamefont
+  {Micallo}, \citenamefont {Lehmann},\ and\ \citenamefont
+  {Budich}}]{NH_SkinEffect_QuasiParticles_NNint_Micallo_2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Micallo}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Lehmann}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont {Budich}},\
+  }\bibfield  {title} {\bibinfo {title} {Correlation-induced sensitivity and
+  non-hermitian skin effect of quasiparticles},\ }\href
+  {https://doi.org/10.1103/PhysRevResearch.5.043105} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Res.}\ }\textbf {\bibinfo {volume} {5}},\
+  \bibinfo {pages} {043105} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Berry}(2004)}]{NH_Exceptional_Berry_2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~V.}\ \bibnamefont
+  {Berry}},\ }\bibfield  {title} {\bibinfo {title} {Physics of nonhermitian
+  degeneracies},\ }\href {https://doi.org/10.1023/B:CJOP.0000044002.05657.04}
+  {\bibfield  {journal} {\bibinfo  {journal} {Czechoslovak Journal of Physics}\
+  }\textbf {\bibinfo {volume} {54}},\ \bibinfo {pages} {1039} (\bibinfo {year}
+  {2004})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Heiss}(2012)}]{EP_Physics_Heiss_2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~D.}\ \bibnamefont
+  {Heiss}},\ }\bibfield  {title} {\bibinfo {title} {The physics of exceptional
+  points},\ }\href {https://doi.org/10.1088/1751-8113/45/44/444016} {\bibfield
+  {journal} {\bibinfo  {journal} {Journal of Physics A: Mathematical and
+  Theoretical}\ }\textbf {\bibinfo {volume} {45}},\ \bibinfo {pages} {444016}
+  (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kozii}\ and\ \citenamefont
+  {Fu}(2024)}]{NHT_FiniteLifetime_QuasiParticles_Kozii_2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Kozii}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Fu}},\
+  }\bibfield  {title} {\bibinfo {title} {Non-hermitian topological theory of
+  finite-lifetime quasiparticles: Prediction of bulk fermi arc due to
+  exceptional point},\ }\href {https://doi.org/10.1103/PhysRevB.109.235139}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo
+  {volume} {109}},\ \bibinfo {pages} {235139} (\bibinfo {year}
+  {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yuto~Ashida}\ and\ \citenamefont
+  {Ueda}(2020)}]{NH_Physics_review_Ashida_2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.~G.}\ \bibnamefont
+  {Yuto~Ashida}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Ueda}},\ }\bibfield  {title} {\bibinfo {title} {Non-hermitian physics},\
+  }\href {https://doi.org/10.1080/00018732.2021.1876991} {\bibfield  {journal}
+  {\bibinfo  {journal} {Advances in Physics}\ }\textbf {\bibinfo {volume}
+  {69}},\ \bibinfo {pages} {249} (\bibinfo {year} {2020})},\ \Eprint
+  {https://arxiv.org/abs/https://doi.org/10.1080/00018732.2021.1876991}
+  {https://doi.org/10.1080/00018732.2021.1876991} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bergholtz}\ \emph {et~al.}(2021)\citenamefont
+  {Bergholtz}, \citenamefont {Budich},\ and\ \citenamefont
+  {Kunst}}]{ExceptTop_RevModPhys.93.015005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~J.}\ \bibnamefont
+  {Bergholtz}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Budich}},\ and\ \bibinfo {author} {\bibfnamefont {F.~K.}\ \bibnamefont
+  {Kunst}},\ }\bibfield  {title} {\bibinfo {title} {Exceptional topology of
+  non-hermitian systems},\ }\href
+  {https://doi.org/10.1103/RevModPhys.93.015005} {\bibfield  {journal}
+  {\bibinfo  {journal} {Rev. Mod. Phys.}\ }\textbf {\bibinfo {volume} {93}},\
+  \bibinfo {pages} {015005} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rausch}\ \emph {et~al.}(2021)\citenamefont {Rausch},
+  \citenamefont {Peters},\ and\ \citenamefont
+  {Yoshida}}]{NH_Heff_SelfEnergy_1d_Hubbard_Rausch_2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Rausch}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Peters}},\
+  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Yoshida}},\
+  }\bibfield  {title} {\bibinfo {title} {Exceptional points in the
+  one-dimensional hubbard model},\ }\href
+  {https://doi.org/10.1088/1367-2630/abd35e} {\bibfield  {journal} {\bibinfo
+  {journal} {New Journal of Physics}\ }\textbf {\bibinfo {volume} {23}},\
+  \bibinfo {pages} {013011} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lehmann}\ \emph {et~al.}(2021)\citenamefont
+  {Lehmann}, \citenamefont {Sch\"uler},\ and\ \citenamefont
+  {Budich}}]{EP_DynamicInduced_Quenched_Lehmann_2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Lehmann}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Sch\"uler}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont {Budich}},\
+  }\bibfield  {title} {\bibinfo {title} {Dynamically induced exceptional phases
+  in quenched interacting semimetals},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.127.106601} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {127}},\
+  \bibinfo {pages} {106601} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Michen}\ \emph {et~al.}(2021)\citenamefont {Michen},
+  \citenamefont {Micallo},\ and\ \citenamefont
+  {Budich}}]{NHT_ExceptPhases_DisorderQWire_Michen_2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Michen}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Micallo}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont {Budich}},\
+  }\bibfield  {title} {\bibinfo {title} {Exceptional non-hermitian phases in
+  disordered quantum wires},\ }\href
+  {https://doi.org/10.1103/PhysRevB.104.035413} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {104}},\ \bibinfo
+  {pages} {035413} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Eek}\ \emph {et~al.}(2024)\citenamefont {Eek},
+  \citenamefont {Moustaj}, \citenamefont {R\"ontgen}, \citenamefont {Pagneux},
+  \citenamefont {Achilleos},\ and\ \citenamefont
+  {Smith}}]{Emergent_NH_models_Eek_2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Eek}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Moustaj}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {R\"ontgen}}, \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Pagneux}}, \bibinfo {author}
+  {\bibfnamefont {V.}~\bibnamefont {Achilleos}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.~M.}\ \bibnamefont {Smith}},\ }\bibfield  {title} {\bibinfo
+  {title} {Emergent non-hermitian models},\ }\href
+  {https://doi.org/10.1103/PhysRevB.109.045122} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {109}},\ \bibinfo
+  {pages} {045122} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ashida}\ \emph {et~al.}(2017)\citenamefont {Ashida},
+  \citenamefont {Furukawa},\ and\ \citenamefont
+  {Ueda}}]{NH_LL_PT_RG_QCritical_Ashida_2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Ashida}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Furukawa}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Ueda}},\ }\bibfield
+  {title} {\bibinfo {title} {Parity-time-symmetric quantum critical
+  phenomena},\ }\href {https://doi.org/10.1038/ncomms15791} {\bibfield
+  {journal} {\bibinfo  {journal} {Nature Communications}\ }\textbf {\bibinfo
+  {volume} {8}},\ \bibinfo {pages} {15791} (\bibinfo {year}
+  {2017})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {D{\'o}ra}\ and\ \citenamefont
+  {Moca}(2020)}]{NH_LL_PT_Quench_Dora_2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {D{\'o}ra}}\ and\ \bibinfo {author} {\bibfnamefont {C.~P.}\ \bibnamefont
+  {Moca}},\ }\bibfield  {title} {\bibinfo {title} {Quantum quench in
+  $\mathcal{PT}$-symmetric luttinger liquid},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.124.136802} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {124}},\
+  \bibinfo {pages} {136802} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dubey}\ \emph {et~al.}(2023)\citenamefont {Dubey},
+  \citenamefont {Biswas},\ and\ \citenamefont
+  {Kundu}}]{NH_LL_Quenched_Correlators_Dubey_2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Dubey}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Biswas}},\ and\
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kundu}},\ }\bibfield
+  {title} {\bibinfo {title} {Operator correlations in a quenched non-hermitian
+  luttinger liquid},\ }\href {https://doi.org/10.1103/PhysRevB.108.085433}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo
+  {volume} {108}},\ \bibinfo {pages} {085433} (\bibinfo {year}
+  {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nakagawa}\ \emph {et~al.}(2021)\citenamefont
+  {Nakagawa}, \citenamefont {Kawakami},\ and\ \citenamefont
+  {Ueda}}]{NH_LL_dissipative_Lindblad_EP_Nakagawa_2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Nakagawa}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Kawakami}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Ueda}},\ }\bibfield
+  {title} {\bibinfo {title} {Exact liouvillian spectrum of a one-dimensional
+  dissipative hubbard model},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.126.110404} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {126}},\
+  \bibinfo {pages} {110404} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yamamoto}\ \emph {et~al.}(2022)\citenamefont
+  {Yamamoto}, \citenamefont {Nakagawa}, \citenamefont {Tezuka}, \citenamefont
+  {Ueda},\ and\ \citenamefont {Kawakami}}]{NHT_TLL_ExpVals_Yamamoto_2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Yamamoto}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Nakagawa}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Tezuka}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Ueda}},\ and\ \bibinfo {author}
+  {\bibfnamefont {N.}~\bibnamefont {Kawakami}},\ }\bibfield  {title} {\bibinfo
+  {title} {Universal properties of dissipative tomonaga-luttinger liquids: Case
+  study of a non-hermitian xxz spin chain},\ }\href
+  {https://doi.org/10.1103/PhysRevB.105.205125} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {105}},\ \bibinfo
+  {pages} {205125} (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yamamoto}\ and\ \citenamefont
+  {Kawakami}(2023)}]{NH_LL_dissipative_BetheAnsatz_Exponents_2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Yamamoto}}\ and\ \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Kawakami}},\ }\bibfield  {title} {\bibinfo {title} {Universal description of
+  dissipative tomonaga-luttinger liquids with {$\mathrm{SU}(N)$} spin symmetry:
+  Exact spectrum and critical exponents},\ }\href
+  {https://doi.org/10.1103/PhysRevB.107.045110} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {107}},\ \bibinfo
+  {pages} {045110} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{Note2()}]{Note2}%
+  \BibitemOpen
+  \bibinfo {note} {This is essentially the kinetic part of the
+  Tomonaga-Luttinger model \cite
+  {TLL_Mattis_1965,LL_TLL_review_Schonhammer_2003}.}\BibitemShut {Stop}%
+\bibitem [{\citenamefont {Malard}\ \emph {et~al.}(2015)\citenamefont {Malard},
+  \citenamefont {Japaridze},\ and\ \citenamefont
+  {Johannesson}}]{MajoranaZeroModes_PeriodicallyGated_Malard_2015}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Malard}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Japaridze}},\
+  and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Johannesson}},\
+  }\bibfield  {title} {\bibinfo {title} {Synthesizing majorana zero-energy
+  modes in a periodically gated quantum wire},\ }\href
+  {https://doi.org/10.1103/PhysRevB.94.115128} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {94}},\ \bibinfo
+  {pages} {115128} (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schulz}\ \emph {et~al.}(1998)\citenamefont {Schulz},
+  \citenamefont {Cuniberti},\ and\ \citenamefont
+  {Pieri}}]{Bosonization_LL_LectureNotes_Schulz_1998}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~J.}\ \bibnamefont
+  {Schulz}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Cuniberti}},\
+  and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Pieri}},\ }\bibinfo
+  {title} {Fermi liquids and luttinger liquids},\ in\ \href
+  {https://doi.org/10.1007/978-3-662-04273-1_2} {\emph {\bibinfo {booktitle}
+  {Field Theories for Low-Dimensional Condensed Matter Systems: Spin Systems
+  and Strongly Correlated Electrons}}},\ \bibinfo {editor} {edited by\ \bibinfo
+  {editor} {\bibfnamefont {G.}~\bibnamefont {Morandi}}, \bibinfo {editor}
+  {\bibfnamefont {P.}~\bibnamefont {Sodano}}, \bibinfo {editor} {\bibfnamefont
+  {A.}~\bibnamefont {Tagliacozzo}},\ and\ \bibinfo {editor} {\bibfnamefont
+  {V.}~\bibnamefont {Tognetti}}}\ (\bibinfo  {publisher} {Springer Berlin
+  Heidelberg},\ \bibinfo {address} {Berlin, Heidelberg},\ \bibinfo {year}
+  {1998})\ pp.\ \bibinfo {pages} {9--81}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gogolin}\ \emph
+  {et~al.}(1999{\natexlab{b}})\citenamefont {Gogolin}, \citenamefont
+  {Nersesyan},\ and\ \citenamefont {Tsvelik}}]{Gogolin_1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~O.}\ \bibnamefont
+  {Gogolin}}, \bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
+  {Nersesyan}},\ and\ \bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Tsvelik}},\ }\href@noop {} {\emph {\bibinfo {title} {Bosonization and
+  Strongly Correlated Systems}}}\ (\bibinfo {year} {1999})\ \Eprint
+  {https://arxiv.org/abs/cond-mat/9909069} {arXiv:cond-mat/9909069
+  [cond-mat.str-el]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Fradkin}(2013)}]{Fradkin_2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Fradkin}},\ }\href {https://doi.org/10.1017/CBO9781139015509} {\emph
+  {\bibinfo {title} {Field Theories of Condensed Matter Physics}}},\ \bibinfo
+  {edition} {2nd}\ ed.\ (\bibinfo  {publisher} {Cambridge University Press},\
+  \bibinfo {year} {2013})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Altland}\ and\ \citenamefont
+  {Simons}(2010)}]{AltlandSimons}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Altland}}\ and\ \bibinfo {author} {\bibfnamefont {B.~D.}\ \bibnamefont
+  {Simons}},\ }\href@noop {} {\emph {\bibinfo {title} {Condensed matter field
+  theory}}}\ (\bibinfo  {publisher} {Cambridge University Press},\ \bibinfo
+  {year} {2010})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Delamotte}(2012)}]{RG_NonPerturbative_Introduction_Delamotte_2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Delamotte}},\ }\bibinfo {title} {An introduction to the nonperturbative
+  renormalization group},\ in\ \href
+  {https://doi.org/10.1007/978-3-642-27320-9_2} {\emph {\bibinfo {booktitle}
+  {Renormalization Group and Effective Field Theory Approaches to Many-Body
+  Systems}}},\ \bibinfo {editor} {edited by\ \bibinfo {editor} {\bibfnamefont
+  {A.}~\bibnamefont {Schwenk}}\ and\ \bibinfo {editor} {\bibfnamefont
+  {J.}~\bibnamefont {Polonyi}}}\ (\bibinfo  {publisher} {Springer Berlin
+  Heidelberg},\ \bibinfo {address} {Berlin, Heidelberg},\ \bibinfo {year}
+  {2012})\ pp.\ \bibinfo {pages} {49--132}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Eder}(2021)}]{GF_SelfEnergyFunctionals_Eder_2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Eder}},\ }\bibinfo {title} {Green functions and self-energy functionals},\
+  in\ \href {http://inis.iaea.org/search/search.aspx?orig_q=RN:54034525} {\emph
+  {\bibinfo {booktitle} {Simulating correlations with computers Lecture notes
+  of the autumn school on correlated electrons 2021}}},\ \bibinfo {editor}
+  {edited by\ \bibinfo {editor} {\bibfnamefont {E.}~\bibnamefont {Pavarini}}\
+  and\ \bibinfo {editor} {\bibfnamefont {E.}~\bibnamefont {Koch}}}\ (\bibinfo
+  {publisher} {Forschungszentrum Jülich GmbH, Institute for Advanced
+  Simulation},\ \bibinfo {address} {Jülich},\ \bibinfo {year} {2021})\ pp.\
+  \bibinfo {pages} {175--199}\BibitemShut {NoStop}%
+\bibitem [{Note3()}]{Note3}%
+  \BibitemOpen
+  \bibinfo {note} {Note that we have the general result $\protect \kla *{g_0
+  \sigma _0 + \protect \textbf {g}\cdot \protect \bm {\sigma }}^{-1} = \protect
+  \frac {1}{g_0^2 - \protect \textbf {g}^2} \protect \kla *{g_0 \sigma _0 -
+  \protect \textbf {g}\cdot \protect \bm {\sigma }}$ for non-singular
+  matrices.}\BibitemShut {Stop}%
+\bibitem [{Note4()}]{Note4}%
+  \BibitemOpen
+  \bibinfo {note} {$\DOTSB \sum@ \slimits@ _{n\ge 1} \protect \frac {1}{n} x^n
+  = -\log \protect \kla *{1 - x}$ for $|x|<1$}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dupuis}()}]{RG_QFT_Dupuis_2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Dupuis}},\ }\href {https://www.lptmc.jussieu.fr/users/dupuis} {\emph
+  {\bibinfo {title} {Field Theory Of Condensed Matter And Ultracold Gases --
+  Volume 2}}}\ (\bibinfo  {publisher} {to be published in 2025, see
+  \url{https://www.lptmc.jussieu.fr/users/dupuis}})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Collins}(1984)}]{QFT_RG_OPE_Collins_1984}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Collins}},\ }\href {https://doi.org/10.1017/9781009401807} {\emph {\bibinfo
+  {title} {Renormalization: An Introduction to Renormalization, the
+  Renormalization Group and the Operator-Product Expansion}}},\ \bibinfo
+  {edition} {1st}\ ed.\ (\bibinfo  {publisher} {Cambridge University Press},\
+  \bibinfo {year} {1984})\BibitemShut {NoStop}%
+\bibitem [{Note5()}]{Note5}%
+  \BibitemOpen
+  \bibinfo {note} {Note that, if the integrals converge, $f'(0)$ is the result
+  from $\intop \ilimits@ \protect \tilde {\Phi }_\protect \text {f}(\protect
+  \textbf {r})\protect \,\protect \text {d}^2r = -\protect \frac {4\pi
+  }{\Lambda ^2}f'(0)$ with $\protect \tilde {\Phi }_\protect \text {f}(\protect
+  \textbf {r}) = -\protect \frac {1}{\pi \Lambda ^2} \intop \ilimits@ \protect
+  \text {e}^{\protect \text {i}\protect \textbf {r}\cdot \protect \textbf {q}}
+  f'\leavevmode@ifvmode {\setbox \z@ \hbox {\mathsurround \z@
+  $\nulldelimiterspace \z@ \left (\vcenter to\@ne \big@size {}\right .$}\box
+  \z@ }\protect \frac {q^2}{\Lambda ^2}\leavevmode@ifvmode {\setbox \z@ \hbox
+  {\mathsurround \z@ $\nulldelimiterspace \z@ \left )\vcenter to\@ne \big@size
+  {}\right .$}\box \z@ }\protect \,\protect \text {d}^2q$. A sharp cut-off
+  $f(x)=\Theta (1-x)$ instead leads to $\protect \tilde {\Phi }_\protect \text
+  {f}(\protect \textbf {r}) = J_0(\Lambda r)$ and the indeterminate limit
+  $\intop \ilimits@ \protect \tilde {\Phi }_\protect \text {f}(\protect \textbf
+  {r}) \propto \protect \qopname \relax m{lim}_{R\rightarrow \infty }
+  RJ_1(\Lambda R)$.}\BibitemShut {Stop}%
+\bibitem [{\citenamefont {Bruus}\ and\ \citenamefont
+  {Flensberg}(2004)}]{QMB_Bruus_2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Bruus}}\ and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Flensberg}},\ }\href {https://doi.org/10.1093/oso/9780198566335.001.0001}
+  {\emph {\bibinfo {title} {Many-Body Quantum Theory in Condensed Matter
+  Physics: An Introduction}}}\ (\bibinfo  {publisher} {Oxford University
+  Press},\ \bibinfo {year} {2004})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Puig~von Friesen}\ \emph {et~al.}(2010)\citenamefont
+  {Puig~von Friesen}, \citenamefont {Verdozzi},\ and\ \citenamefont
+  {Almbladh}}]{Friesen2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Puig~von Friesen}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Verdozzi}},\ and\ \bibinfo {author} {\bibfnamefont {C.-O.}\ \bibnamefont
+  {Almbladh}},\ }\bibfield  {title} {\bibinfo {title} {Kadanoff-baym dynamics
+  of hubbard clusters: Performance of many-body schemes, correlation-induced
+  damping and multiple steady and quasi-steady states},\ }\href
+  {https://doi.org/10.1103/PhysRevB.82.155108} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo
+  {pages} {155108} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chiu}\ \emph {et~al.}(2016)\citenamefont {Chiu},
+  \citenamefont {Teo}, \citenamefont {Schnyder},\ and\ \citenamefont
+  {Ryu}}]{NHT_Classification_Chiu_2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.-K.}\ \bibnamefont
+  {Chiu}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont {Teo}},
+  \bibinfo {author} {\bibfnamefont {A.~P.}\ \bibnamefont {Schnyder}},\ and\
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Ryu}},\ }\bibfield
+  {title} {\bibinfo {title} {Classification of topological quantum matter with
+  symmetries},\ }\href {https://doi.org/10.1103/RevModPhys.88.035005}
+  {\bibfield  {journal} {\bibinfo  {journal} {Reviews of Modern Physics}\
+  }\textbf {\bibinfo {volume} {88}},\ \bibinfo {pages} {035005} (\bibinfo
+  {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gurarie}(2011)}]{GF_Symmetry_Gurarie_2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Gurarie}},\ }\bibfield  {title} {\bibinfo {title} {Single-particle green's
+  functions and interacting topological insulators},\ }\href
+  {https://doi.org/10.1103/PhysRevB.83.085426} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {83}},\ \bibinfo
+  {pages} {085426} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Tomonaga}(1950)}]{Tomonaga_1950}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.-i.}\ \bibnamefont
+  {Tomonaga}},\ }\bibfield  {title} {\bibinfo {title} {Remarks on bloch's
+  method of sound waves applied to many-fermion problems},\ }\href
+  {https://doi.org/10.1143/ptp/5.4.544} {\bibfield  {journal} {\bibinfo
+  {journal} {Progress of Theoretical Physics}\ }\textbf {\bibinfo {volume}
+  {5}},\ \bibinfo {pages} {544} (\bibinfo {year} {1950})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Luttinger}(1963)}]{Luttinger_1963}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
+  {Luttinger}},\ }\bibfield  {title} {\bibinfo {title} {An exactly soluble
+  model of a many‐fermion system},\ }\href
+  {https://doi.org/10.1063/1.1704046} {\bibfield  {journal} {\bibinfo
+  {journal} {Journal of Mathematical Physics}\ }\textbf {\bibinfo {volume}
+  {4}},\ \bibinfo {pages} {1154} (\bibinfo {year} {1963})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Castellani}\ and\ \citenamefont {{Di
+  Castro}}(1999)}]{FermiLiquid_Breakdown_Castellani_1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Castellani}}\ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {{Di
+  Castro}}},\ }\bibfield  {title} {\bibinfo {title} {Breakdown of fermi liquid
+  in correlated electron systems},\ }\href
+  {https://doi.org/https://doi.org/10.1016/S0378-4371(98)00490-7} {\bibfield
+  {journal} {\bibinfo  {journal} {Physica A: Statistical Mechanics and its
+  Applications}\ }\textbf {\bibinfo {volume} {263}},\ \bibinfo {pages} {197}
+  (\bibinfo {year} {1999})},\ \bibinfo {note} {proceedings of the 20th IUPAP
+  International Conference on Statistical Physics}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Landau}(1957{\natexlab{b}})}]{FermiLiquid_Theory_Landau_1956}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {The theory of a fermi
+  liquid},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {JETP}\
+  }\textbf {\bibinfo {volume} {3}},\ \bibinfo {pages} {920} (\bibinfo {year}
+  {1957}{\natexlab{b}})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Luttinger}\ and\ \citenamefont
+  {Nozi\`eres}(1962)}]{FermiLiquid_Landau_Luttinger_1962}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
+  {Luttinger}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Nozi\`eres}},\ }\bibfield  {title} {\bibinfo {title} {Derivation of the
+  landau theory of fermi liquids. ii. equilibrium properties and transport
+  equation},\ }\href {https://doi.org/10.1103/PhysRev.127.1431} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume}
+  {127}},\ \bibinfo {pages} {1431} (\bibinfo {year} {1962})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Neilson}(1996)}]{FermiLiquid_review_Neilson_1996}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Neilson}},\ }\bibfield  {title} {\bibinfo {title} {Landau fermi liquid
+  theory},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Australian journal of physics}\ }\textbf {\bibinfo {volume} {49}},\ \bibinfo
+  {pages} {79} (\bibinfo {year} {1996})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mattis}\ and\ \citenamefont
+  {Lieb}(1965)}]{TLL_Mattis_1965}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~C.}\ \bibnamefont
+  {Mattis}}\ and\ \bibinfo {author} {\bibfnamefont {E.~H.}\ \bibnamefont
+  {Lieb}},\ }\bibfield  {title} {\bibinfo {title} {Exact solution of a
+  many‐fermion system and its associated boson field},\ }\href
+  {https://doi.org/10.1063/1.1704281} {\bibfield  {journal} {\bibinfo
+  {journal} {Journal of Mathematical Physics}\ }\textbf {\bibinfo {volume}
+  {6}},\ \bibinfo {pages} {304} (\bibinfo {year} {1965})}\BibitemShut {NoStop}%
+\end{thebibliography}%

@@ -67,6 +67,3 @@ logs/
 *.p
 *.bin
 *.claude
-TSAT/.git
-ExceptionalLL/.git
-ExceptionalLL/.gitignore

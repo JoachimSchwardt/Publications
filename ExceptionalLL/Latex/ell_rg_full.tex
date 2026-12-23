@@ -1,0 +1,370 @@
+\documentclass[english, parskip=full]{scrartcl}
+\usepackage[english]{babel}  % Sprache auf Deutsch 
+\usepackage[utf8]{inputenc}  % Kodierung der Datei
+\usepackage[left=2cm, right=2cm, top=2cm, bottom=3cm, footskip=1.5cm]{geometry}
+\input{preamble_shared}
+
+\newcommand{\SG}{\text{SG}}
+\newcommand{\tint}{\text{int}}
+\renewcommand{\c}{\text{c}}
+\renewcommand{\d}{\text{d}}
+\renewcommand{\i}{\text{i}}
+
+\newcommand*{\titel}{Exceptional Luttinger Liquid Renormalization Group}
+\newcommand*{\autor}{Joachim Schwardt}
+
+\hypersetup{pdfauthor={\autor}, pdftitle={\titel}}
+
+\title{\titel}
+\author{\autor}
+\date{\today}
+
+\begin{document}
+
+%\begin{titlepage}
+\maketitle  % Titel setzen
+%\tableofcontents  % Inhaltsverzeichnis setzen
+%\end{titlepage}
+
+\section{ELL Hamiltonian}
+The Exceptional Luttinger Liquid consists of three terms, $S=S_0+S_2+S_4$.
+The fixed point action is given by the standard interacting Luttinger Liquid,
+\begin{align}
+S_0 &= \frac{1}{2\pi K}\intx{0}{\beta}{ \intx{-L/2}{L/2}{\klb*{\frac{1}{v}\kla*{\partial_\tau\phi}^2 + v\kla*{\partial_x\phi}^2}}{x} }{\tau} = \frac{1}{2\pi K} \int \kla*{\nabla\phi}^2 \,\d^2r,
+\end{align}
+where $\tau=\i t$ is the imaginary time, $v$ a renormalized Fermi velocity and $\textbf{r}=(x,y)$ the euclidean coordinate with $y=v\tau$.
+The first perturbation is a standard sine-Gordon term with $b=4$,
+\begin{align}
+S_b^\SG &= \frac{g_b^\SG}{\alpha^2} \sum_{s=\pm 1} \int \powe{\i bs\phi}\,\d^2r.
+\end{align}
+The novel sine-Gordon-like perturbation is given by
+\begin{align}
+S_b &= \frac{g_b}{\alpha} \sum_{s,s_a=\pm 1} \int \powe{\i bs\phi} \partial_x\phi(\textbf{r}+s_aa)\,\d^2r.
+\end{align}
+The cumulant expansion reads
+\begin{align}
+\log\bra*{\powe{-S_\tint}}_\f &= -\bra*{S_\tint}_\f + \frac{1}{2} \bra*{S_\tint^2}_\f^\c + \dots
+\end{align}
+and requires computing ``fast'' averages.
+Here, we follow the prescription
+\begin{align}
+\int_\f &\rightarrow \int_\textbf{k} \klb*{f\kla*{\frac{k^2}{\Lambda^2}} - f\kla*{\frac{k^2}{\Lambda^2 \powe{-2\d l}}}} = -2\frac{\d l}{\Lambda^2} \int_\textbf{k} k^2 f'\kla*{\frac{k^2}{\Lambda^2}},
+\end{align}
+where $f(x)$ determines the form of the cut-off with $f(0)=1$ and $f(\infty)=0$ (to ensure tree-level invariance).
+For example, $f(x)=\Theta(1-x)$ gives a hard cut-off in momentum space, while $f(x)=\powe{-x}$ leads to gaussian integrals and strikes a balance between locality in both real and momentum space.
+
+To compute the averages, we make use of the remarkable identity
+\begin{align}
+\bra*{\prod \powe{C_j}} &= \powe{\frac{1}{2}\bra*{\kla*{\sum C_j}^2}} \powe{\frac{1}{2} \sum_{j<k} \klb*{C_j,C_k}} = \powe{\frac{1}{2} \sum \bra*{C_j^2}} \powe{\sum_{j<k} \bra*{C_jC_k}}.
+\end{align}
+The Fourier representation of the fields reads
+\begin{align}
+\phi(\textbf{r}) &= \frac{1}{\beta L} \sum_\textbf{q} \powe{\i\textbf{r}\cdot\textbf{q}} \phi(\textbf{q}),
+\end{align}
+where $\textbf{q}=(\omega_n^\B/v, k)$ and $\textbf{r}\cdot\textbf{q} = \omega_n^\B \tau - kx$ with $\omega_n^\B = \frac{2\pi n}{\beta}$ for $n\in\mathbb{Z}$.
+The action then takes the form
+\begin{align}
+S_0 &= \frac{1}{2\pi K \beta^2 L^2} \int \sum_{\textbf{q},\textbf{q}'} \powe{\i \textbf{r} \cdot \kla*{\textbf{q} + \textbf{q}'}} \i\textbf{q}\phi(\textbf{q}) \cdot \i\textbf{q}' \phi(\textbf{q}') = \frac{v}{2\pi K\beta L} \sum_\textbf{q} q^2 \abs*{\phi(\textbf{q})}^2.
+\end{align}
+
+\subsection{Fast and slow correlators}
+Field integration yields $\bra*{\phi(\textbf{q}_1) \phi(\textbf{q}_2)} = \delta_{\textbf{q}_1,-\textbf{q}_2} \frac{\pi K\beta L}{vq_1^2}$, and therefore
+\begin{align}
+\Phi_\f(\textbf{r}) &= \bra*{\phi_\f(\textbf{r})\phi_\f(0)}_\f = \frac{1}{\beta^2L^2} \sum_{\f,\f'} \powe{\i\textbf{r}\cdot \textbf{q}} \bra*{\phi_\f(\textbf{q})\phi_\f(\textbf{q}')}_\f = \frac{\pi K}{v\beta L} \sum_\f \powe{\i\textbf{r}\cdot \textbf{q}} \frac{1}{q^2}.
+\end{align}
+Taking the limit $L,\beta\rightarrow\infty$, we can rewrite this as
+\begin{align}
+\Phi_\f(\textbf{r}) &= \frac{\pi K}{v\beta L} \frac{L}{2\pi} \frac{\beta v}{2\pi} \int_\f \powe{\i\textbf{r}\cdot \textbf{q}} \frac{1}{q^2} = \frac{K\d l}{2} \tilde{\Phi}_\f(\textbf{r}),
+\end{align}
+where we defined
+\begin{align}
+\tilde{\Phi}_\f(\textbf{r}) &= -\frac{1}{\pi\Lambda^2} \intrnd{2}{\powe{\i\textbf{r}\cdot \textbf{q}} f'\kla*{\frac{q^2}{\Lambda^2}}}{q} = -\frac{1}{\pi \Lambda^2} \intx{0}{\infty}{ \intx{0}{2\pi}{ \powe{\i rq\cos\theta} f'\kla*{\frac{q^2}{\Lambda^2}}q }{\theta} }{q} \\
+&= -\frac{1}{\Lambda^2}  \intx{0}{\infty}{f'\kla*{\frac{q^2}{\Lambda^2}} J_0(rq)}{q^2} = -\intx{0}{\infty}{ f'(x) J_0\kla*{\Lambda r \sqrt{x}} }{x}.
+\end{align}
+Thus, independent from the choice of the cut-off function, the fast correlator only depends on the magnitude of $\textbf{r}$.
+
+Normal-ordering can usually be ignored so long as we only deal with pure sine-Gordon terms.
+However, in the case of expanding a vertex operator, we should be more careful and account for the factor
+\begin{align}
+\powe{\i sb\klb*{\phi_\s(\textbf{r}_1) - \phi_\s(\textbf{r}_2)}} &= \normord{\powe{\i sb\klb*{\phi_\s(\textbf{r}_1) - \phi_\s(\textbf{r}_2)}}} \bra*{\powe{\i bs\phi_\s(\textbf{r}_1)} \powe{\i bs\phi_\s(\textbf{r}_2)}}_\s = \normord{(\dots)} \powe{b^2\Phi_\s(\textbf{r})},
+\end{align}
+where $\Phi_\s(\textbf{r}) = \bra*{\phi_\s(\textbf{r})\phi_\s(0) - \phi_\s(0)^2}_\s$.
+The slow correlator is given by
+\begin{align}
+\Phi_\s(\textbf{r}) &= \frac{K}{4\pi} \int_\s \kla*{\powe{\i\textbf{r}\cdot \textbf{q}} - 1}\frac{1}{q^2} = \frac{K}{4\pi} \intrnd{2}{ f\kla*{\frac{q^2}{\Lambda^2}} \frac{\powe{\i \textbf{r}\cdot \textbf{q}} - 1}{q^2} }{q}\\ &= \frac{K}{4\pi} \intx{0}{\infty}{ f\kla*{\frac{q^2}{\Lambda^2}} \frac{1}{q} \intx{0}{2\pi}{ \kla*{\powe{\i qr\cos\vartheta} - 1} }{\vartheta} }{q} = \frac{K}{4} \intx{0}{\infty}{ f(u) \frac{J_0\kla*{\Lambda r\sqrt{u}} - 1}{u} }{u}.
+\end{align}
+The moments that occur in the RG calculation are then generically
+\begin{align}
+I(n,m) &= \int x^{2n} y^{2m} \tilde{\Phi}(r) \powe{b^2\Phi_\s(\textbf{r})} = 2\frac{B\kla*{n+\frac{1}{2}, m+\frac{1}{2}}}{\Lambda^{2n+2m+2}} C_{2n+2m+1},
+\end{align}
+where the coefficients are defined by
+\begin{align}
+C_n &= -\intx{0}{\infty}{\intx{0}{\infty}{f'(t) J_0\kla{s\sqrt{t}} s^n \powe{b^2 \frac{K}{4} \intx{0}{\infty}{ f(u) \frac{1}{u} \klb*{J_0\kla*{s\sqrt{u}} - 1} }{u}}}{s}}{t}.
+\end{align}
+If the series converges, we can solve the integral in the exponent via
+\begin{align}
+\intx{0}{\infty}{ f(u) \frac{1}{u} \klb*{J_0\kla*{s\sqrt{u}} - 1} }{u} &= \intx{0}{\infty}{ f(u) \frac{1}{u} \sum_{k\ge 1} \frac{(-1)^k}{k!^2} \kla*{\frac{us^2}{4}}^k }{u} \\
+&= \sum_{k\ge 1} \frac{(-1)^k}{k!^2} \frac{s^{2k}}{2^{2k}} \intx{0}{\infty}{f(u)u^{k-1}}{u} = \sum_{k\ge 1} \frac{(-1)^k}{k!^2} \frac{s^{2k}}{2^{2k}} \mathcal{M}\klc*{f}(k),
+\end{align}
+where $\mathcal{M}\klc*{f}(s) = \intx{0}{\infty}{u^{s-1} f(u)}{u}$ is the Mellin transform.
+
+For $f(x) = \powe{-x}$, the Mellin transform is $\mathcal{M}\klc*{f}(s) = \intx{0}{\infty}{u^{s-1} \powe{-u}}{u} = \Gamma(s)$. 
+%x=3.555531; n=np.arange(1,500)
+%np.sum((-x)**n/n/special.gamma(n+1)), -np.log(x)-special.exp1(x)-np.euler_gamma
+Using $\sum_{n\ge 1} \frac{(-z)^n}{n n!} = -\gamma - \log(z) - E_1(z)$, the coefficients become
+\begin{align}
+C_n &= \intx{0}{\infty}{ \intx{0}{\infty}{\powe{-t} J_0(s\sqrt{t}) s^n \powe{-b^2 \frac{K}{4} \klb*{\gamma + \log\kla*{\frac{s^2}{4}} + E_1\kla*{\frac{s^2}{4}}} } }{s} }{t}\\
+&= \powe{-b^2 \frac{K}{4}\kla*{\gamma - \log(2)}} \intx{0}{\infty}{ s^{n - b^2 \frac{K}{2}} \powe{-b^2 \frac{K}{4} E_1\kla*{\frac{s^2}{4}}} \intx{0}{\infty}{\powe{-t} J_0(s\sqrt{t})}{t} }{s}\\
+&= \powe{-b^2 \frac{K}{4}\gamma} 2^{b^2 \frac{K}{4}} \intx{0}{\infty}{ s^{n - b^2 \frac{K}{2}} \powe{-b^2 \frac{K}{4} E_1\kla*{\frac{s^2}{4}}} \powe{-\frac{s^2}{4}} }{s}\\
+&= \powe{-b^2 \frac{K}{4}\gamma} 2^{n - b^2 \frac{K}{4}} \intx{0}{\infty}{ u^{\frac{n-1}{2} - b^2 \frac{K}{4}} \powe{-b^2 \frac{K}{4} E_1(u)} \powe{-u} }{u},
+\end{align}
+%x=np.geomspace(1e-15,10,500); n=1; p=4
+%y=np.exp(-x-p*special.exp1(x))*x**(-p + (n-1)/2)
+%y2=np.exp(-x*(p+1)+p*(np.euler_gamma+x**2/4 - x**3/18))*x**((n-1)/2)
+%Using the power series for the exponential integral, we can approximate the coefficients as
+%\begin{align}
+%C_n &\approx 2^{n - p} \intx{0}{\infty}{ u^{\frac{n-1}{2}} \powe{-(p+1)u + \frac{p}{4} u^2 - \frac{p}{18}u^3} }{u},
+%\end{align}
+%where $p=b^2 \frac{K}{4}$.
+which can readily be integrated numerically.
+\section{RG Flow Equations}
+In this section, we compute the RG order by order via the cumulant expansion.
+We anticipate the hierarchy of perturbations generated at arbitrary degrees of separation, and thus include two sets of couplings: $g_{2mb}^\SG$ and $g_{mb}$.
+\subsection{Tree-level}
+The tree-level term is given by
+\begin{align}
+\bra*{S_b^\SG}_\f &= \frac{g_b^\SG}{\alpha^2} \sum_s \int \powe{\i bs\phi_\s} \bra*{\powe{\i bs\phi_\f}}_\f = \frac{g}{\alpha^2} \sum_s \int \powe{\i bs\phi_\s} \powe{-\frac{b^2}{2} \Phi_\f(0)} = \frac{{g_b^\SG}'}{g_b^\SG} S_{b,\s}^\SG,
+\end{align}
+where ${g_b^\SG}' = g_b^\SG\powe{-b^2\frac{K}{4} \d l}$, since $\tilde{\Phi}(0)=1$ regardless of the cut-off function.
+In $d=2$, there is no field renormalization (the fields must be dimensionless for $\cos(\phi)$ to make sense), and rescaling the variables gives a factor of $s=\powe{\d l}$ for every spatial variable (and $\frac{1}{s}$ for every derivative).
+Thus, ${g_b^\SG}' = g_b^\SG\powe{2-b^2\frac{K}{4} \d l}$.
+
+The other perturbation gives ($\tilde{\textbf{r}} = \textbf{r} + s_aa$)
+\begin{align}
+\bra*{S_b}_\f &= \frac{g_b}{\alpha} \sum_{s,s_a} \int \powe{\i bs\phi_s} \bra*{ \powe{\i bs\phi_\f} \partial_x \kla*{\phi_\s(\tilde{\textbf{r}}) + \phi_\f(\tilde{\textbf{r}})} }_\f\\
+&= \powe{-\frac{b^2}{2}\Phi_\f(0)} S_{b,\s} + \frac{g_b}{\alpha} \sum_{s,s_a} \int \powe{\i bs\phi_\s} s_a\partial_a\partial_J \bra*{\powe{\i bs\phi_\f} \powe{J\phi_\f(\tilde{\textbf{r}})}}_\f\\
+&= \powe{-\frac{b^2}{2}\Phi_\f(0)} S_{b,\s} + \frac{g_b}{\alpha} \sum_{s,s_a} \int \powe{\i bs\phi_\s} s_a \partial_a \partial_J \powe{\frac{1}{2} \kla*{J^2-b^2} \Phi_\f(0)} \powe{\i bsJ\Phi_\f(s_aa)}\\
+&= \powe{-\frac{b^2}{2}\Phi_\f(0)} S_{b,\s} + \frac{g_b}{\alpha} \sum_{s,s_a} \int \powe{\i bs\phi_\s} s_a \partial_a \powe{\frac{1}{2} \kla*{J^2-b^2} \Phi_\f(0)} \i bs\Phi_\f(s_aa),
+\end{align}
+where the second part vanishes due to the symmetry of $\Phi_\f$.
+Thus, $g_b' = g_b\powe{1-b^2\frac{K}{4} \d l}$.
+\subsection{One-loop corrections}
+\subsubsection{SG-SG terms}
+The pure sine-Gordon one-loop corrections are determined by
+\begin{align}
+\bra*{\kla*{S_b^\SG}^2}_\f^\c &= \frac{\kla*{g_b^\SG}^2}{\alpha^4} \sum_{s,s'} \int \powe{\i bs\phi_\s(\textbf{r}_1)} \powe{\i bs'\phi_\s(\textbf{r}_2)} \bra*{\powe{\i bs\phi_\f(\textbf{r}_1)} \powe{\i bs' \phi_\f(\textbf{r}_2)}}_\f^\c\\
+&= \frac{\kla*{g_b^\SG}^2}{\alpha^4} \sum_{s,s'} \int \powe{\i bs\phi_\s(\textbf{r}_1)} \powe{\i bs'\phi_\s(\textbf{r}_2)} \klc*{\powe{-b^2\Phi_\f(0)} \powe{-b^2ss' \Phi_\f(\textbf{r})} - \powe{-b^2 \Phi_\f(0)} }\\
+&=\frac{\kla*{g_b^\SG}^2 b^2}{\alpha^4} \frac{K}{2}\d l \sum_{s,s'} (-ss') \int \powe{\i bs\phi_\s(\textbf{r}_1)} \powe{\i bs'\phi_\s(\textbf{r}_2)} \tilde{\Phi}_\f(\textbf{r})\\
+&= \frac{\kla*{g_b^\SG}^2b^2}{\alpha^4} \frac{K}{2} \d l \sum_s \int \klc*{\powe{\i bs \klb*{\phi_\s(\textbf{r}_1) - \phi_\s(\textbf{r}_2)}} - \powe{\i bs \klb*{\phi_\s(\textbf{r}_1) + \phi_\s(\textbf{r}_2)}}} \tilde{\Phi}_\f(\textbf{r}) \equiv \textbf{I} + \textbf{II}.
+\end{align}
+This is where the assumption of a localized $\tilde{\Phi}$ comes into play.
+In order to make progress, we need to expand in terms of the relative coordinate $\textbf{r}$.
+The second term then becomes
+\begin{align}
+\textbf{II} &\simeq -\frac{g^2b^2}{\alpha^4} \frac{K}{2} \d l \sum_s \int \powe{\i 2bs \phi_\s(\textbf{R})} \tilde{\Phi}_\f(\textbf{r}) = \frac{2\pi K g^2 b^2}{(\Lambda\alpha)^2} f'(0) \d l \frac{1}{\alpha^2} \sum_s \int \powe{\i 2bs \phi_\s},
+\end{align}
+because $\int \tilde{\Phi}_\f(\textbf{r}) = -\frac{4\pi}{\Lambda^2} f'(0)$.
+This already demonstrates one of the key features of perturbative RG: Higher order terms typically spawn an entire hierarchy of new contribution.
+Although the original model only contains a single sine-Gordon term with $g\equiv g_b$, at one-loop order we generate a new term $\sim S_{2b}$ (this corresponds to one degree of separation).
+
+The first term requires a bit more care, because we should normal-order before trying to expand the exponential.
+To do this, note that
+\begin{align}
+\prod \powe{\i A_j \phi_j} = \normord{\prod \powe{\i A_j \phi_j}} \cdot \const,
+\end{align}
+where the constant is yet to be determined.
+This structure immediately follows from repeatedly applying the Baker-Campbell-Hausdorff formula and realizing that the commutators of any $\phi_j$ are number valued (since $\phi\sim \sum b_q + b_q^\dagger$).
+Determining the constant is then straight-forward, because the expectation value of the normal-ordered product is 1.
+Consequently,
+\begin{align}
+\const &= \bra*{\prod \powe{\i A_j \phi_j}} = \powe{-\frac{1}{2} \sum A_j^2 \bra*{\phi(0)^2}} \powe{-\sum_{j<k} A_jA_k \bra*{\phi(\textbf{r}_j) \phi(\textbf{r}_k)}}.
+\end{align}
+In our case, the fields only contain slow modes and therefore both the expectation value and the normal-ordering are also with respect to the slow modes.
+For the explicit example,
+\begin{align}
+\textbf{I} &= \frac{g^2b^2}{\alpha^4} \frac{K}{2}\d l \sum_s \int \normord{\powe{\i bs \klb*{\phi_\s\kla*{\textbf{R} + \frac{\textbf{r}}{2}} - \phi_\s\kla*{\textbf{R} - \frac{\textbf{r}}{2}}}}} \powe{b^2 \bra*{\phi_\s(\textbf{r}) \phi_\s(0) - \phi_\s(0)^2} } \tilde{\Phi}_\f(\textbf{r})\\
+&\simeq \frac{g^2b^2}{\alpha^4} \frac{K}{2}\d l \sum_s\int  \normord{\powe{\i bs \textbf{r}\cdot \nabla_\textbf{R} \phi_\s(\textbf{R})}} \powe{b^2 \Phi_\s(\textbf{r}) } \tilde{\Phi}_\f(\textbf{r})\\
+&\simeq -\frac{g^2b^4}{\alpha^4} \frac{K}{2}\d l \sum_s \int \normord{\kla*{\textbf{r}\cdot \nabla_\textbf{R} \phi_\s(\textbf{R})}^2} \powe{b^2 \Phi_\s(\textbf{r}) } \tilde{\Phi}_\f(\textbf{r})\\
+&= -\frac{g^2b^4}{\alpha^4} \frac{K}{2}\d l \int \normord{\kla*{\nabla_\textbf{R} \phi_\s(\textbf{R})}^2} \int x^2 \powe{b^2 \Phi_\s(\textbf{r}) } \tilde{\Phi}_\f(\textbf{r})\\
+&= -\frac{g^2b^4}{\alpha^4} \pi K^2 \d l I(1,0) S_{0,\s}.
+\end{align}
+The contribution to the effective action is $-\frac{1}{2} \bra*{S_b^2}_\f$, i.e.
+\begin{align}
+\frac{1}{K'} &= \frac{1}{K}\kla*{1 + \frac{\pi K^2g^2b^4}{2\alpha^4} I(1,0) \d l},
+\end{align}
+which, using $\frac{1}{K+\d K} - \frac{1}{K} = -\frac{\d K}{K^2}$, can be rewritten as $\beta_K^{(1)} = -\frac{\pi K^3{g^\SG_b}^2b^4}{2\alpha^4} I(1,0)$.
+The new sine-Gordon term gives $\beta_{g_{2b}^\SG}^{(1)} = -\frac{\pi K {g_b^\SG}^2b^2}{(\Lambda\alpha)^2}$.
+Let us now also consider the general mixed terms
+\begin{align}
+\bra*{S_{nb}^\SG S_{mb}^\SG}_\f^\c &= \frac{g_{nb}^\SG g_{mb}^\SG}{\alpha^4} \sum_{s,s'} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \bra*{\powe{\i nbs\phi_\f(\textbf{r}_1)} \powe{\i mbs' \phi_\f(\textbf{r}_2)}}_\f^\c\\
+&= \frac{g_{nb}^\SG g_{mb}^\SG}{\alpha^4} \sum_{s,s'} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \powe{-nmb^2\Phi_\f(0)} \klc*{\powe{-nmb^2ss' \Phi_\f(\textbf{r})} - 1 }\\
+&=\frac{g_{nb}^\SG g_{mb}^\SG b^2}{\alpha^4} \frac{K}{2}\d l \sum_{s,s'} (-ss') \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \tilde{\Phi}_\f(\textbf{r})\\
+&= \frac{g_{nb}^\SG g_{mb}^\SG nm b^2}{\alpha^4} \frac{K}{2} \d l \sum_s \int \klc*{\powe{\i bs \klb*{n\phi_\s(\textbf{r}_1) - m\phi_\s(\textbf{r}_2)}} - \powe{\i bs \klb*{n\phi_\s(\textbf{r}_1) + m\phi_\s(\textbf{r}_2)}}} \tilde{\Phi}_\f(\textbf{r}).
+\end{align}
+Since $n\neq m$, both of these contributions are once again approximately sine-Gordon terms, i.e.
+\begin{align}
+\bra*{S_{nb} S_{mb}}_\f^\c &\simeq \frac{2\pi K g_{nb}^\SG g_{mb}^\SG nm b^2}{(\Lambda\alpha)^2} f'(0) \d l  \klc*{\frac{S_{(n+m)b,\s}^\SG}{g_{(n+m)b}^\SG} - \frac{S_{|n-m|b,\s}^\SG}{g_{|n-m|b}^\SG}}.
+\end{align}
+Note that all of these mixed terms also appear with swapped $n$ and $m$, and due to the symmetry in this example this gives an extra factor of 2.
+
+\subsubsection{SG-ESG terms}
+The mixed terms for the sine-Gordon and exceptional sine-Gordon perturbations read
+\begin{align}
+\bra*{S_{nb}^\SG S_{mb}}_\f^\c &= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \sum_{s,s',s_a} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \bra*{\powe{\i nbs\phi_\f(\textbf{r}_1)}; \powe{\i mbs'\phi_\f(\textbf{r}_2)} \partial_{x_3} \phi(\textbf{r}_3)}_\f^\c = \textbf{I} + \textbf{II}.
+\end{align}
+The first term yields
+\begin{align}
+\textbf{I} &= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \sum_{s,s',s_a} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \phi_\s(\textbf{r}_3) \bra*{\powe{\i nbs\phi_\f(\textbf{r}_1)} \powe{\i mbs\phi_\f(\textbf{r}_2)} }_\f^\c\\
+&= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \sum_{s,s',s_a} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \phi_\s(\textbf{r}_3) (-nmb^2ss') \Phi_\f(\textbf{r})\\
+&= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \frac{Knmb^2}{2} \d l \sum_{s,s_a} \int \klc*{\powe{\i nbs\phi_\s(\textbf{r}_1) -\i mbs\phi_\s(\textbf{r}_2)} - \powe{\i nbs\phi_\s(\textbf{r}_1) + \i mbs\phi_\s(\textbf{r}_2)}} \partial_{x_3} \phi_\s(\textbf{r}_3) \tilde{\Phi}_\f(\textbf{r}).
+\end{align}
+Writing $\textbf{I}=\textbf{I}_1+\textbf{I}_2$, we have
+\begin{align}
+\textbf{I}_2 &\approx -\frac{g_{nb}^\SG g_{mb}}{\alpha^3} \frac{Knmb^2}{2} \d l \sum_{s,s_a} \int \powe{\i (n+m)bs\phi_\s(\textbf{R})} \partial_{x_3} \phi_\s(\textbf{r}_3) \int \tilde{\Phi}_\f = -\frac{g_{nb}^\SG g_{mb} b^2}{(\Lambda\alpha)^2} 2\pi Knm \d l \frac{S_{(n+m)b,\s}}{g_{(n+m)b}},\\
+\textbf{I}_1 &\approx \frac{g_{nb}^\SG g_{mb} b^2}{(\Lambda\alpha)^2} 2\pi Knm \d l \frac{S_{|n-m|b,\s}}{g_{|n-m|b}}.
+\end{align}
+For $n=m$ we ought to be more careful with the latter, and instead use normal-ordering to expand the exponential, i.e.
+\begin{align}
+\textbf{I}_1 &= \frac{g_{nb}^\SG g_{nb}b^2}{\alpha^3} \frac{Kn^2}{2} \d l \sum_{s,s_a} \int \normord{\powe{\i nbs \klb*{\phi_\s\kla*{\textbf{R} + \frac{\textbf{r}}{2}} - \phi_\s\kla*{\textbf{R} - \frac{\textbf{r}}{2}}}}} \powe{b^2 \Phi_\s(\textbf{r})} \partial_{x_3} \phi_\s(\textbf{r}_3) \tilde{\Phi}_\f(\textbf{r})\\
+&\approx \frac{g_{nb}^\SG g_{nb}b^2}{\alpha^3} \frac{Kn^2}{2} \d l \sum_{s,s_a} \int \normord{\powe{\i nbs\textbf{r}\cdot \nabla_\textbf{R}\phi_\s(\textbf{R})}} \partial_{X_3} \phi_\s\kla*{\textbf{R} + \frac{\textbf{r}}{2} + s_aa} \powe{b^2\Phi_\s(\textbf{r})} \tilde{\Phi}_\f(\textbf{r}).
+\end{align}
+However, due to symmetry, only terms with at least three fields or three derivatives contribute, rendering this a higher order correction.
+The second term yields
+\begin{align}
+\textbf{II} &= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \sum_{s,s',s_a} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \partial_J \bra*{\powe{\i nbs\phi_\f(\textbf{r}_1)}; \powe{\i mbs'\phi_\f(\textbf{r}_2)} \powe{J\phi_\f(\textbf{r}_3)}}_\f^\c\\
+&= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \sum_{s,s',s_a} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \partial_J \powe{\i nbsJ\Phi_\f(\textbf{r}_{13}) - nmb^2 ss'\Phi_\f(\textbf{r})}\\
+&= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \sum_{s,s',s_a} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \i nbs\Phi_\f(\textbf{r}_{13})\\
+&= \frac{g_{nb}^\SG g_{mb}}{\alpha^3} \frac{Knb}{2} \d l \sum_{s,s',s_a} \i s \int \powe{\i nbs\phi_\s(\textbf{r}_1) + \i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \tilde{\Phi}_\f(\textbf{r}_{13}) = \textbf{II}_1 + \textbf{II}_2.
+\end{align}
+The first of these corresponds to $s'=s$ and gives
+\begin{align}
+\textbf{II}_1 &\approx \frac{g_{nb}^\SG g_{mb} b}{\alpha^3} \frac{Kn}{2} \d l \sum_{s,s',s_a} \i s \int \powe{\i (n+m)b s\phi_\s(\textbf{R})} \partial_x \tilde{\Phi}_\f(\textbf{r}+s_aa) = 0.
+\end{align}
+The second corresponds to $s'=-s$ and vanishes in a similar way, except when $n=m$.
+Then we instead have
+\begin{align}
+\textbf{II}_2 &\approx \frac{g_{nb}^\SG g_{nb} b}{\alpha^3} \frac{Kn}{2} \d l \sum_{s,s',s_a} \i s \int \normord{\powe{\i nbs\textbf{r}\cdot \nabla_\textbf{R}\phi_\s(\textbf{R})}} \powe{b^2 \Phi_\s(\textbf{r})} \partial_x \tilde{\Phi}_\f(\textbf{r}+s_aa)\\
+&\approx \frac{g_{nb}^\SG g_{nb} b}{\alpha^3} \frac{Kn}{2} \d l \sum_{s,s',s_a} \i s \int \frac{1}{2} \normord{\kla*{\i nbs\textbf{r}\cdot \nabla_\textbf{R}\phi_\s(\textbf{R})}^2} \powe{b^2 \Phi_\s(\textbf{r})} \partial_x \tilde{\Phi}_\f(\textbf{r}+s_aa) = 0.
+\end{align}
+Within the approximation of neglecting $\mathcal{O}\kla*{\partial^3,\phi^3}$, this also does not contribute.
+Therefore, the mixed contributions boil down to
+\begin{align}
+\bra*{S_{nb}^\SG S_{mb}}^\c_\f &\approx \frac{2\pi K g_{nb}^\SG g_{mb} b^2 nm}{(\Lambda\alpha)^2} \d l \klc*{\frac{S_{|n-m|b,\s}}{g_{|n-m|b}} (1 - \delta_{n,m}) - \frac{S_{(n+m)b,\s}}{g_{(n+m)b}}} = \bra*{S_{mb} S_{nb}^\SG}^\c_\f.
+\end{align}
+
+\subsubsection{ESG-ESG terms}
+The pure exceptional sine-Gordon perturbations lead to
+\begin{align}
+\bra*{S_{nb} S_{mb}}_\f^\c &= \frac{g_{nb}g_{mb}}{\alpha^2} \sum_{s,s',s_a,s_a'} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \bra*{\powe{\i nbs\phi_\f(\textbf{r}_1)} \partial_{x_3} \phi(\textbf{r}_3); \powe{\i mbs'\phi_\f(\textbf{r}_2)} \partial_{x_4}\phi_\s(\textbf{r}_4)}_\f^\c,
+\end{align}
+which we split into four distinct terms $\textbf{I} + \textbf{II} + \textbf{III} + \textbf{IV}$.
+The simplest of these is
+\begin{align}
+\textbf{I} &= \frac{g_{nb}g_{mb}}{\alpha^2} \sum_{s,s',s_a,s_a'} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \phi_\s(\textbf{r}_3) \partial_{x_4} \phi_\s(\textbf{r}_4) \klc*{\powe{-nmb^2ss' \Phi_\f(\textbf{r})} - 1}\\
+&= \frac{g_{nb}g_{mb}b^2}{\alpha^2} \frac{K nm}{2} \d l \sum_{s,s',s_a,s_a'} (-ss') \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \phi_\s(\textbf{r}_3) \partial_{x_4} \phi_\s(\textbf{r}_4) \tilde{\Phi}_\f(\textbf{r})\\
+&\approx \frac{g_{nb}g_{mb}b^2}{\alpha^2} \frac{K nm}{2} \d l \sum_{s,s',s_a,s_a'} (-ss') \int \powe{\i (ns+ms') b\phi_\s(\textbf{R})} \kla*{\partial_{X} \phi_\s(\textbf{R})}^2 \tilde{\Phi}_\f(\textbf{r}).
+\end{align}
+For $n\neq m$, this corresponds to a higher order perturbation, which we do not take into account here (although one might gain from considering 2DoS feedback into the main coupling).
+Otherwise, we once again need to expand
+\begin{align}
+\textbf{I} &\approx \frac{g_{nb}^2b^2}{\alpha^2} \frac{K n^2}{2} \d l \sum_{s,s_a,s_a'} \int \normord{\powe{\i nbs \textbf{r}\cdot \nabla_\textbf{R}\phi_\s(\textbf{R})}} \powe{b^2n^2 \Phi_\s(\textbf{r})} \kla*{\partial_{X} \phi_\s(\textbf{R})}^2 \tilde{\Phi}_\f(\textbf{r})\\
+&\approx \frac{4K g_{nb}^2b^2n^2}{\alpha^2} \d l \int \kla*{\partial_X\phi_\s(\textbf{R})}^2 I(0,0; nb).
+\end{align}
+The second term yields
+\begin{align}
+\textbf{II} &= \frac{g_{nb}g_{mb}}{\alpha^2} \sum_{s,s',s_a,s_a'} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_4}\phi_\s(\textbf{r}_4) \partial_{x_3} \partial_J \bra*{\powe{\i nbs\phi_\f(\textbf{r}_1)} \powe{J\phi(\textbf{r}_3)}; \powe{\i mbs'\phi_\f(\textbf{r}_2)}}_\f^\c\\
+&= \frac{g_{nb}g_{mb}}{\alpha^2} \frac{K mb}{2} \d l \sum_{s,s',s_a,s_a'} \int \powe{\i nbs\phi_\s(\textbf{r}_1)} \powe{\i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_4}\phi_\s(\textbf{r}_4) \partial_{x_3} \i s'\tilde{\Phi}_\f(\textbf{r}_{23}).
+\end{align}
+For $s'=s$, this once again vanishes up to higher order terms.
+As above, we only get a contribution for $n=m$, i.e.
+\begin{align}
+\textbf{II} &\approx \frac{g_{nb}^2 nb}{\alpha^2} \frac{K}{2} \d l \sum_{s,s_a,s_a'} \int \normord{\powe{\i nbs \textbf{r} \cdot \nabla_\textbf{R} \phi_\s(\textbf{R})}} \powe{b^2n^2 \Phi_\s(\textbf{r})} (-\i s) \partial_{X} \phi_\s(\textbf{R}) \partial_x \tilde{\Phi}_\f(\textbf{r} + s_aa)\\
+&\approx \frac{g_{nb}^2 n^2b^2}{\alpha^2} \frac{K}{2} \d l \sum_{s,s_a,s_a'} \int \textbf{r} \cdot \nabla_\textbf{R} \phi_\s(\textbf{R}) \partial_{X} \phi_\s(\textbf{R}) \powe{b^2n^2 \Phi_\s(\textbf{r})} \partial_x \tilde{\Phi}_\f(\textbf{r} + s_aa)\\
+&= -\frac{g_{nb}^2 n^2b^2}{\alpha^2} K \d l \sum_{s,s_a} \int \kla*{\partial_X\phi_\s(\textbf{R})}^2 \int \powe{b^2n^2\Phi_\s(\textbf{r})} x \frac{\Lambda^2}{2} (x+s_aa) \tilde{\Phi}_\f(\textbf{r}+s_aa)\\
+&\approx -\frac{g_{nb}^2 n^2b^2}{\alpha^2} 2K \d l \int \kla*{\partial_X\phi_\s}^2 \Lambda^2 I(1,0).
+\end{align}
+Due to the chain rule, the third term is identical up to a minus sign; hence $\textbf{III} = -\textbf{II}$, so the terms cancel either way.
+Finally, the fourth term takes the form
+\begin{align}
+\textbf{IV} &= \frac{g_{nb} g_{mb}}{\alpha^2} \frac{K}{2} \d l\sum_{s,s',s_a,s_a'} \int \powe{\i nbs\phi_\s(\textbf{r}_1) + \i mbs'\phi_\s(\textbf{r}_2)} \partial_{x_3} \partial_{x_4} \tilde{\Phi}_\f(\textbf{r}_{34})\\
+&= \frac{g_{nb} g_{mb} nmb^2}{\alpha^2} \frac{K}{2} \d l \sum_{s,s',s_a,s_a'} (-ss') \int \powe{\i nbs\phi_\s(\textbf{r}_1) + \i mbs'\phi_\s(\textbf{r}_2)} \kla*{\partial_{x_1} \phi_\s(\textbf{r}_1)} \kla*{\partial_{x_2} \phi_\s(\textbf{r}_2)} \tilde{\Phi}_\f(\textbf{r}_{34})\\
+&\approx \frac{g_{nb} g_{mb} nmb^2}{\alpha^2} 2K \d l \sum_{s,s'} (-ss') \int \powe{\i b (ns + ms') \phi_\s(\textbf{R})} \kla*{\partial_{X} \phi_\s(\textbf{R})}^2 \tilde{\Phi}_\f(\textbf{r}).
+\end{align}
+This term contains many higher order corrections, but within our SG-ESG approximation scheme, all of these are neglected.
+Thus, we only get a correction for $n=m$ and $s=-s'$, which reads
+\begin{align}
+\textbf{IV} &\approx \frac{g_{nb}^2 n^2b^2}{(\Lambda\alpha)^2} 16\pi K \d l \int \kla*{\partial_X\phi_\s}^2.
+\end{align}
+\subsubsection{Summary}
+The one-loop corrections are
+\begin{align}
+\bra*{S_{nb}^\SG S_{nb}^\SG}_\f^\c &\approx \frac{2\pi K \kla*{g_{nb}^\SG}^2 n^2 b^2}{(\Lambda\alpha)^2} f'(0) \d l \frac{S_{2nb,\s}^\SG}{g_{2nb}^\SG} - \frac{\pi^2 K^2 \kla*{g_{nb}^\SG}^2n^4b^4}{(\Lambda\alpha)^4} C_3(nb,K) \d l S_{0,\s},\\
+\bra*{S_{nb}^\SG S_{mb}^\SG}_\f^\c &\approx \frac{2\pi K g_{nb}^\SG g_{mb}^\SG nm b^2}{(\Lambda\alpha)^2} f'(0) \d l  \klc*{\frac{S_{(n+m)b,\s}^\SG}{g_{(n+m)b}^\SG} - \frac{S_{|n-m|b,\s}^\SG}{g_{|n-m|b}^\SG}},\\
+\bra*{S_{nb}^\SG S_{mb}}_\f^\c &\approx \frac{2\pi K g_{nb}^\SG g_{mb} nmb^2}{(\Lambda\alpha)^2} f'(0) \d l \klc*{\frac{S_{(n+m)b,\s}}{g_{(n+m)b}} - \frac{S_{|n-m|b,\s}}{g_{|n-m|b}} (1 - \delta_{n,m})} \approx \bra*{S_{mb} S_{nb}^\SG}_\f^\c,\\
+\bra*{S_{nb} S_{mb}}_\f^\c &\approx \delta_{n,m} \frac{2 + C_1(nb,K)}{(\Lambda\alpha)^2} 8\pi K g_{nb}^2n^2b^2\d l \int \kla*{\partial_X\phi_\s}^2.
+\end{align}
+The coefficients of the fixed point action change according to
+\begin{align}
+\frac{v'}{2\pi K'} &= \frac{v}{2\pi K} + \frac{\pi K \kla*{g_{nb}^\SG}^2 n^4b^4}{4(\Lambda\alpha)^4} C_3(nb,K) v \d l - \frac{4\pi K g_{nb}^2n^2b^2}{(\Lambda\alpha)^2} \klb*{2 + C_1(nb,K)} v\d l,\\
+\frac{1}{2\pi K'v'} &= \frac{1}{2\pi Kv} + \dots C_3 \frac{1}{v} \d l.
+\end{align}
+Writing this as $\frac{v'}{K'} = \frac{v}{K} + \Delta_1 v\d l$ and $\frac{1}{K'v'} = \frac{1}{Kv} + \Delta_2 \frac{1}{v} \d l$, we have
+\begin{align}
+\frac{\d v}{\d l} &= \frac{Kv}{2}(\Delta_1 - \Delta_2)\quad \text{and}\quad \frac{\d K}{\d l} = -\frac{K^2}{2} (\Delta_1 + \Delta_2).
+\end{align}
+In our case, $\Delta_2 = \frac{\pi^2 K \kla*{g_{nb}^\SG}^2 n^4b^4}{2(\Lambda\alpha)^4} C_3(nb,K)$ and $\Delta_1 = \Delta_2 - \frac{8\pi^2K g_{nb}^2 n^2b^2 }{(\Lambda\alpha)^2} \klb*{2 + C_1(nb,K)}$.
+Thus,
+\begin{align}
+\frac{\d K}{\d l} &= -\frac{\pi^2 K^3 \kla*{g_{nb}^\SG}^2 n^4b^4}{2(\Lambda\alpha)^4} C_3(nb,K) + \frac{4\pi^2K^3 g_{nb}^2 n^2b^2 }{(\Lambda\alpha)^2} \klb*{2 + C_1(nb,K)},\\
+\frac{\d v}{\d l} &= -v\frac{4\pi^2K^2 g_{nb}^2 n^2b^2 }{(\Lambda\alpha)^2} \klb*{2 + C_1(nb,K)}.
+\end{align}
+
+
+\subsection{Final result}
+The full RG flow equations for the ELL up to one-loop order (and disregarding structurally different terms) are
+\begin{align*}
+\frac{\d v}{\d l} &= -v \frac{4\pi^2 K^2b^2}{(\Lambda\alpha)^2} \sum_{n\ge 1} g_{nb}^2 n^2 \klb*{2 + C_1(nb,K)},\\
+\frac{\d K}{\d l} &= \frac{\pi^2 K^3 b^2}{2(\Lambda\alpha)^2} \sum_{n\ge 1} \klc*{ 8 g_{nb}^2 n^2 \klb*{2 + C_1(nb,K)} - \kla*{g_{nb}^\SG}^2 n^4 C_3(nb,K) \frac{b^2}{(\Lambda\alpha)^2}  },\\
+\frac{\d g_{b}^\SG}{\d l} &= \kla*{2 - b^2 \frac{K}{4}} g_{b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{ - g_{b}^\SG g_{2b}^\SG 2 - g_{2b}^\SG g_{3b}^\SG 6 - g_{3b}^\SG g_{4b}^\SG 12 + \dots},\\
+\frac{\d g_{2b}^\SG}{\d l} &= \kla*{2 - (2b)^2 \frac{K}{4}} g_{2b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{ \frac{\kla*{g_{b}^\SG}^2}{2} - g_{b}^\SG g_{3b}^\SG 3 - g_{2b}^\SG g_{4b}^\SG 8 - g_{3b}^\SG g_{5b}^\SG 15 + \dots},\\
+\frac{\d g_{3b}^\SG}{\d l} &= \kla*{2 - (3b)^2 \frac{K}{4}} g_{3b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{ g_{b}^\SG g_{2b}^\SG 2 - g_{b}^\SG g_{4b}^\SG 4 - g_{2b}^\SG g_{5b}^\SG 10 - g_{3b}^\SG g_{6b}^\SG 18 + \dots},\\
+\frac{\d g_{4b}^\SG}{\d l} &= \kla*{2 - (4b)^2 \frac{K}{4}} g_{4b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{ \frac{\kla*{g_{2b}^\SG}^2}{2} 2^2 + g_{b}^\SG g_{3b}^\SG 3 - g_{b}^\SG g_{5b}^\SG 5 - g_{2b}^\SG g_{6b}^\SG 12 + \dots},\\
+&\vdots\\
+\frac{\d g_{b}}{\d l} &=  \kla*{1 - b^2 \frac{K}{4}} g_{b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{ - 2g_{b} g_{2b}^\SG - 2g_{2b} g_{b}^\SG - 3g_{b} g_{3b}^\SG - 3g_{3b} g_{b}^\SG + \dots},\\
+\frac{\d g_{2b}}{\d l} &=  \kla*{1 - (2b)^2 \frac{K}{4}} g_{2b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{g_{b} g_{b}^\SG - 3g_{b} g_{3b}^\SG - 3g_{3b} g_{b}^\SG - 4g_{b} g_{4b}^\SG - 4g_{4b} g_{b}^\SG + \dots},\\
+\frac{\d g_{3b}}{\d l} &=  \kla*{1 - (3b)^2 \frac{K}{4}} g_{3b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{2g_{b} g_{2b}^\SG + 2g_{2b} g_{b}^\SG - 4g_{b} g_{4b}^\SG - 4g_{4b} g_{b}^\SG - 10g_{2b} g_{5b}^\SG  + \dots},\\
+\frac{\d g_{4b}}{\d l} &=  \kla*{1 - (4b)^2 \frac{K}{4}} g_{4b} + \frac{2\pi K b^2}{(\Lambda\alpha)^2} \klc*{3g_{b} g_{3b}^\SG + 3g_{3b} g_{b}^\SG + 4g_{2b} g_{2b}^\SG - 5g_{b} g_{5b}^\SG - 5g_{5b} g_{b}^\SG + \dots},\\
+&\vdots
+\end{align*}
+%l_vals = get_l_vals()
+%Kv0 = np.array([1, 1])
+%g_sg0 = np.array([0, 0.1, 0, 0, 0, 0]); n_sg = g_sg0.size
+%g_esg0 = np.array([0.1, 0, 0, 0, 0, 0]); n_esg = g_esg0.size
+%couplings0 = np.concatenate((g_sg0, g_esg0, Kv0))
+%couplings = get_rg_flow(rg_beta_ell, couplings0, l_vals, args=(2, n_sg, n_esg))
+%g_sg = couplings[:, :n_sg]
+%g_esg = couplings[:, n_sg:n_sg+n_esg]
+%K, v = couplings[:, -2:].T
+%colors = mpl_special.Colors().colors
+%fig, ax = plt.subplots()
+%ax.plot(l_vals, g_sg, c=colors[0])
+%ax.plot(l_vals, g_esg, c=colors[1])
+%ax.plot(l_vals, K, c=colors[2])
+%ax.plot(l_vals, v, c=colors[3])
+%tlk.autoformat(ax, xlabel="$l$")
+%mpl_special.embed_labels(fig, ax)
+
+%u_a=0.1; u_b=0.08; alpha=2
+%beta=20
+%#K=0.465; v=0.44; g=0.115
+%K=2.16; v=0.42; g=0.02
+%beta=1
+%K=1.213; v=0.53; g=6.4
+
+
+
+\begin{thebibliography}{9}
+\bibitem{NIST_Bessel} NIST Definite Integrals of Bessel Functions, \url{https://dlmf.nist.gov/10.22}, 30th,\,May~2024.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,211 @@
+\documentclass[english, parskip=full]{scrartcl}
+\usepackage[english]{babel}  % Sprache auf Deutsch 
+\usepackage[utf8]{inputenc}  % Kodierung der Datei
+\usepackage[left=2cm, right=2cm, top=2cm, bottom=3cm, footskip=1.5cm]{geometry}
+
+\newcommand*{\Title}{Integration for the Matsubara GF of the ELL}
+\newcommand*{\Author}{Joachim Schwardt}
+
+\input{preamble_shared.tex}
+\input{preamble.tex}
+\input{glossary.tex}
+
+
+\title{\Title}
+\author{\Author}
+\date{\today}
+
+\begin{document}
+
+%\begin{titlepage}
+\maketitle  % Titel setzen
+%\tableofcontents  % Inhaltsverzeichnis setzen
+%\end{titlepage}
+
+\section{Zeroth order}
+\subsection{Brute force integration}
+It is sufficient to compute any of the $J_{b,N}$-integrals, in the sense that knowledge for the case of some fixed $N$ immediately yields all other functions via induction.
+The real time argument we consider in the next section only applies to $N=1$, but for the direct evaluation of the integral it is more convenient to use $N=0$ for symmetry reasons.
+Thus, we seek to compute
+\begin{align}
+J_{b,0}(k,2\i n) &= \intx{0}{\pi}{\intr{\powe{2\i n\tau - \i kx} \csc(z_+)^b \csc(z_-)^b}{x} }{\tau},
+\end{align}
+where $z_\pm = \tau \pm \i x$.
+The cosecant-product can be rewritten as
+\begin{align}
+\frac{2\i}{\powe{\i \tau -x}-\powe{-\i\tau +x}} \frac{2\i}{\powe{\i \tau + x}-\powe{-\i\tau-x}} &= \frac{-4\powe{2\i\tau}}{\powe{2\i\tau} - \powe{2x}} \frac{1}{\powe{2\i\tau} - \powe{-2x}}.
+\end{align}
+With the complex substitution $z=\powe{2\i\tau}$ we can then translate the integral into
+\begin{align}
+\frac{1}{4\i} 4^{b} \powe{\i\pi b} \intr{ \powe{-\i \frac{k}{2} x}\int_{|z|=1} \frac{z^{n-1+b}}{\kla*{z-\powe{x}}^b \kla*{z - \powe{-x}}^b}\,\d z }{x}.
+\end{align}
+Due to the symmetry in $x$, we can limit the integral to $x>0$ and write
+\begin{align}
+-\i 2^{2b-2} \powe{\i \pi b} \intx{0}{\infty}{2\cos \kla*{ \frac{k}{2}x} \int_{|z|=1} \frac{z^{n-1+b}}{\kla*{z-\powe{x}}^b \kla*{z - \powe{-x}}^b} \,\d z }{x}.
+\end{align}
+For sufficiently large $n$, the only pole inside the contour is at $z_0 = \powe{-x}$.
+The contour integral can then be solved via the residue theorem for poles of integer order,
+\begin{align}
+\int_{|z|=1} \frac{f(z)}{\kla*{z - z_0}^b}\,\d z &= \frac{2\pi\i}{\Gamma(b)} \lim_{z\rightarrow z_0} \frac{\d^{b-1} }{\d z^{b-1}} \klb*{\kla*{z-z_0}^b f(z)}.
+\end{align}
+In our case, this requires evaluating the higher order derivative\footnote{$\frac{\d^\alpha}{\d z^\alpha} z^\beta = \frac{\Gamma(\beta+1)}{\Gamma(\beta+1-\alpha)} z^{\beta-\alpha}$.}
+\begin{align}
+\frac{\d^{b-1}}{\d z^{b-1}} z^{n-1+b} \kla*{z-\powe{x}}^{-b} &= \sum_{j=0}^{b-1} \binom{b-1}{j} \klb*{\frac{\d^{b-1-j}}{\d z^{b-1-j}} z^{n-1+b}} \klb*{\frac{\d^j}{\d z^j} \kla*{z-\powe{x}}^{-b} }\\
+&= \sum_{j=0}^{b-1} \binom{b-1}{j} \frac{\Gamma\kla*{n+b}}{\Gamma\kla*{n+1+j}} z^{n+j} \frac{\Gamma\kla*{1-b}}{\Gamma\kla*{1-b-j}} \kla*{z - \powe{x}}^{-b-j}.
+\end{align}
+Inserting this into the integral yields
+\begin{align}
+J_{b,0}(2k,2\i n) &= -\i 2^{2b-2} \powe{\i\pi b} \intx{0}{\infty}{ 2\cos\kla*{kx} \frac{2\pi\i \Gamma(1-b)}{\Gamma(b)} \sum_{j=0}^{b-1} \binom{b-1}{j} \frac{\powe{-x(n+j)} \kla*{\powe{-x} - \powe{x}}^{-b-j} }{\Gamma(n+1+j) \Gamma(1-b-j)} }{x}\\
+&= \pi 2^{2b} \frac{\Gamma(1-b)}{\Gamma(b)} \sum_{j=0}^{b-1} \binom{b-1}{j} \frac{(-1)^j}{\Gamma(n+1+j) \Gamma(1-b-j)} \intx{0}{\infty}{\cos(kx) \frac{\powe{-x(b+n)}}{\kla*{1 - \powe{-2x}}^{b+j}} }{x}.
+\end{align}
+Substituting $u=\powe{-2x}$ simplifies the integral to
+\begin{align}
+\frac{1}{2}\intx{0}{1}{ \frac{u^{\frac{\i k}{2}} + u^{-\frac{\i k}{2}}}{2}  u^{\frac{b+n}{2} - 1} \kla*{1 - u}^{-b-j} }{x} = \frac{1}{4} B\kla*{1-b-j, \frac{b+n}{2} + \frac{\i k}{2}} + \hc.
+\end{align}
+Inserting yields the finite sum
+\begin{align}
+J_{b,0}(4k,2\i n) &= \pi 2^{2b-2} \frac{\Gamma(1-b)}{\Gamma(b)} \sum_{j=0}^{b-1} \binom{b-1}{j} \frac{(-1)^j B\kla*{1-b-j, \frac{b+n}{2} + \i k}}{\Gamma(n+1+j) \Gamma(1-b-j)}\\
+&= \pi 2^{2b-2} \frac{\Gamma(1-b)}{\Gamma(b)} \Gamma\kla*{\frac{b+n}{2} + \i k} \sum_{j=0}^{b-1} \binom{b-1}{j} \frac{(-1)^j }{\Gamma(n+1+j) \Gamma\kla*{1-j + \frac{n-b}{2} + \i k}}
+\end{align}
+(For some reasons this is pretty close to the correct result, but not quite...)
+
+\subsection{Solution via Convolution Theorem}
+Notice that we have the real space \gls{ft}
+\begin{align}
+\intr{\powe{-\i kx} \csc(z_+)^b}{x} &= (2\i)^b \intr{ \powe{-\i kx} \frac{1}{\kla*{\powe{\i\tau} \powe{-x} - \powe{-\i\tau} \powe{x}}^b} }{x} = (2\i)^b \intr{ \powe{-\i kx} \frac{\powe{-bx} \powe{-b\i\tau}}{\kla*{\powe{-2x} - \powe{-2\i\tau}}^b} }{x}\\
+&= \frac{(2\i)^b}{\Gamma(b)} \powe{-b\i\tau} \intx{0}{\infty}{ y^{b-1} \intr{ \powe{-\i kx} \powe{-bx} \powe{- y\kla*{\powe{-2x} - \powe{-2\i\tau}}} }{x}}{y}\\
+&= \frac{(2\i)^b}{\Gamma(b)}  \powe{-b\i\tau} \frac{1}{2} \intx{0}{\infty}{ y^{b-1} \powe{y\powe{-2\i\tau}} \intx{0}{\infty}{ u^{\frac{\i k + b}{2}-1} \powe{-yu} }{u}}{y}\\
+&= 2^{b-1} \frac{1}{\Gamma(b)} \powe{\i \frac{\pi}{2}b} \powe{-b\i\tau} \intx{0}{\infty}{ y^{b-1} \powe{y\powe{-2\i\tau}} \frac{\Gamma\kla*{\frac{\i k + b}{2}}}{y^{\frac{\i k + b}{2}}} }{y}\\
+&= 2^{b-1} \frac{1}{\Gamma(b)} \Gamma\kla*{\frac{b + \i k}{2}} \Gamma\kla*{\frac{b - \i k}{2}} \powe{\i \frac{\pi}{2}b} \powe{-b\i\tau} \kla*{-\powe{-2\i\tau}}^{-\frac{b - \i k}{2}} \\
+&= 2^{b-1} \frac{1}{\Gamma(b)} \abs*{\Gamma\kla*{\frac{b + \i k}{2}}}^2 \powe{k\kla*{\tau - \frac{\pi}{2}}}.
+\end{align}
+%k=0.3431; b=0.371; tau=1.613; L=50
+%tlk.c_quad(lambda x: np.exp(-1j*k*x) / np.sin(tau+1j*x)**b, -L, L), 2**(b-1) / special.gamma(b) * np.abs(special.gamma((b+1j*k)/2))**2 * np.exp(k*(tau - np.pi/2))
+Thus, we may use the \gls{ct} to write
+%k=0.3431; b=0.371; omega=2j*2; L=200
+%f=lambda k,tau: 2**(b-1) / special.gamma(b) * np.abs(special.gamma((b+1j*k)/2))**2 * np.exp(k*(tau - np.pi/2))
+%print(tlk.c_quad(lambda x: np.exp(-1j*k*x) / np.sin(tau+1j*x)**b / np.sin(tau-1j*x)**b, -L, L), tlk.c_quad(lambda kp: f(kp,tau) * f(kp-k,tau) / (2*np.pi), -L, L))
+%print(tlk.c_quad(lambda tau: np.exp(omega*tau) * tlk.c_quad(lambda kp: f(kp,tau) * f(kp-k,tau) / (2*np.pi), -L, L)[0], 0, np.pi)[0], gf._j_bn(k,omega,b,0))
+\begin{align}
+J_{b,0} &= \frac{1}{2\pi} \intx{0}{\pi}{ \powe{2\i n\tau} \frac{2^{2b-2}}{\Gamma(b)^2} \intr{ \abs*{\Gamma\kla*{\frac{b + \i k'}{2}} \Gamma\kla*{\frac{b - \i (k-k')}{2}}}^2 \powe{k'\kla*{\tau - \frac{\pi}{2}}} \powe{-(k-k') \kla*{\tau - \frac{\pi}{2}}} }{k'} }{\tau}\\
+&= \frac{1}{2\pi} \frac{2^{2b-2}}{\Gamma(b)^2} \powe{\i\pi n} \intx{-\pi/2}{\pi/2}{\powe{2\i n\tau} \powe{-k\tau} \intr{ \abs*{\Gamma\kla*{\frac{b + \i k'}{2}} \Gamma\kla*{\frac{b - \i (k-k')}{2}}}^2 \powe{2k'\tau }}{k'} }{\tau}\\
+&= \frac{1}{\pi} \frac{2^{2b-2}}{\Gamma(b)^2} \intr{ \abs*{\Gamma\kla*{\frac{b + \i \kla*{k' + \frac{k}{2}}}{2}} \Gamma\kla*{\frac{b + \i \kla*{k' - \frac{k}{2}}}{2}}}^2 \frac{\sinh\kla*{k'\pi}}{2\i n + 2k'} }{k'}
+\end{align}
+%k=0.3431; b=0.371; omega=2j*2; L=200
+%f=lambda k: 2**(b-1) / special.gamma(b) * np.abs(special.gamma((b+1j*k)/2))**2
+%g=lambda kp: f(kp+k/2) * f(kp-k/2) / np.pi * np.sinh(np.pi*(kp)) / (omega+2*kp)
+%print(tlk.c_quad(g, -L, L)[0], gf._j_bn(k,omega,b,0))
+One can check that the integral along the semi-circle in the upper half of the complex plane vanishes as the radius tends to infinity.
+%R=2e2
+%tlk.c_quad(lambda theta: R*1j*np.exp(1j*theta) * g(R*np.exp(1j*theta)), 0, np.pi)
+Thus, we may apply the residue theorem and consequently need to locate all the poles with positive imaginary part.
+The first is at $k'= - \i n$ and only contributes for $n \le 0$, so for now we assume $n\ge 1$.
+The others are at $\Gamma(-l)$ for $l\ge 0$, i.e. $k_l' = 2\i l - \i b - s\frac{k}{2}$ for $s=\pm 1$.
+Note that $\lim_{\eta\rightarrow 0} \eta \Gamma(-l + \eta) = \frac{(-1)^l}{l!}$, and consequently the residues are
+\begin{align}
+\Res &= \frac{\sinh\kla*{k_l'\pi}}{2\i n + 2k_l'} \eta \prod_{s',s''=\pm 1} \Gamma\kla*{\frac{b + \i s'\kla*{k_l'+\eta + s''\frac{k}{2}}}{2}}\\
+&= \frac{\sinh\kla*{[2\i l - \i b - s\frac{k}{2}]\pi}}{2\i n + 2[2\i l - \i b - s\frac{k}{2}]} \eta \prod_{s',s''=\pm 1} \Gamma\kla*{\frac{b + \i s'\kla*{[2\i l - \i b - s\frac{k}{2}]+\eta + s''\frac{k}{2}}}{2}}\\
+&= \frac{-\sinh\kla*{\i b \pi + s\frac{k}{2}\pi}}{2\i n + 4\i l - 2\i b - sk} \eta \prod_{s',s''=\pm 1} \Gamma\kla*{ \frac{1+s'}{2}b - s'l + \frac{\i s'}{2}\eta + \frac{\i s'}{2}\kla*{s''\frac{k}{2}- s\frac{k}{2} }}\\
+&= \frac{\sinh\kla*{\i b \pi + s\frac{k}{2}\pi}}{2\i n + 4\i l - 2\i b - sk} 2\i \frac{(-1)^l}{l!}  \prod_{s',s''=\pm 1, (s',s'') \neq (1,s)} \Gamma\kla*{ \frac{1+s'}{2}b - s'l + \i s'k \frac{s''-s}{4}}\\
+&= \frac{\i \sin\kla*{b \pi - \i\frac{k}{2}\pi s}}{2\i n + 4\i l - 2\i b - sk} 2\i \frac{(-1)^l}{l!}  \Gamma\kla*{ b - l + \i \frac{k}{2} s} \Gamma\kla*{ l + \i k \frac{s+1}{4}} \Gamma\kla*{ l + \i k \frac{s-1}{4}}\\
+&= \frac{\i \sin\kla*{b \pi - \i\frac{k}{2}\pi s}}{n + 2l - b + \i\frac{k}{2} s} \frac{(-1)^l}{l}  \Gamma\kla*{ b - l + \i \frac{k}{2} s} \Gamma\kla*{ l + \i \frac{k}{2} s }.
+\end{align}
+The integral then takes the form
+\begin{align}
+J_{b,0} &= \frac{2^{2b-1}}{\Gamma(b)^2} \sum_{s=\pm 1} \sin\kla*{\i\frac{k}{2}\pi s - b\pi} \sum_{l\ge 0} \frac{1}{n + 2l - b + \i\frac{k}{2} s} \frac{(-1)^l}{l}  \Gamma\kla*{ b - l + \i \frac{k}{2} s} \Gamma\kla*{ l + \i \frac{k}{2} s }
+\end{align}
+%l=np.arange(50)
+%2**(2*b-1)/special.gamma(b)**2 * np.sum([np.sin(1j*np.pi*k/2*s - b*np.pi) * (-1)**l/l / (omega/2j + 2*l-b+1j*k/2*s) * special.gamma(l+1j*k/2*s) * special.gamma(b-l + 1j*k/2*s) for s in [+1,-1]])
+TODO: This is definitely the closest we have gotten so far, but the residue calculation is a bit of a nightmare (Sb1s sends its regards). Somehow we have a problem at $l=0$ (that pole is actually not even inside the contour, but the result is wrong anyway).
+Presumably not worth the time to fix, clearly the solution is some miraculous cancellation that does not generalize nicely to more complicated problems.
+
+\subsection{Fancy real time analogy and analytic continuation}
+
+\section{Lifetime of LL Quasiparticles}
+The lifetime can be interpreted as the decay factor of the real time single-particle GF.
+One can show that
+\begin{align}
+G_{\R,\R}^\ret(k,t) &= \frac{1}{2\pi} \intr{\powe{-\i\omega t} G_{\R,\R}^\ret(k,\omega)}{\omega} = \frac{1}{2\pi} \intr{\powe{-\i\omega t} \frac{-\beta w^{2M}}{2\pi^2} J_{M,1} \kla*{-\frac{\beta vk}{\pi}, \frac{\beta\omega}{\pi}} }{\omega}\\
+&= 4C \sum_{l\ge 0} \frac{(-1)^l}{l!} \frac{1}{\Gamma(-M-l)} \powe{-2\tilde{t} (M+2l)} \sum_{s=\pm 1} c_s \powe{\i svkt} \frac{\Gamma\kla*{s \frac{\i \tilde{k}-1}{2} - l}}{\Gamma\kla*{\frac{1 + \i s\tilde{k}}{2} - M - l}},
+\end{align}
+where $c_+ = \powe{-2\tilde{t}}$, $c_-=\frac{-1}{M+l}$, $\tilde{k} = \frac{\beta vk}{\pi}$, $\tilde{t} = \frac{\pi t}{\beta}$, $M=\frac{1}{4} \klb*{K + \frac{1}{K} - 2}$ and $C=-\i w^{2M} 2^{2M-2} \frac{\Gamma(1-M)}{\Gamma(1+M)}$.
+Clearly, on long timescales this is dominated by the $l=0$-mode with $s=-1$, i.e.
+\begin{align}
+G_{\R,\R}^\ret(k,t) \sim \powe{-2 \frac{\pi M}{\beta} t} \powe{-\i kv t}.
+\end{align}
+Consequently, the momentum independent lifetime $\tau = \frac{\beta}{2\pi M}$ means that quasi-particles of this kind are only well-defined in the non-interacting limit $K=1$ (which gives $M=0$); otherwise, they can be approximately considered well-defined if a sufficient number of oscillations fits in the lifetime.
+Equivalently, we want $kv \gg \frac{1}{\tau} = \frac{2\pi M}{\beta}$, or $T \ll \frac{kv}{2\pi M}$.
+
+%k=0.34315; delta=1e-14; K=0.7; v=1.0; L=50; t=2.313; beta=3.5
+%w=tlk.get_w(None,2,beta,v)
+%M=gf.get_M(K)
+%kp=beta*v*k/np.pi
+%tp=t*np.pi/beta
+%prefactor=-1j* w**(2*M) * gf._gamma_real(1-M)/gf._gamma_real(1+M) * 2**(2*M-2)
+%#print(tlk.c_quad(lambda omega: np.exp(-1j*omega*t) * gf.green_order_0([k], omega, beta, K, v, w=w, delta=delta)[0,0,0], -L, L))
+%#print(tlk.c_quad(lambda omega: np.exp(-1j*omega*t) * (-beta*w**(2*M))/(2*np.pi**2) * gf._j_bn(-beta*v*k/np.pi, beta*omega/np.pi, M, 1), -L, L))
+%#print(tlk.c_quad(lambda omega: np.exp(-1j*omega*tp) * (-w**(2*M))/(2*np.pi) * gf._j_bn(-kp, omega, M, 1), -L, L))
+%#print(tlk.c_quad(lambda omega: np.exp(-1j*omega*tp) * prefactor* gf._gamma_rel(M/2 - 1j/4 * (omega - kp), 1-M/2 - 1j/4 * (omega - kp))* gf._gamma_rel((M+1)/2 - 1j/4 * (omega + kp), 1-(M+1)/2 - 1j/4 * (omega + kp)), -L, L))
+%eta=1e-8; lmax=1
+%f=lambda omega: np.exp(1j*omega*tp)* gf._gamma_rel(M/2 + 1j/4 * (omega + kp), 1-M/2 + 1j/4 * (omega + kp))* gf._gamma_rel((M+1)/2 + 1j/4 * (omega - kp), 1-(M+1)/2 + 1j/4 * (omega - kp))
+%res=0
+%for l in range(lmax):
+%    wl1=-kp+2j*(M+2*l)
+%    wl2=kp+2j*(M+1+2*l)
+%    res+=2j*np.pi * prefactor * ( f(wl1+eta) * eta + f(wl2+eta) * eta )
+%print(res)
+%from scipy import special
+%f1=lambda omega: np.exp(1j*omega*tp)/ special.gamma(1-M/2 + 1j/4 * (omega + kp))* gf._gamma_rel((M+1)/2 + 1j/4 * (omega - kp), 1-(M+1)/2 + 1j/4 * (omega - kp))
+%f2=lambda omega: np.exp(1j*omega*tp)*gf._gamma_rel(M/2 + 1j/4 * (omega + kp), 1-M/2 + 1j/4 * (omega + kp))/ special.gamma(1-(M+1)/2 + 1j/4 * (omega - kp))
+%res=0
+%for l in range(lmax):
+%    wl1=-kp+2j*(M+2*l)
+%    wl2=kp+2j*(M+1+2*l)
+%    res+=-4j * 2j*np.pi * prefactor * ( f1(wl1) + f2(wl2) ) * (-1)**l/gf._gamma_real(l+1)
+%print(res)
+%res=0
+%for l in range(lmax):
+%    term1 = 1/special.gamma(1-M-l) * gf._gamma_rel((1-1j*kp)/2 - l, (1-1j*kp)/2-M - l)* np.exp(1j*(-kp+2j*(M+2*l))*tp)
+%    term2 = 1/special.gamma(-M-l) * gf._gamma_rel((-1+1j*kp)/2 - l, (1+1j*kp)/2-M - l) * np.exp(1j*(kp+2j*(M+1+2*l))*tp)
+%    res+= 8*np.pi*prefactor * (term1+term2) * (-1)**l/special.gamma(l+1)
+%print(res)
+%res=0
+%for l in range(lmax):
+%    term1 = gf._gamma_rel((1-1j*kp)/2 - l, (1-1j*kp)/2-M - l)* np.exp(-1j*kp*tp)
+%    term2 = gf._gamma_rel((-1+1j*kp)/2 - l, (1+1j*kp)/2-M - l) * np.exp(1j*kp*tp)
+%    res+= 8*np.pi*prefactor/special.gamma(-M-l) * (term2 * np.exp(-2*tp) - term1/(M+l)) * (-1)**l/special.gamma(l+1) * np.exp(-tp*(2*M+4*l))
+%print(res)
+%res=0
+%for l in range(lmax):
+%    cs=lambda s: np.exp(-2*tp) if s==+1 else 1/(M+l)
+%    for s in [+1,-1]:
+%        term = s*gf._gamma_rel(s*(1j*kp-1)/2 - l, (1+s*1j*kp)/2-M - l)* np.exp(s*1j*kp*tp) * cs(s)
+%        res+= 8*np.pi*prefactor/special.gamma(-M-l) * term * (-1)**l/special.gamma(l+1) * np.exp(-tp*(2*M+4*l))
+%print(res)
+
+%#PLOT
+%tv=np.linspace(0.01, 40, 30); beta=1.5
+%k=0.34; delta=1e-14; K=0.7; v=1.0; L=2e1
+%def solution(t, lmax=10):
+%    w=tlk.get_w(None,2,beta,v)
+%    M=gf.get_M(K)
+%    kp=beta*v*k/np.pi
+%    tp=t*np.pi/beta
+%    prefactor=-1j* w**(2*M) * gf._gamma_real(1-M)/gf._gamma_real(1+M) * 2**(2*M-2)
+%    res=0
+%    for l in range(lmax):
+%        cs=lambda s: np.exp(-2*tp) if s==+1 else 1/(M+l)
+%        for s in [+1,-1]:
+%            term = s*gf._gamma_rel(s*(1j*kp-1)/2 - l, (1+s*1j*kp)/2-M - l)* np.exp(s*    1j*kp*tp) * cs(s)
+%            res+= 8*np.pi*prefactor/gf._gamma_real(-M-l) * term * (-1)**l/gf._gamma_real(l+1) * np.exp(-tp*(2*M+4*l))
+%    return res
+%yv=[tlk.c_quad(lambda omega: np.exp(-1j*omega*t) * gf.green_order_0([k], omega, beta, K, v, w=tlk.get_w(None,2,beta,v), delta=delta)[0,0,0], -L, L)[0] for t in tv]
+%fig,ax=plt.subplots()
+%#tlk.plot_complex(ax, tv,yv)
+%ax.plot(tv,np.abs(yv),ls='', marker='o')
+%ax.plot(tv,np.abs(solution(tv)))
+
+\appendix
+\section{TEST APPENDIX}\label{sec:app:test}
+In \autoref{sec:app:test} we test how to write appendix references.
+\end{document}

@@ -1,0 +1,340 @@
+\documentclass{scrartcl}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\usepackage[
+	backend=bibtex,
+	sorting=none,
+	style=phys,
+	giveninits=true,
+	sortcites=true,
+	citestyle=numeric-comp,
+	% url=false,
+	doi=false,
+	biblabel=brackets,
+	% eprint=false,
+	maxnames=1,minnames=1]{biblatex}
+\addbibresource{literature.bib}
+
+\usepackage{pgfplots}
+\usetikzlibrary{pgfplots.colorbrewer,pgfplots.groupplots}
+\pgfplotsset{
+    compat=newest,
+    legend cell align={left},
+    ylabel near ticks,
+    xlabel near ticks,
+    ticklabel style={
+        font=\footnotesize,
+        },
+    legend style={
+        font=\footnotesize,
+        line width=0.4pt,
+        cells={line width=1.2pt},
+        },
+    cycle list/Set1-5,
+    axis on top,
+    axis line style=thin,
+}
+
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{reply}{
+    breakable,
+    enhanced,
+    boxrule=0pt,frame hidden,
+    borderline west={1pt}{0pt}{green},
+    colback=green!13!white,
+    sharp corners,
+    left=3pt,right=3pt,top=3pt,bottom=3pt,
+    spread sidewards=-1in - \hoffset - \oddsidemargin + 1pt
+    }
+
+\usepackage{csquotes}
+
+\newcommand\Hs{\mathcal{H}}
+\newcommand\bra[1]{\langle #1 \vert}
+\newcommand\ket[1]{\vert #1 \rangle}
+\newcommand\braket[2]{\langle #1 \vert #2 \rangle}
+\newcommand\ketbra[1]{\ket{#1}\bra{#1}}
+\newcommand\set[1]{\{\,#1\,\}}
+\newcommand\norm[1]{\|#1\|}
+\newcommand\abs[1]{|#1|}
+\newcommand\order[1]{\mathcal{O}(#1)}
+\newcommand\idmat{\mathbb{I}}
+\newcommand\Complx{\mathbb{C}}
+\newcommand\Reals{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator\vect{vec}
+\DeclareMathOperator\trace{tr}
+
+\newcommand\tim[1]{\textcolor{red}{#1}}
+
+\usepackage{parskip}
+
+\begin{document}
+
+Dear Dr.\ Millev,
+
+Thank you very much for sending us the referee reports on our manuscript \enquote{Nodal spectral functions stabilized by non-Hermitian topology of
+	quasiparticles}, the attached revised version of which we would like to resubmit for publication in Physical Review B.
+
+We would also like to thank both referees for their efforts in reviewing our manuscript as well as their constructive feedback, which helped us to improve the presentation of our results.
+Both referees are very positive towards publication of our manuscript in Physical Review B, but 
+have some remaining concerns which we fully address in our point-by-point reply below.
+
+We emphasize that our manuscript does represent the first study 
+on the braid topology in the complex quasiparticle spectrum of interacting one-dimensional systems. We do not only apply recently discovered non-Hermitian physics, but also pinpoint novel phenomenona in condensed matter systems that are likely to be relevant in experiments. This includes nodal points that are stabilized by orbital dependent interactions and non-reciprocal dynamics in the quasiparticle and charge dynamics. Both findings are clearly relevant beyond the field of non-Hermitian topology and highlight the predictive power of dissipative physics in condensed matter physics. 
+
+Hence, we are convinced that the revised version of our manuscript now is ready for publication in Physical Review B.
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Carl Lehmann \\
+Tommaso Micallo \\
+Jan Carl Budich
+
+\thispagestyle{empty}
+\newpage
+\vfill
+In the following, the referees comments are typeset as normal text,
+\begin{reply}
+      while our replies are in green boxes.
+\end{reply}
+
+\section*{Reply to the First Referee - BS14959 Lehmann}
+\addcontentsline{toc}{section}{\protect\numberline{}Referee A}
+
+The authors investigate a strongly correlated system, especially a
+Hubbard-type model with the sublattice imbalance, using the Green’s
+function formalism. The authors study the complex spectra of
+quasiparticles and find the topological characterization based on a
+braid group. Furthermore, the authors show that the difference in
+quasiparticle lifetimes leads to the non-reciprocal quantum dynamics.
+
+In my humble opinion, the spectral topology of quasiparticles, as well
+as its implications for the dynamics, should be significant for
+quantum many-body physics. Therefore, I believe that this manuscript
+can make a significant contribution in condensed matter physics, and
+hence I am inclined to recommend publication of this manuscript in
+Physical Review B. Before my recommendation, I would like to request
+that the authors address the following concerns.
+
+\begin{reply}
+      We thank the first referee for their clear synopsis of our work as well as for their positive overall assessment. 
+      In the following, we address the specific questions and comments by the first referee point by point. 
+\end{reply}
+
+\begin{enumerate}
+      \item Throughout this work, the authors fix temperature to $T=5$. I would
+      like to request that the authors discuss the role of temperature in
+      more detail. For example, can we see the authors’ findings (i.e.,
+      spectral braiding and non-reciprocal dynamics of finite-lifetime
+      quasiparticles) also at different temperature? Or do they disappear at
+      different temperature?
+            \begin{reply}
+                  We thank the first referee for this relevant question. 
+                  
+                  In brief, similar to the perturbation already discussed in Section IV A, a small variation in temperature will only renormalize a nodal structure. This renormalization is mainly driven by a decreasing imaginary selfenergy close to the Fermi energy $\omega=0$ towards low temperatures \cite{Rausch2020,Michishita22020,Peter2021} (reminiscent to a 3D Fermi liquid). Decreasing the temperature significantly, the effective Hamiltonian near the Fermi energy $h_{eff}(k,\omega\approx0)$ becomes more "Hermitian", the lifetime imbalance decreases, and a crossing can turn into a band gap. 
+                  In total, this renders our observed non-trivial braid topology and its interaction-stabilized nodal points as finite-temperature phenomenon (in Fig.~\ref{fig:temp_dep} below at $T\geq0.85$). However, there is evidence for a parameter regime (the pseudo-chiral mode limit), where a nodal point is stable down to $T=0$. 
+                  
+                  In Fig.??? below we show the evolution of a nodal bandstructure as we decrease the temperature. Starting with a non-trivial braid and a nodal point at $k=0$, we observe that the complex energy bands $e_{1,2}(k)$(inset) approach each other at the nodal point($k=0$) slightly above $\beta\approx1.175$. The braiding phase changes into the trivial one, accompanied by merging exceptional points right at the crossing and a band gap opening. Further lowering the temperature increases the band gap until it reaches a finite value at $\beta=\infty$.  
+                  
+                  On the same basis, non-reciprocal dynamics become less significant as the imaginary gap (or lifetime imbalance) decreases.
+                  
+                  From a more technical point of view, the main reason in our manuscript to fix the temperature at $T=5$, was the weak numerical performance of the non-equilibrium
+                  Green’s functions approach at very low temperatures (here roughly $T\leq 0.2$). 
+                  
+                  
+          \end{reply}
+      \item In Sec. II, the authors demonstrate the non integrability of their
+      model by showing the coincidence of the level-spacing distribution
+      with the random-matrix statistics. Specifically, the authors compare
+      their numerical results with the level-spacing statistics of the
+      Gaussian orthogonal ensemble (GOE) because of particle-hole symmetry.
+      This reasoning is unclear to me because the GOE should not originate
+      from particle-hole symmetry but time-reversal symmetry. In fact,
+      particle-hole symmetry should change the spectral statistics only
+      around zero energy [please see, for example, \cite{Altland1997}]. Thus, the authors should
+      clarify this description.
+            \begin{reply}
+            	We thank the first referee for pointing out this inconsistency and fully agree that particle-hole symmetry does not lead to a Gaussian orthogonal ensemble (GOE). Instead GOE comes from a "hidden" antiunitary symmetry \cite{Robnik1986,Haake2018}:
+            	\begin{align}
+            		\mathcal{S} = \mathcal{R}\mathcal{K},
+            	\end{align}
+                $\mathcal{K}$ denotes complex conjugation and $\mathcal{R}$ denotes reflection symmetry:
+                \begin{align}
+                	\mathcal{R} c_{j,\alpha} \mathcal{R}^{-1} = c_{N-j,\alpha} ~.
+                \end{align}
+                Where $j$ is the unit cell index and $N$ is the total number of cells. 
+            \end{reply}
+      \item While the authors clarify that “GF” signifies the Green’s
+      function, the meaning of “r” in “rGF” is not clarified, to my
+      understanding. The authors should clarify what “r” in “rGF” denotes.
+            \begin{reply}
+                   "GF" denotes the general Green's function, which is also defined for complex frequencies, while
+                   "rGF" denotes only the retarded component along the real frequency axis. We have removed "rGF" and replaced it with "retarded GF" .
+            \end{reply}
+            
+      \item  In Sec. III A, the authors cite "Refs. [13, 15-17, 51, 52]" as the
+      previous works that study the complex-spectral topology of
+      non-Hermitian systems based on braid groups. Here, the authors should
+      also cite \cite{Li2021},
+      which appeared on arXiv before Ref. \cite{Wojcik2020}
+            \begin{reply}
+                   The wrong reference was linked, we corrected this Typo. 
+            \end{reply}
+     \item To my understanding, “Fig. 6 (a)” after “Non-Reciprocity in the
+     Topological Phase” in the left column of page 7 should be changed to
+     “Fig. 5 (a)”, since Fig. 6 (a) is merely concerned with the reciprocal
+     regime.
+     \begin{reply}
+     	The original idea was to separate the Green's function dynamics and the charge dynamics into two different figures. However, we agree that it could be misleading to mix up the reciprocal and the non-reciprocal regimes. To avoid misunderstandings, we have replaced "Fig. 6 (b)" with a time-dependent density profile of the reciprocal phase and added the old "Fig. 6 (b)" to "Fig. 5". 
+     \end{reply}
+     \item In Sec. IV, the authors discuss the nonreciprocal dynamics of
+     their model due to the imbalanced quasiparticle lifetimes. While I
+     find this finding meaningful, similar mechanisms of the nonreciprocal
+     dynamics due to the point-gap opening, as well as the relationship
+     with chiral edge states in quantum Hall insulators, were already
+     studied in the literature, such as \cite{Lee2019_2}; \cite{Bessho2021} [a recent preprint \cite{Hamanaka2024} may also be related]. The Authors should clarify the relevance
+     of these previous works to their finding.
+     \begin{reply}
+        We thank the first referee to mention these interesting references, substantially improving our presentation.
+        
+        
+        We emphasize that the main focus of our work is the existence of nodal points that are stabilized by interactions and the corresponding dynamical signatures. Consequently, it is natural for us to study the braid topology, since it ensures such crossings. In this context, we have related the non-reciprocal dynamics to the braid classes.
+        
+        
+     	As both referees correctly pointed out, the underlying reason for the non-reciprocal dynamics is an unbalanced lifetime. This fundamental mechanism is equivalent to the well-known anomalous chiral dynamics in non-Hermitian systems, which has also been studied in previous works \cite{Longhi2015,Lee2019_2,Longhi2019,Song2019,Bessho2021,Xue2022,Orito2022,Kawabata2023,Hamanaka2024,Shao2024}. 
+     	
+     	The aforementioned point-gap topology ensures this directional lifetime imbalance in dissipative systems and gives rise to interaction-induced non-reciprocal dynamics in interacting systems beyond the braid topology.  
+     	However, we still prefer our sketched connection between topologically robust nodes and non-reciprocal dynamics because it might be easier to verify in a real experiment.
+     	We expect that crossings and their stability against perturbations are more likely to be detected in experiment (e.g. angle-resolved ARPES) than the point-gap topology.
+     	Nevertheless, we also agree that the reasoning for non-reciprocal dynamics is generalizable to point-gap topology. 
+     	
+     	
+     	We also mentioned as an example the dynamics of chiral edge states in quantum Hall insulators, which obey similar non-reciprocal dynamics. Our motivation here was not to draw a direct connection between the two phenomena, as has already been done in \cite{Lee2019_2,Hamanaka2024}.
+     	   
+     	
+     	Furthermore, the most important difference is that previous work has focused on different physical settings: 
+     	\begin{itemize}
+     		\item \cite{Lee2019_2,Hamanaka2024,Shao2024} effective non-Hermitian Hamiltonian by tracing out a subsystem
+     		\item \cite{Song2019} Lindblad-dynamics in an open system (tracing out the bath)
+     		\item \cite{Longhi2015} non-Hermitian photonic lattices
+     		\item \cite{Bessho2021} generic non-Hermitian model and driven Floquet-system
+     		\item \cite{Orito2022,Kawabata2023,Xue2022,Longhi2019} dissipative lattices
+     		\item \cite{Michen2022} disordered system
+     	\end{itemize}
+     	In contrast we reported non-reciprocal transport in interacting Hermitian systems, which could understood by non-Hermitian physics (quasiparticles are described by a complex dispersion). In this context the overlap with non-reciprocal dynamics in other dissipative systems is exactly one observation we wanted to point out.  
+     	
+     	We again thank both referees to mention these nice references, which helped us to clarify our point.  
+     	
+     \end{reply}
+     
+     \item In addition to the above comment, the non-reciprocal dynamics due
+     to the imbalanced imaginary part of the spectrum was also studied in
+     some previous works, such as \cite{Longhi2015,Orito2022,Kawabata2023}. The authors should
+     also clarify the similarities and differences with these previous
+     works.
+     \begin{reply}
+     	See discussion on point 6. 
+     \end{reply}
+     \item The manuscript contains a number of typographic or grammatical
+     errors. The authors should correct them carefully.
+     \begin{reply}
+     	We carefully looked for typographic and grammatical errors and corrected them.
+     \end{reply}
+     
+\end{enumerate}
+
+
+\begin{reply}
+      We again thank the first referee for their detailed and helpful report. We appreciate the constructive feedback by both referees
+      that has led to several improvements in our manuscript and hope that they consider our manuscript suitable for publication
+      in PRB.
+\end{reply}
+
+\newpage
+\section*{Reply to the Second Referee - BS14959 Lehmann}
+\addcontentsline{toc}{section}{\protect\numberline{}Referee B}
+
+This manuscript studied the emergence of the non-Hermitian topological
+phase in correlated 1D systems. The non-Hermitian physics in
+correlated systems can be reflected by the imaginary self-energy
+corrections of the single-particle Green’s functions, which is also
+the focus of this manuscript. A two-band model that contains both the
+hopping term and unequal interactions on the A and B sub-lattices is
+investigated in this manuscript. In this model, it is found that the
+non-Hermitian topology of quasi-particles can stabilize a kind of nodal
+spectral function. Moreover, the stable nodal spectral function is
+associated with the chiral charge transport observed in the
+post-quench dynamics of this model.
+
+From both detailed numerical results and convincing analysis, this
+manuscript uncovers an interesting interplay between topology and
+non-Hermiticity in correlated systems. This is a nice work that meets
+the criteria of Physical Review B. I have no reason to not recommend
+its acceptance. Nevertheless, I invite the authors to consider the
+following suggestions.
+
+\begin{reply}
+	  We thank the second referee for their positive report and its helpful suggestions.
+\end{reply}
+
+\begin{enumerate}
+      \item This manuscript connects the chiral behavior observed in real-time
+      dynamics with the energy braiding characterized by the winding number
+      in Eq. (6). However, I think the more intrinsic reason for the chiral
+      dynamics is related to another kind of non-Hermitian topology called
+      point-gap topology. The analog between the 1d non-Hermitian system
+      with non-trivial point gap topology and the 2d Hermitian topological
+      system with chiral edge modes was discussed in \cite{Lee2019_2}.
+      It would be better if the authors could add some discussions to
+      explain the chiral dynamics found in this manuscript from this
+      perspective.
+
+            \begin{reply}
+                  We thank the second referee for this nice question and refer to our reply on point 6 to the first referee.
+                      
+            \end{reply}
+
+      \item In addition to the correlated systems, I want to remind the authors
+      that the chiral dynamics in 1d Hermitian systems has also been
+      discussed in many previous works, such as \cite{Longhi2019} and \cite{Xue2022} in the context of non-Hermitian quantum walk, \cite{Song2019} in the context of open quantum systems and \cite{Shao2024} in the context of mesoscopic systems. I think these works are
+      worthy to be mentioned somewhere in this manuscript.
+            \begin{reply}
+                  We thank the second referee for pointing out these interesting references, which we cite in the revised version of our manuscript. We again emphasize that one of our key findings is that non-Hermitian physics (here braid topology and the associated non-reciprocal transport) is also realized in the quasiparticle behaviour of generic interacting systems. The above references provide further examples in very different physical settings. 
+            \end{reply}
+\end{enumerate}            
+            
+
+
+
+\begin{reply}
+      We again thank the second referee for his very positive and helpful feedback. We are convinced that the revised version of the manuscript, based on addressing the comments by both referees, now is ready for publication in PRB.
+       
+\end{reply}
+
+
+\newpage
+\section*{List of changes}
+
+To address all the points by both referees we applied the following main changes to the manuscript (see also attached version with changes highlighted in \textcolor{red}{red} for details):
+\begin{itemize}
+      \item We have added numerical data on the temperature dependence of topologically stable nodal points in Appendix C and a brief discussion in Section IV A. 
+      \item We mentioned the correct symmetry that leads to an orthogonal Gaussian ensemble.
+      \item We have corrected the inconsistency in the usage of "GF" and "rGF".
+      \item We replaced "Fig.~6 (b)" by a density profile of the reciprocal case and added the non-reciprocal density profile to "Fig.~5". 
+      \item We discussed the relation to non-reciprocal dynamics in other non-Hermitian systems more carefully and mentioned additional related works.
+      \item We applied minor stylistic changes and corrected a few typos throughout the 
+      manuscript.
+\end{itemize}
+
+\printbibliography
+
+\end{document}

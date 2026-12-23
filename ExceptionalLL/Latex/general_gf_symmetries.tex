@@ -1,0 +1,297 @@
+\documentclass[english, parskip=full]{scrartcl}
+\usepackage[english]{babel}  % Sprache auf Deutsch 
+\usepackage[utf8]{inputenc}  % Kodierung der Datei
+\usepackage[left=2cm, right=2cm, top=2cm, bottom=3cm, footskip=1.5cm]{geometry}
+
+\newcommand*{\Title}{General Symmetries of Green Functions}
+\newcommand*{\Author}{Joachim Schwardt}
+
+\input{preamble_shared.tex}
+\input{preamble.tex}
+\input{glossary.tex}
+
+\renewcommand{\K}{\hat{\mathcal{K}}}
+\newcommand{\T}{\hat{\mathcal{T}}}
+\newcommand{\C}{\hat{\mathcal{C}}}
+\renewcommand{\S}{\hat{\mathcal{S}}}
+\newcommand{\adv}{\text{adv}}
+
+\usepackage[
+    backend=biber,
+    sorting=none,
+    style=phys,
+    giveninits=true,
+    sortcites=true,
+    citestyle=numeric-comp,
+    biblabel=brackets,
+    maxcitenames=3]{biblatex}
+\addbibresource{build/bibliography.bib}
+
+%\titlehead{titlehead}
+\subject{Quantum Many-Body Physics}
+\title{\Title}
+\author{\Author}
+\date{\today}
+
+\begin{document}
+
+%\begin{titlepage}
+\maketitle
+%\tableofcontents
+%\end{titlepage}
+
+\section{Real Time Symmetries}
+In general, the retarded \gls{gf} satisfies
+\begin{align*}
+G_{jl}^\ret(t)^\ast &= +\i\Theta(t) \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{c_j(t), c_l^\dagger(0)} }^\ast\\
+&= +\i\Theta(t) \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{ \powe{\i Ht} c_j^\dagger \powe{-\i Ht}, c_l} }\\
+&= +\i\Theta(t) \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{ \powe{-\i Ht} c_l \powe{\i Ht}, c_j^\dagger } }\\
+&= +\i\Theta(t) \frac{1}{Z} \tr\klb*{\powe{-\beta H}\klc*{c_l(-t), c_j^\dagger(0)} } = G^\adv_{lj}(-t),
+\end{align*}
+which in matrix notation reads $G^\ret(t)^\ast = G^\adv(-t)^\transpose$, or equivalently $G^\ret(t)^\dagger = G^\adv(-t)$.
+\subsection{Time-Reversal Symmetry}
+%\subsection{Single-particle \acrlong{gf}}
+Under \gls{trs}, fermionic operators transform as
+\begin{align}
+\T c_j\T^{-1} &= \kla*{U_T}_{jj'}c_{j'} \quad \text{and} \quad \T c_j^\dagger\T^{-1} = \kla*{U_T^\ast}_{jj'}c_{j'}^\dagger,
+\end{align}
+where repeated indices are implicitly summed over \cite{NHT_Classification_Chiu_2016}.
+Time-reversal is anti-unitary and can therefore be written as $\T = \hat{U}\K$, where $\K$ denotes complex conjugation and $\hat{U}$ is unitary.
+With $\K A\K = A^\ast$ for some operator $A$, we generically have
+\begin{align}
+\tr\klb*{\S^{-1} A\S} &= \tr\klb*{\K \hat{U}^\dagger A\hat{U} \K} = \tr
+\klb*{\kla*{\hat{U}^\dagger A\hat{U}}^\ast \K^2} = \kla*{\tr \klb*{\hat{U}^\dagger A\hat{U}}}^\ast = \kla*{\tr A}^\ast. \label{eqn:trace_K_trick}
+\end{align}
+If the system is invariant under time-reversal, i.e. $\T H \T^{-1} = H$, then we can write\footnote{$\klc*{\T^{-1} A\T, B} = \T^{-1} A\T B \T^{-1} \T + \T^{-1} \T B \T^{-1} A \T = \T^{-1} \klc*{A, \T B \T^{-1}}\T$}
+\begin{align*}
+\klc*{c_j(t), c_l^\dagger(0)} &= \klc*{\powe{\i Ht} c_j \powe{-\i Ht}, c_l^\dagger} = \klc*{\T^{-1} \T \powe{\i Ht} \T^{-1} \T c_j  \T^{-1} \T\powe{-\i Ht}\T^{-1} \T, c_l^\dagger}\\
+&= \klc*{\T^{-1} \powe{-\i Ht} \kla*{U_T}_{jj'} c_{j'} \powe{\i Ht} \T, c_l^\dagger} = \T^{-1} \klc*{\powe{-\i Ht} \kla*{U_T}_{jj'} c_{j'} \powe{\i Ht}, \T c_l^\dagger \T^{-1}} \T\\
+&= \kla*{U_T^\ast}_{jj'} \kla*{U_T}_{ll'} \T^{-1} \klc*{\powe{-\i Ht} c_{j'} \powe{\i Ht}, c_{l'}^\dagger}\T. \numberthis
+\end{align*}
+Using the cyclic property of the trace, we can then rewrite the retarded single-particle \gls{gf} as
+\begin{align*}
+G^\ret_{jl}(t) &= -\i\Theta(t) \frac{1}{Z} \tr \klb*{\powe{-\beta H} \klc*{c_j(t), c_l^\dagger(0)} } \\
+&= -\i\Theta(t) \kla*{U_T^\ast}_{jj'} \kla*{U_T}_{ll'} \frac{1}{Z} \tr\klb*{\T^{-1} \powe{-\beta H} \klc*{\powe{-\i Ht} c_{j'} \powe{\i Ht}, c_{l'}^\dagger}\T}\\
+&= -\i\Theta(t) \kla*{U_T^\ast}_{jj'} \kla*{U_T}_{ll'} \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{\powe{-\i Ht} c_{j'} \powe{\i Ht}, c_{l'}^\dagger}}^\ast\\
+&= -\i\Theta(t) \kla*{U_T^\ast}_{jj'} \kla*{U_T}_{ll'} \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{c_{j'}(-t), c_{l'}^\dagger(0)}^{\dagger}}\\
+&= -\i\Theta(t) \kla*{U_T^\ast}_{jj'} \kla*{U_T}_{ll'} \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{c_{l'}(t), c_{j'}^\dagger(0)}}\\
+&= \kla*{U_T^\ast}_{jj'} \kla*{U_T}_{ll'} G^\ret_{l'j'}(t) = \kla*{U_T^\ast}_{jj'} \kla*{G^\ret(t)}^\transpose_{j'l'} \kla{U_T^\transpose}_{l'l} = \kla*{U_T^\ast \kla*{G^\ret(t)}^\transpose U_T^\transpose}_{jl}. \numberthis
+\end{align*}
+In matrix notation, this reads $G^\ret(t) = U_T^\ast \kla*{G^\ret(t)}^\transpose U_T^\transpose$.
+The \gls{ft} then yields
+\begin{align}
+G^\ret(\omega) &= \intr{\powe{-\i\omega t} G^\ret(t)}{t} = U_T^\ast \intr{\powe{-\i\omega t} \kla*{G^\ret(t)}^\transpose}{t} U_T^\transpose = U_T^\ast \kla*{G^\ret(\omega)}^\transpose U_T^\transpose.
+\end{align}
+
+
+%\subsection{Effective Hamiltonian}
+%Since $H_\eff(\omega) = \omega - \kla*{G^\ret(\omega)}^{-1}$, we obtain the relation
+%\begin{align*}
+%H_\eff(\omega) &= \omega + \klb*{U_T^\ast \kla*{G^\ret(\omega)}^\ast U_T^\transpose}^{-1} = \omega + U_T^\ast \klb*{\kla*{G^\ret(\omega)}^{-1}}^\ast U_T^\transpose\\
+%&= \omega + U_T^\ast \klb*{\omega - H_\eff(\omega)}^\ast U_T^\transpose = -U_T^\ast H_\eff(\omega)^\ast U_T^\transpose.\numberthis
+%\end{align*}
+%This can also be written as $H_\eff(\omega)^\ast = -U_TH_\eff(\omega)U_T^\dagger$.
+
+\subsection{Particle-Hole Symmetry}
+Under \gls{phs}, fermionic operators transform as \cite{NHT_Classification_Chiu_2016}
+\begin{align}
+\C c_j\C^{-1} &= \kla*{U_C^\ast}_{jj'}c_{j'}^\dagger \quad \text{and} \quad \C c_j^\dagger\C^{-1} = \kla*{U_C}_{jj'}c_{j'}.
+\end{align}
+If $\C H \C^{-1} = H$, then we have
+\begin{align*}
+\klc*{c_j(t), c_l^\dagger(0)} &= \klc*{\powe{\i Ht} c_j \powe{-\i Ht}, c_l^\dagger} = \klc*{\C^{-1} \C \powe{\i Ht} \C^{-1} \C c_j  \C^{-1} \C\powe{-\i Ht}\C^{-1} \C, c_l^\dagger}\\
+&= \klc*{\C^{-1} \powe{\i Ht} \kla*{U_C^\ast}_{jj'} c_{j'}^\dagger \powe{-\i Ht} \C, c_l^\dagger} = \C^{-1} \klc*{\powe{\i Ht} \kla*{U_C^\ast}_{jj'} c_{j'}^\dagger \powe{-\i Ht}, \C c_l^\dagger \C^{-1}} \C\\
+&= \kla*{U_C^\ast}_{jj'} \kla*{U_C}_{ll'} \C^{-1} \klc*{\powe{\i Ht} c_{j'}^\dagger \powe{-\i Ht}, c_{l'}}\C. \numberthis
+\end{align*}
+The \gls{gf} can be rewritten as
+\begin{align*}
+G^\ret_{jl}(t) &= -\i\Theta(t) \frac{1}{Z} \tr \klb*{\powe{-\beta H} \klc*{c_j(t), c_l^\dagger(0)} } \\
+&= -\i\Theta(t) \kla*{U_C^\ast}_{jj'} \kla*{U_C}_{ll'} \frac{1}{Z} \tr \klb*{\C^{-1} \powe{-\beta H} \klc*{\powe{\i Ht} c_{j'}^\dagger \powe{-\i Ht}, c_{l'}} \C }\\
+&= -\i\Theta(t) \kla*{U_C^\ast}_{jj'} \kla*{U_C}_{ll'} \frac{1}{Z} \tr \klb*{ \powe{-\beta H} \klc*{\powe{\i Ht} c_{j'}^\dagger \powe{-\i Ht}, c_{l'}} }\\
+&= -\i\Theta(t) \kla*{U_C^\ast}_{jj'} \kla*{U_C}_{ll'} \frac{1}{Z} \tr \klb*{ \powe{-\beta H} \klc*{\powe{\i Ht} c_{j'} \powe{-\i Ht}, c_{l'}^\dagger} }^\ast\\
+&= -\kla*{U_C^\ast}_{jj'} \kla*{U_C}_{ll'} \kla*{G^\ret_{j'l'}(t)}^\ast =-\kla*{U_C^\ast}_{jj'}  \kla*{G^\ret_{j'l'}(t)}^\ast \kla{U_C^\transpose}_{ll'} = -\kla*{U_C^\ast \kla*{G^\ret(t)}^\ast U_C^\transpose}_{jl}.\numberthis
+\end{align*}
+In matrix notation, this reads $G^\ret(t) = -U_C^\ast \kla*{G^\ret(t)}^\ast U_C^\transpose $.
+The \gls{ft} yields
+\begin{align}
+G^\ret(\omega) &= -\intr{\powe{-\i\omega t} U_C^\ast \kla*{G^\ret(t)}^\ast U_C^\transpose}{t} = -U_C^\ast \kla*{\intr{\powe{-\i(-\omega) t} G^\ret(t)}{t} }^\ast U_C^\transpose = -U_C^\ast G^\ret(-\omega)^\ast U_C^\transpose.
+\end{align}
+
+\subsection{Chiral Symmetry}
+Under \gls{cs}, the combination of \gls{trs} and \gls{phs}, fermionic operators transform as \cite{NHT_Classification_Chiu_2016}
+\begin{align}
+\S c_j\S^{-1} &= \kla*{U^\ast_S}_{jj'}c_{j'}^\dagger \quad \text{and} \quad \S c_j^\dagger \S^{-1} = \kla*{U_S}_{jj'}c_{j'}.
+\end{align}
+If the system is invariant under \gls{cs}, i.e. $\S H \S^{-1} = H$, then we can write
+\begin{align*}
+\klc*{c_j(t), c_l^\dagger(0)} &= \klc*{\powe{\i Ht} c_j \powe{-\i Ht}, c_l^\dagger} = \klc*{\S^{-1} \S \powe{\i Ht} \S^{-1} \S c_j  \S^{-1} \S\powe{-\i Ht}\S^{-1} \S, c_l^\dagger}\\
+&= \klc*{\S^{-1} \powe{-\i Ht} \kla*{U_S^\ast}_{jj'} c_{j'}^\dagger \powe{\i Ht} \S, c_l^\dagger} = \S^{-1} \klc*{\powe{-\i Ht} \kla*{U_S^\ast}_{jj'} c_{j'}^\dagger \powe{\i Ht}, \S c_l^\dagger \S^{-1}} \S\\
+&= \kla*{U_S}_{jj'} \kla*{U_S^\ast}_{ll'} \S^{-1} \klc*{\powe{-\i Ht} c_{j'}^\dagger \powe{\i Ht}, c_{l'}}\S. \numberthis
+\end{align*}
+Using the cyclic property of the trace and \autoref{eqn:trace_K_trick}, we can then rewrite the \gls{gf} as
+\begin{align*}
+G^\ret_{jl}(t) &= -\i\Theta(t) \frac{1}{Z} \tr \klb*{\powe{-\beta H} \klc*{c_j(t), c_l^\dagger(0)} } \\
+&= -\i\Theta(t) \kla*{U_S}_{jj'} \kla*{U_S^\ast}_{ll'} \frac{1}{Z} \tr\klb*{\S^{-1} \powe{-\beta H} \klc*{\powe{-\i Ht} c_{j'}^\dagger \powe{\i Ht}, c_{l'}}\S}\\
+&= -\i\Theta(t) \kla*{U_S}_{jj'} \kla*{U_S^\ast}_{ll'} \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{c_{j'}^\dagger, \powe{\i Ht} c_{l'} \powe{-\i Ht} }}^\ast\\
+&= -\i\Theta(t) \kla*{U_S}_{jj'} \kla*{U_S^\ast}_{ll'} \frac{1}{Z} \tr\klb*{\powe{-\beta H} \klc*{c_{l'}(t), c_{j'}^\dagger(0)}}^\ast\\
+&= -\kla*{U_S}_{jj'} \kla*{U_S^\ast}_{ll'} G^\ret_{l'j'}(t)^\ast = - \kla{U_S^\ast}_{ll'} G^\ret_{l'j'}(t)^\ast \kla{U_S^\transpose}_{j'j} = -\kla*{U_S^\ast G^\ret(t)^\ast U_S^\transpose}_{lj}. \numberthis
+\end{align*}
+In matrix notation, this reads $G^\ret(t) = -\kla*{U_S^\ast G^\ret(t)^\ast U_S^\transpose}^\transpose = -U_S G^\ret(t)^\dagger U_S^\dagger$.
+The \gls{ft} then yields
+\begin{align}
+G^\ret(\omega) &= \intr{\powe{-\i\omega t} G^\ret(t)}{t} = -U_S \intr{\powe{-\i\omega t} G^\ret(t)^\dagger}{t} U_S^\dagger = -U_S \kla*{G^\ret(-\omega)}^\dagger U_S^\dagger.
+\end{align}
+This is equivalent to $G^\ret(\omega)^\dagger = -U_S G^\ret(-\omega) U_S^\dagger$.
+\section{Imaginary Time Symmetries}
+Note that imaginary time propagation gives $c^\M(\tau) = \powe{\tau H} c \powe{-\tau H}$ $\bar{c}^\M(\tau) =  \powe{\tau H} c^\dagger \powe{-\tau H}$, i.e. $\kla*{c^\M(\tau)}^\dagger \neq \bar{c}^\M$.
+In general, the Matsubara \gls{gf} satisfies
+\begin{align*}
+\kla*{G^\M_{jl}(\tau)}^\ast &= \kla*{-\frac{1}{Z} \tr \klb*{\powe{-\beta H} c_j^\M(\tau) \bar{c}_l^\M(0) }}^\ast \\
+&= -\frac{1}{Z} \tr \klb*{ \kla*{\bar{c}_l^\M(0)}^\dagger \kla*{c_j^\M(\tau)}^\dagger  \powe{-\beta H} }\\
+&= -\frac{1}{Z} \tr \klb*{ c_l \powe{-\tau H} c_j^\dagger \powe{\tau H} \powe{-\beta H} } \\
+&= -\frac{1}{Z} \tr \klb*{ \powe{-\beta H} \powe{\tau H} c_l \powe{-\tau H} c_j^\dagger } = G^\M_{lj}(\tau).\numberthis \label{eqn:Matsubara_GF_hermitian}
+\end{align*}
+In matrix notation, this reads $G^\M(\tau)^\ast = G^\M(\tau)^\transpose$, or equivalently $G^\M(\tau)^\dagger = G^\M(\tau)$.
+\subsection{Time-Reversal Symmetry}
+With the transformation relations from the real time case, and assuming $\T H\T^{-1} = H$, we have
+\begin{align*}
+G^\M_{jl}(\tau) &= -\frac{1}{Z} \tr \klb*{\powe{-\beta H} c_j^\M(\tau) \bar{c}_l^\M(0) }\\
+&= -\frac{1}{Z} \tr \klb*{\powe{-\beta H} \T^{-1}\T \powe{\tau H} \T^{-1}\T c_j \T^{-1}\T \powe{-\tau H}\T^{-1}\T  c_l^\dagger \T^{-1}\T }\\
+&= -\frac{1}{Z} \tr \klb*{\T^{-1} \powe{-\beta H} \powe{\tau H} (U_T)_{jj'} c_{j'} \powe{-\tau H} (U_T^\ast)_{ll'} c_{l'}^\dagger \T }\\
+&= -\frac{1}{Z} \tr \klb*{\powe{-\beta H} \powe{\tau H} (U_T)_{jj'} c_{j'} \powe{-\tau H} (U_T^\ast)_{ll'} c_{l'}^\dagger}^\ast\\
+&= -\frac{1}{Z} (U_T^\ast)_{jj'} (U_T)_{ll'} \tr \klb*{\powe{-\beta H} c_{j'}^\M(\tau) \bar{c}_{l'}^\M(0)}^\ast\\
+&= (U_T^\ast)_{jj'} (U_T)_{ll'} G^\M_{j'l'}(\tau)^\ast = (U_T^\ast)_{jj'} G^\M_{j'l'}(\tau)^\ast (U_T^\transpose)_{l'l} = \kla*{U_T^\ast G^\M(\tau)^\ast U_T^\transpose}_{jl}.\numberthis
+\end{align*}
+In matrix notation, this reads $G^\M(\tau) = U_T^\ast G^\M(\tau)^\ast U_T^\transpose$.
+Equivalently, $G^\M(\tau)^\ast = U_T G^\M(\tau) U_T^\dagger = G^\M(\tau)^\transpose$.
+The \gls{ft} gives
+\begin{align}
+G^\M(\i\omega) &= \intx{0}{\beta}{\powe{\i\omega\tau} G^\M(\tau)}{\tau} = U_T^\ast \intx{0}{\beta}{\powe{\i\omega\tau} G^\M(\tau)^\ast}{\tau} U_T^\transpose = U_T^\ast G^\M(-\i\omega)^\ast U_T^\transpose,
+\end{align}
+or equivalently, $G^\M(\i\omega)^\ast = U_TG^\M(-\i\omega)U_T^\dagger$.
+
+\subsection{Particle-Hole Symmetry}
+With the transformation relations from the real time case, and assuming $\C H\C^{-1} = H$, we have
+\begin{align*}
+G^\M_{jl}(\tau) &= -\frac{1}{Z} \tr \klb*{\powe{-\beta H} c_j^\M(\tau) \bar{c}_l^\M(0) }\\
+&= -\frac{1}{Z} \tr \klb*{\powe{-\beta H} \C^{-1}\C \powe{\tau H} \C^{-1}\C c_j \C^{-1}\C \powe{-\tau H}\C^{-1}\C  c_l^\dagger \C^{-1}\C }\\
+&= -\frac{1}{Z} \tr \klb*{ \C^{-1}\powe{-\beta H} \powe{\tau H} (U_C^\ast)_{jj'}c_{j'}^\dagger \powe{-\tau H} (U_C)_{ll'} c_{l'} \C }\\
+&= -\frac{1}{Z} (U_C^\ast)_{jj'} (U_C)_{ll'} \tr \klb*{ \powe{-\beta H} \powe{\tau H} c_{j'}^\dagger \powe{-\tau H} c_{l'} }\\
+&= -\frac{1}{Z} (U_C^\ast)_{jj'} (U_C)_{ll'} \tr \klb*{\powe{-\beta H} \powe{\beta H} c_{l'} \powe{-\beta H} \powe{\tau H} c_{j'}^\dagger \powe{-\tau H} }\\
+&= -\frac{1}{Z} (U_C^\ast)_{jj'} (U_C)_{ll'} \tr \klb*{\powe{-\beta H} c_{l'}^\M(\beta) \bar{c}_{j'}^\M(\tau) }\\
+&= (U_C^\ast)_{jj'} (U_C)_{ll'} G^\M_{l'j'}(\beta - \tau) = -(U_C)_{ll'} G^\M_{l'j'}(- \tau) (U_C^\dagger)_{j'j} = -\kla*{U_C G^\M(-\tau) U_C^\dagger}_{lj}.\numberthis
+\end{align*}
+In matrix notation, this reads $G^\M(\tau) = -\kla*{U_C G^\M(-\tau) U_C^\dagger}^\transpose = -U_C^\ast G^\M(-\tau)^\transpose U_C^\transpose$, or $G^\M(\tau)^\transpose = -U_C G^\M(-\tau) U_C^\dagger$.
+The \gls{ft} gives
+\begin{align*}
+G^\M(\i\omega) &= \intx{0}{\beta}{\powe{\i\omega\tau} G^\M(\tau)}{\tau} = -U_C^\ast \intx{0}{\beta}{\powe{\i\omega\tau} G^\M(-\tau)^\transpose}{\tau} U_C^\transpose \\
+&= -U_C^\ast \intx{0}{\beta}{\powe{\i\omega (\beta-\tau)} G^\M(\tau-\beta)^\transpose}{\tau} U_C^\transpose \\
+&= -U_C^\ast \intx{0}{\beta}{\powe{-\i\omega \tau} G^\M(\tau)^\transpose}{\tau} U_C^\transpose = -U_C^\ast G^\M(-\i\omega)^\transpose U_C^\transpose,\numberthis
+\end{align*}
+or equivalently, $G^\M(\i\omega)^\transpose = -U_CG^\M(-\i\omega) U_C^\dagger$.
+
+\subsection{Chiral Symmetry}
+With the transformation relations from the real time case, and assuming $\S H\S^{-1} = H$, we have
+\begin{align*}
+G^\M_{jl}(\tau) &= -\frac{1}{Z} \tr \klb*{\powe{-\beta H} c_j^\M(\tau) \bar{c}_l^\M(0) }\\
+&= -\frac{1}{Z} \tr \klb*{\powe{-\beta H} \S^{-1}\S \powe{\tau H} \S^{-1}\S c_j \S^{-1}\S \powe{-\tau H}\S^{-1}\S  c_l^\dagger \S^{-1}\S }\\
+&= -\frac{1}{Z} \tr \klb*{ \S^{-1}\powe{-\beta H} \powe{\tau H} (U_S^\ast)_{jj'}c_{j'}^\dagger \powe{-\tau H} (U_S)_{ll'} c_{l'} \S }\\
+&= -\frac{1}{Z} \tr \klb*{ \powe{-\beta H} \powe{\tau H} (U_S^\ast)_{jj'}c_{j'}^\dagger \powe{-\tau H} (U_S)_{ll'} c_{l'} }^\ast\\
+&= -\frac{1}{Z} (U_S)_{jj'} (U_S^\ast)_{ll'} \tr \klb*{ c_{l'} \powe{-\beta H} \powe{\tau H} c_{j'}^\dagger \powe{-\tau H} }^\ast\\
+&= -\frac{1}{Z} (U_S)_{jj'} (U_S^\ast)_{ll'} \tr \klb*{ \powe{-\beta H} c_{l'}^\M(\beta) \bar{c}^\M_{j'}(\tau) }^\ast\\
+&= (U_S)_{jj'} (U_S^\ast)_{ll'} G^\M_{l'j'}(\beta-\tau)^\ast = -(U_S^\ast)_{ll'} G^\M_{l'j'}(-\tau)^\ast (U_S^\transpose)_{j'j} = -\kla*{U_S^\ast G^\M(-\tau)^\ast U_S^\transpose}_{lj}. \numberthis
+\end{align*}
+In matrix notation, this reads $G^\M(\tau) = -\kla*{U_S^\ast G^\M(-\tau)^\ast U_S^\transpose}^\transpose = -U_SG^\M(-\tau)^\dagger U_S^\dagger$, or $G^\M(\tau)^\dagger = -U_S G^\M(-\tau) U_S^\dagger$.
+The \gls{ft} gives
+\begin{align*}
+G^\M(\i\omega) &= \intx{0}{\beta}{\powe{\i\omega\tau} G^\M(\tau)}{\tau} = -U_S \intx{0}{\beta}{\powe{\i\omega\tau} G^\M(-\tau)^\dagger}{\tau} U_S^\dagger \\
+&= -U_S \intx{0}{\beta}{\powe{\i\omega(\beta-\tau)} G^\M(\tau-\beta)^\dagger}{\tau} U_S^\dagger \\
+&= -U_S \intx{0}{\beta}{\powe{-\i\omega\tau} G^\M(\tau)^\dagger}{\tau} U_S^\dagger = -U_S G^\M(\i\omega)^\dagger U_S^\dagger,\numberthis
+\end{align*}
+or equivalently, $G^\M(\i\omega)^\dagger = -U_SG^\M(\i\omega) U_S^\dagger$.
+
+\section{Derivation with Källen-Lehmann-Representation}
+The Green's function can be written in terms of eigenvectors $\{ \vert E_{\mu} \rangle \}$ of the full Hamiltonian $H$:
+\begin{align}
+	G_{m,n}(z) = \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu |c_m| E_\nu \right>\langle E_\nu |c_n^\dagger| E_\mu \rangle}{z + E_\mu - E_\nu} 
+	+ \frac{\left<E_\nu |c_m| E_\mu \right> \langle E_\mu \vert c_n^\dagger \vert E_\nu \rangle }{z + E_\nu - E_\mu} \Bigg] \text{.}
+	\label{EQ:kaellen_lehmann}
+\end{align} 
+Complex conjugation: 
+\begin{align}
+	(G_{m,n}(z))^{\ast} &= \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu |c_n| E_\nu \right>\langle E_\nu |c_m^\dagger| E_\mu \rangle}{z^{\ast} + E_\mu - E_\nu} 
+	+ \frac{\left<E_\nu |c_n| E_\mu \right> \langle E_\mu \vert c_m^\dagger \vert E_\nu \rangle }{z^{\ast} + E_\nu - E_\mu} \Bigg] \nonumber \\ 
+	&= G_{n,m}(z^{\ast}) \text{ ,}
+\end{align}
+leads to the following general identity:
+\begin{align}
+	G(z) = (G(z^{\ast}))^{\dagger} \label{EQ:hermiticity_constrain}\text{.}
+\end{align}
+\subsection{Time-Reversal Symmetry}
+If the Hamiltonian is invariant under time-reversal, we can rewrite Eq.\eqref{EQ:kaellen_lehmann} as\footnote{Comment on the action of the symmetry operator $\C$ on the eigenvectors: From the invariance of the Hamiltonian $\C H \C^{-1} = H$, follows the invariance of the the projectors $\C \vert E_{\mu} \rangle \langle E_{\mu} \vert \C^{-1}= \vert E_{\mu} \rangle \langle E_{\mu} \vert $. Potential degenerated subspaces(but symmetry invariant) can be diagonalized, such the resulting projectors are again invariant under the symmetry operator $\C$. The scalar products can be evaluated in form of a trace $\langle E_\mu \vert \C^{-1} c_{m} \C \vert E_\nu \rangle \langle E_\nu |\C^{-1} c_{n}^\dagger \C | E_\mu \rangle = \text{tr}\left[ \C^{-1} | E_\mu \rangle \langle E_\mu \vert  c_{m}  \vert E_\nu \rangle \langle E_\nu | c_{n}^\dagger \C \right]$, where previous identities for anti-unitary symmetries can be used. } :
+\begin{align}
+	G_{m,n}(z) &= \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu |\T^{-1} \kla*{U_T}_{mm'}c_{m'} \T| E_\nu \right>\langle E_\nu |\T^{-1} \kla*{U_T^\ast}_{nn'}c_{n'}^\dagger \T | E_\mu \rangle}{z + E_\mu - E_\nu} \nonumber \\
+	& \quad \quad \quad \quad \quad \quad \quad \quad + \frac{\left<E_\nu |\T^{-1} \kla*{U_T}_{mm'}c_{m'} \T | E_\mu \right> \langle E_\mu \vert\T^{-1} \kla*{U_T^\ast}_{nn'}c_{n'}^\dagger \T \vert E_\nu \rangle }{z + E_\nu - E_\mu} \Bigg] \nonumber \\
+	&= \kla*{U_T^\ast}_{mm'} \kla*{U_T}_{nn'} \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu | c_{m'} | E_\nu \right>^{\ast}\langle E_\nu | c_{n'}^\dagger | E_\mu \rangle^{\ast}}{z + E_\mu - E_\nu} 
+	+ \frac{\left<E_\nu | c_{m'}  | E_\mu \right>^{\ast} \langle E_\mu \vert\ c_{n'}^\dagger  \vert E_\nu \rangle^{\ast} }{z + E_\nu - E_\mu} \Bigg] \nonumber \\
+	&= \kla*{U_T^\ast}_{mm'} \kla*{U_T}_{nn'} (G_{m,n}(z^{\ast}))^{\ast}  	
+\end{align} 
+What can be rewritten in a compact matrix notation:
+\begin{align}
+	G(z) &= U_T^\ast(G(z^{\ast}))^{\ast}U_T^\transpose \\
+	&= U_T^\ast(G(z))^\transpose U_T^\transpose
+\end{align}
+Notice that the second identity follows from Eq.\eqref{EQ:hermiticity_constrain} and can be directly continued on the real axis, since the imaginary part of the $z$ component is unaffected.
+
+
+\subsection{Particle-Hole Symmetry}
+For the particle-hole symmetric Green's function follows:
+\begin{align}
+	G_{m,n}(z) &= \kla*{U_C^\ast}_{mm'} \kla*{U_C}_{nn'} \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu |\C^{-1}  c_{m'}^\dagger \C| E_\nu \right>\langle E_\nu |\C^{-1} c_{n'} \C | E_\mu \rangle}{z + E_\mu - E_\nu} \nonumber \\
+	& \qquad \qquad \qquad \qquad \qquad \qquad \qquad + \frac{\left<E_\nu |\C^{-1} c_{m'}^{\dagger} \C | E_\mu \right> \langle E_\mu \vert\C^{-1} c_{n'} \C \vert E_\nu \rangle }{z + E_\nu - E_\mu} \Bigg] \nonumber \\ 
+	&= \kla*{U_C^\ast}_{mm'} \kla*{U_C}_{nn'} \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu |  c_{m'}^\dagger | E_\nu \right>\langle E_\nu | c_{n'}  | E_\mu \rangle}{z + E_\mu - E_\nu} 
+	+ \frac{\left<E_\nu | c_{m'}^{\dagger}  | E_\mu \right> \langle E_\mu \vert c_{n'}  \vert E_\nu \rangle }{z + E_\nu - E_\mu} \Bigg] \nonumber \\ 
+	&= -\kla*{U_C^\ast}_{mm'} \kla*{U_C}_{nn'} (G_{n',m'}(-z)) 	
+\end{align} 
+What can be rewritten in a compact matrix notation:
+\begin{align}
+	G(z) &= -U_C^\ast(G(-z))^\transpose U_C^\transpose \\
+	G(z) &= -U_C^\ast(G(-z^\ast))^\ast U_C^\transpose 
+\end{align}
+
+\subsection{Chiral Symmetry}
+\begin{align}
+	G_{m,n}(z) &= \kla*{U_S}_{mm'} \kla*{U_S^\ast}_{nn'} \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu |\S^{-1}  c_{m'}^\dagger \S| E_\nu \right>\langle E_\nu |\S^{-1} c_{n'} \S | E_\mu \rangle}{z + E_\mu - E_\nu} \nonumber \\ 
+	& \qquad \qquad \qquad \qquad \qquad \qquad \qquad + \frac{\left<E_\nu |\S^{-1} c_{m'}^{\dagger} \S | E_\mu \right> \langle E_\mu \vert\S^{-1} c_{n'} \S \vert E_\nu \rangle }{z + E_\nu - E_\mu} \Bigg] \nonumber \\
+	&= \kla*{U_S}_{mm'} \kla*{U_S^\ast}_{nn'} \sum_{\mu,\nu}\frac{\mathrm{e}^{-E_\mu/T}}{Z} \Bigg[\frac{\left<E_\mu |  c_{m'}^\dagger | E_\nu \right>^\ast \langle E_\nu | c_{n'} | E_\mu \rangle^\ast}{z + E_\mu - E_\nu} 
+	+ \frac{\left<E_\nu | c_{m'}^{\dagger}  | E_\mu \right>^\ast \langle E_\mu \vert c_{n'}  \vert E_\nu \rangle^\ast }{z + E_\nu - E_\mu} \Bigg] \nonumber \\
+	&= -\kla*{U_S}_{mm'} \kla*{U_S^\ast}_{nn'} (G_{n',m'}(-z^\ast))^{\ast} 	
+\end{align} 
+What can be rewritten in a compact matrix notation:
+\begin{align}
+	G(z) &= -U_S(G(-z^\ast))^\dagger U_S^\dagger
+\end{align}
+
+\section{Summary}
+Assuming the respective symmetry exists, the retarded \gls{gf} satisfies
+\begin{align}
+\text{\gls{trs}} \quad &: & G^\ret(\omega)^\ast &= U_T \kla*{G^\ret(\omega)}^\dagger U_T^\dagger &&\text{or}& G^\ret(\omega)^\transpose &= U_T G^\ret(\omega) U_T^\dagger,\\
+\text{\gls{phs}} \quad &: & G^\ret(\omega)^\transpose &= -U_C G^\ret(-\omega)^\dagger U_C^\dagger, &&&&\\
+\text{\gls{cs}} \quad &: & G^\ret(\omega)^\dagger &= -U_S G^\ret(-\omega) U_S^\dagger &&\text{or}& ?&=?.
+\end{align}
+The Matsubara \gls{gf} satisfies $G^\M(\i\omega)^\dagger = G^\M(-\i\omega)$ and
+\begin{align}
+\text{\gls{trs}} \quad &: & G^\M(\i\omega)^\ast &= U_TG^\M(-\i\omega) U_T^\dagger &&\text{or}& G^\M(\i\omega)^\transpose &= U_TG^\M(\i\omega) U_T^\dagger,\\
+\text{\gls{phs}} \quad &: & G^\M(\i\omega)^\transpose &= -U_CG^\M(-\i\omega) U_C^\dagger, &&&&\\
+\text{\gls{cs}} \quad &: & G^\M(\i\omega)^\dagger &= -U_SG^\M(\i\omega) U_S^\dagger &&\text{or}& G^\M(\i\omega) &= -U_SG^\M(-\i\omega) U_S^\dagger.
+\end{align}
+The \gls{gf} for general complex $z$ satisfies $G(z)^\dagger = G(z^\ast)$ and
+\begin{align}
+\text{\gls{trs}} \quad &: & G(z)^\ast &= U_TG(z)^\dagger U_T^\dagger &&\text{or}& G(z)^\transpose &= U_TG(z) U_T^\dagger, \\
+\text{\gls{phs}} \quad &: & G(z)^\transpose &= -U_CG(-z) U_C^\dagger, &&&&\\
+\text{\gls{cs}} \quad &: & G(z)^\dagger &= -U_SG(-z^\ast) U_S^\dagger &&\text{or}& G(z) &= -U_SG(-z) U_S^\dagger.
+\end{align}
+
+\printbibliography
+
+\end{document}

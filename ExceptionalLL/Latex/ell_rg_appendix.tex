@@ -1,0 +1,33 @@
+Here, we provide additional details for our momentum-shell \gls{rg} and also consider one-loop corrections.
+To do so, we use the prescription for an arbitrary momentum cut-off for the special case of $d=2$ \cite[\spage 690]{RG_QFT_Dupuis_2025}:
+Every integral in momentum space is replaced by
+\begin{align*}
+\int_\textbf{k} &\longrightarrow \int_\textbf{k} f\kla*{\frac{k^2}{\Lambda^2}},
+\end{align*}
+where $\Lambda$ is the UV regulator \cite{QFT_RG_OPE_Collins_1984} and $f(x)$ describes the arbitrary cut-off, admitting the boundary conditions $f(0)=1$ and $f(\infty)=0$.
+In the \gls{rg} step, the integral over fast modes then becomes
+\begin{align*}
+\int_\textbf{k} \klb[\bigg]{f\kla*{\frac{k^2}{\Lambda^2}} - f\kla[\bigg]{\frac{k^2}{\Lambda^2\powe{-2\d l}}}} = -2\d l \frac{1}{\Lambda^2} \int_\textbf{k} k^2 f'\kla*{\frac{k^2}{\Lambda^2}}.
+\end{align*}
+%where, following \cite{RG_QFT_Dupuis_2025}, we choose $f(x)=\powe{-x}$.
+The flow equations read \footnote{Note that, if the integrals converge, $f'(0)$ is the result from $\int \tilde{\Phi}_\f(\textbf{r})\,\d^2r = -\frac{4\pi}{\Lambda^2}f'(0)$ with $\tilde{\Phi}_\f(\textbf{r}) = -\frac{1}{\pi \Lambda^2} \int \powe{\i \textbf{r}\cdot \textbf{q}} f'\big(\frac{q^2}{\Lambda^2}\big)\,\d^2q$. A sharp cut-off $f(x)=\Theta(1-x)$ instead leads to $\tilde{\Phi}_\f(\textbf{r}) = J_0(\Lambda r)$ and the indeterminate limit $\int \tilde{\Phi}_\f(\textbf{r}) \propto \lim_{R\rightarrow \infty} RJ_1(\Lambda R)$.}
+\begin{align*}
+\frac{\d g_4}{\d l} &= \kla*{2 - 4K} g_4,\\
+\frac{\d g_2}{\d l} &= \kla*{1 - K} g_2 + 32\pi K g_4 g_2 f'(0),\\
+\frac{\d v}{\d l} &= -16\pi^2 K^2 v g_2^2 \klb*{2 + C_1(K)},\\
+\frac{\d K}{\d l} &= 16\pi^2 K^3 \kla*{ g_2^2 \klb*{2 + C_1(K)} - 8 g_4^2 C_3(4K)},
+\end{align*}
+where at \gls{rg}-time $l=0$, we have $g_4 = \frac{U_+a}{4\pi^2v}$ and $g_2 = \frac{U_-a}{4\pi^2v}$.
+The functions $C_n(p)$ are given by
+\begin{align*}
+-\intx{0}{\infty}{f'(t) \intx{0}{\infty}{J_0(s\sqrt{t}) s^n \powe{p \intx{0}{\infty}{f(u) \frac{1}{u} \klb*{J_0(s\sqrt{u}) - 1}}{u}}}{s} }{t},
+\end{align*}
+where $J_0$ is a Bessel function.
+This exemplifies that one-loop corrections depend on the choice of the cut-off function; for $f(x)=\powe{-x}$ from \cite{RG_QFT_Dupuis_2025}, we get $C_n(p) = 2^n \powe{-p(\gamma + \log 2)} \intx{0}{\infty}{u^{\frac{n-1}{2}-p} \powe{-pE_1(u)-u}}{u}$.
+Meanwhile, our result reproduces \cite[\seqn E.23]{Giamarchi_2004} for a sharp cut-off ($f(x)=\Theta(1-x)$).
+Aside from using an arbitrary cut-off, the calculation essentially follows \cite[\sapp E]{Giamarchi_2004}, so we do not reproduce it here.
+
+While the dependence of the coefficients on the cut-off makes quantitative predictions difficult, the qualitative behavior of the parameters in \autoref{fig:ll_fpt_fit} and \autoref{fig:ll_num_fit} can at least be partially understood.
+The observed increase in $K$ with decreasing $U_+$ is consistent with the \gls{rg} flow, and so is the decrease of $v$ with increasing $U_-$.
+However, the exponential dependence of the effective coupling $g$ on $U_-$ is harder to reconcile, and going beyond $U_\A=0$ seems to be fundamentally out of reach of a perturbative approach.
+%(\jsc{there might be some partial answer involving the dynamic equilibrium and scale-dependence of the $w$-parameter. Unfortunately, this would require going into more detail on the feedback of higher-order SG terms in the RG flow... and it would require terminating at an energy scale that looks like $\min\klc*{|U_\A|,|U_\B|}$. Even then it is far fetched, and not crucial to the main point of the paper, and opens another can of worms. Probably best course of action is to simply not try to solve this for now})

@@ -1,0 +1,216 @@
+Here, we derive the \gls{gf} of the model via fermionic plain \gls{pt} to second order in the interaction.
+All quantities are assumed to be in the $\A,\B$-basis, and we set the lattice spacing to $a=1$.
+\subsection{Symmetries of the Model Hamiltonian}
+The original microscopic model from the main text is $H=H_0 + H_\tint$.
+In momentum space, the free part is $H_0 = \sum_k \textbf{c}_k^\dagger H_0 (k) 
+\textbf{c}_k$, where $\textbf{c}_k = (c_{k,\A}, c_{k,\B})^\transpose$ and
+\begin{align*}
+H_0 (k) &= [t_x\cos(k) - J] \sigma_x + t_y \sin(k) \sigma_y
+\end{align*}
+and the interaction reads
+\begin{align*}
+H_\mathrm{int} &= \sum_{s = \A,\B} \sum_{j} U_s \kla*{n_{j, s} - \frac{1}{2}} \kla*{n_{j + 1, s} - \frac{1}{2}}.
+\end{align*}
+The terms $H_0$ and $H_\tint$ both exhibit \gls{trs} in the form of 
+\begin{align*}
+\text{\gls{trs}}\quad : \quad  c_{j,s} &\to c_{j, s}, \quad &c^\dagger_{j, s} &\to c^\dagger_{j, s}, \quad &\i &\to -\i, \\
+c_{k,s} &\to c_{-k, s}, \quad &c^\dagger_{k, s} &\to c^\dagger_{-k, s}, \quad &\i &\to -\i.
+\end{align*}
+The mapping in the last column means complex conjugation. 
+Here, invariance under \gls{trs} is tantamount to the Hamiltonian being expressible as a sum over strings of real space operators with real coefficients. 
+The second line is the action of \gls{trs} on the $k$-space operators $c_{k, s}^\dagger = \frac{1}{\sqrt{N}} \sum_j e^{\i kj} c_{j, s}^\dagger$.
+
+Both $H_0$ and $H_\tint$ also possess the \gls{phs} described by
+\begin{align*}
+\text{\gls{phs}}\quad : \quad  c_{j, \A} &\to c_{j, \A}^\dagger, \quad &c_{j, \B} & \to -c_{j, \B}^\dagger,\\ %, \quad &\i &\to \i, \\
+c_{k, \A} &\to c_{-k, \A}^\dagger, & \qquad c_{k, \B} &\to -c^\dagger_{-k, \B}. %\quad &\i &\to \i,
+\end{align*}
+The combination of \gls{trs} and \gls{phs} implies the \gls{cs},
+\begin{align*}
+\text{\gls{cs}} \quad : \quad c_{j, \A} &\to c_{j, \A}^\dagger, \quad &c_{j, \B} & \to -c_{j, \B}^\dagger, \quad &\i &\to -\i, \\
+c_{k, \A} &\to c_{k, \A}^\dagger, \quad &c_{k, \B} &\to -c^\dagger_{k, \B}, \quad &\i &\to -\i.
+\end{align*}
+The consequences of these symmetries for the \gls{gf} at general complex $z$ are (see \appref{sec:app:symmetries_kl} for a derivation)
+\begin{align*}
+\text{\gls{trs}} \quad&:\quad & G(k, z)^\transpose &= G(-k, z), \\
+\text{\gls{phs}} \quad&:\quad & G(k, z)^\transpose &= -\sigma_z G(-k, -z) \sigma_z, \\
+\text{\gls{cs}} \quad&:\quad & G(k, z) &= -\sigma_z \left(G(k, -z) \right) \sigma_z,
+\end{align*}
+The symmetries for the \gls{gf} directly carry over to the effective Hamiltonian $H_\eff(k, z) = z - G(k, z)^{-1}$ by elementary algebraic manipulation. % = H_0(k) + \Sigma(k, z) 
+
+We note that a perturbative symmetry-respecting expansion of the the self-energy in powers of $U_s$,
+\begin{align*}
+\Sigma(k, z) &= U_s \Sigma^{(1),s}(k, z) + U_s U_{s'} \Sigma^{(2), s, s'}(k, z) + \dots, %\\
+%&+ U_s U_{s'} U_{s''} \Sigma^{(3), s, s', s''}(k, z)+\dots ,
+\end{align*}
+must obey these symmetries order by order, i.e. already on the level of the individual $2\times 2$-matrices $\Sigma^{(n), s_1,\dots, s_n}(k, z)$.
+
+\subsection{\acrlong{pt} for Pair Interactions}
+To apply standard fermionic \gls{pt} for a density-density interaction (see e.g. \cite{QMB_Bruus_2004}), we shift the chemical potential terms arising on each sublattice from the PH-symmetric interaction into the quadratic part.
+This yields $H_0'=\sum_k \textbf{c}_k^\dagger H_0'(k) 
+\textbf{c}_k$, where
+\begin{align*}
+H_0'(k) &= [t_x\cos(k) - J] \sigma_x + t_y \sin(k) \sigma_y - \begin{psmallmatrix}U_\A&0\\0&U_\B\end{psmallmatrix},
+\end{align*}% or \diag[U_\A, U_\B], both look okay
+and the remaining density-density term takes the form
+\begin{align*}
+H_\tint' &= \sum_{s = \A,\B} \sum_{j} U_s n_{j, s} n_{j + 1, s}  \\
+&= \frac{1}{2} \sum_{s,s'} \sum_{j,j'} U_{s, s'}(j-j') n_{j, s} n_{j', s}, \numberthis \label{eqn:app:U_int}
+\end{align*}
+where $U_{s, s'}(j-j') = \delta_{s, s'} U_s (\delta_{j, j' + 1} + \delta_{j+1, j'})$.
+The resulting self-energy correction to $H_0'$, i.e. $\Sigma'_{s, s'}(k, \i \omega_n)$, can be schematically represented as the sum over all topologically inequivalent Feynman diagrams,
+\begin{align}
+\SHTnoLabel{0.12}  + \SFnoLabel{0.12} + \SSoOneNoLabel{0.12} +  \SSoTwoNoLabel{0.12}+ \dots, \label{eqn:app:S_expansion_no_sym}
+\end{align}
+where all labels are suppressed, but summation over internal indices, Matsubara frequencies and momenta is implied.
+The free propagator is given by
+\begin{align*}
+\GfreeU{0.15} = {G'}^0_{s, s'}(k, \i \omega_n) = \left( [\i \omega_n - H_0'(k)]^{-1} \right)_{s, s'} ,
+\end{align*}
+and the interaction vertex is the \gls{ft} of the interaction potential $U_{s, s'}(j-j')$ (cf. \autoref{eqn:app:U_int}),
+\begin{align*}
+\Vint{0.15} = \delta_{s, s'} U_s 2\cos(k)
+\end{align*}
+To obtain the expansion from \autoref{eqn:app:S_expansion_no_sym}, we divided the system into $H_0'$ and $H_\tint'$ which do not obey \gls{phs} on their own, so this symmetry is also not conserved at each order of the perturbative expansion.
+To remedy this, we symmetrize the resulting effective Hamiltonian $H_\eff'(k, \i \omega_n) = H_0'(k) + \Sigma'(k, \i \omega_n)$ with its \gls{cs}-conjugate (since \gls{trs} is still conserved order by order, this is equivalent to symmetrizing w.r.t. \gls{phs}).
+Using the relation $G(k, z) = -\sigma_z G(k, -z)  \sigma_z = -\sigma_z G(k, -z^\ast)^\dagger \sigma_z$, this amounts to setting
+\begin{align*}
+H_\eff(k, \i \omega_n) &= \frac{H_\eff'(k, \i \omega_n) - \sigma_z H_\eff'\kla*{k,- (\i \omega_n)^\ast}^\dagger \sigma_z}{2} \\
+&=: H_0(k) + \Sigma(\i \omega_n). \numberthis \label{eqn:app:He_sym}
+\end{align*}
+Note that the analytical continuation of the second term to the real axis should be $- (\i \omega_n)^\ast \to - \omega + \i \eta$ to obtain the symmetrized retarded \gls{gf} at real $\omega$.
+
+The effect of the symmetrization on \autoref{eqn:app:He_sym} is to cancel the matrix $U = - \begin{psmallmatrix}U_\A&0\\0&U_\B\end{psmallmatrix}$ from $H_0'(k)$ to turn it into $H_0(k)$, and to cancel some diagrams from \autoref{eqn:app:S_expansion_no_sym}.
+In particular, this affects the diagrams that are diagonal in $\A,\B$ and do not depend on the external frequency $\i \omega_n$, which means all diagrams with an uninterrupted interaction line connecting the external vertices. 
+To second order, this only leaves us with contributions of the two diagrams
+\begin{align*}
+\SSoOneNoLabel{0.12} + \SSoTwoNoLabel{0.12} 
+\end{align*}
+to the symmetrized self-energy $\Sigma(\i \omega_n)$. 
+
+To arrange the result in powers of $U$, we must account for the $U$-dependence of the free propagator $G'^0(k, \i \omega_n)$ in form of the matrix $U$.
+To obtain an expression in powers of $U_s$, we consider the propagator $G^0(k, \i \omega_n) = \klb*{\i \omega_n - H_0(k)}^{-1}$ associated with the original free Hamiltonian $H_0(k)$ and note that $G'^0(k, \i \omega_n)$ obeys the Dyson equation
+\begin{align*}
+G'^0 &= G^0 + G^0 U G'^0 = G^0 \sum_{l\ge 0} \kla*{U G^0}^l.
+\end{align*}
+The second equality follows from self insertion of the Dyson equation.
+Crucially, since $H_0(k = 0) = 0$, this geometric series expansion can only be expected to hold for general $k$ if $U_s < \omega_n = \frac{(2n + 1)\pi}{\beta}$, which limits the perturbative approach to high temperatures. 
+
+Let us introduce the symbol for the free propagator associated to $H_0(k)$,
+\begin{align*}
+\Gfree{0.15} = G^0_{s, s'}(k, \i \omega_n) = \left( \klb*{\i \omega_n - H_0(k)}^{-1} \right)_{s, s'}.
+\end{align*}
+To collect terms up to order $U^2$, we can simply use $G^0(k, \i \omega_n)$ in the two diagrams contributing to the symmetrized self-energy; any higher powers in the expansion of $G'^0(k, \i \omega_n)$ should be combined with the contributions from higher order diagrams to correctly capture higher orders of $U$. 
+Thus, we need to evaluate
+\begin{align*}
+\SSoOneLabelled{0.4} + \SSoTwoLabelled{0.4}.
+\end{align*}
+This boils down to $U_s U_{s'}  D_{s, s'} (k, \i \omega_n)$, where $D_{s, s'} (k, \i \omega_n)$ denotes the $U$-independent part of the expression,
+\begin{align*}
+D_{s,s'} &=  \bsplit{4 &\int_{-\pi}^\pi \frac{\d q_1}{2 \pi} \int_{-\pi}^\pi \frac{\d q_2}{2 \pi} M_{s,s'}(k,\i\omega_n, q_1,q_2) \\
+&\times \klb*{\cos(q_1 - q_2) \cos(k - q_1) - \cos(k - q_1)^2},}
+\end{align*}
+(the minus sign comes from the fermionic loop in the second diagram)  with the Matsubara summations
+\begin{align*}
+M_{s,s'} &= \bsplit{\frac{1}{\beta^2} \sum_{\i \nu_n, \i \nu_n'} & G^0_{s,s'}(q_1, \i \nu_n) G^0_{s', s}(q_2, \i \nu_n') \\
+&\times G^0_{s, s'}(k - q_1 + q_2, \i \omega_n - \i \nu_n + \i \nu_n').}
+\end{align*}
+The free propagator $G_0(k, \i \omega_n)$ can be written as
+\begin{align*}
+G^0(k, \i \omega_n) = \frac{\i \omega_n + d_x(k) \sigma_x + d_y(k) \sigma_y}{(\i \omega_n)^2 - d^2_x(k) -d^2_y(k)^2},
+\end{align*}
+where $d_x(k) = t_x\cos(k) - J$, $d_y(k) =  t_y \sin(k)$ denote the $\sigma_x, \sigma_y$ coefficients appearing in $H_0(k)$.
+With the dispersion $\epsilon(k) = \sqrt{d^2_x(k) + d^2_y(k)}$, the components become
+\begin{align*}
+G^0_{\A,\A} &= \frac{1}{2} \klc*{\frac{1}{\i \omega_n + \epsilon(k) } + \frac{1}{\i \omega_n - \epsilon(k)}} = G^0_{\B, \B}, \\
+G^0_{\A,\B} &= \frac{f(k)}{2} \klc*{\frac{1}{\i \omega_n - \epsilon(k)} - \frac{1}{\i \omega_n + \epsilon(k)}} = \kla*{G^0_{\B,\A}}^\ast,
+\end{align*}
+where $f(k) = \frac{d_x(k) - \i d_y(k)}{\epsilon(k)}$. 
+
+After inserting the \gls{gf} components into $M_{s,s'}$, the elementary Matsubara summation appearing in all perturbative expressions is $M_0(z_1, z_2, z_3, \i \omega_n)$, which we can rewrite as
+\begin{align*}
+\frac{1}{\beta^2} &\sum_{\i \nu_n, \i \nu_n'}   \frac{1}{ \i  \nu_n + z_1} \frac{1}{ \i  \nu_n' + z_2}  \frac{1}{ \i  \omega_n -  \i  \nu_n +  \i  \nu_n' + z_3} \\
+%&= - \frac{1}{4} \bsplit{\klb[\bigg]{&1 - \tanh(\frac{z_1 \beta}{2}) \tanh(\frac{z_2 \beta}{2}) \\
+%&+ \tanh(\frac{z_1 \beta}{2}) \tanh(\frac{z_3 \beta}{2}) -  \tanh(\frac{z_2 \beta}{2}) \tanh(\frac{z_3 \beta}{2})}  \\
+%& \times \frac{1}{ \i  \omega_n + z_3 - z_2 + z_1},}
+&= -\frac{1}{4} \frac{1 - t_1t_2 + t_1t_3 - t_2t_3}{ \i  \omega_n + z_3 - z_2 + z_1},
+\end{align*}
+where $t_a \equiv \tanh(\frac{\beta z_a}{2})$ for $a=1,2,3$.
+The above result follows from the Matsubara summation identity 
+\begin{align*}
+\frac{1}{\beta}  \sum_{\nu_n} g( \i  \nu_n) &= - \frac{1}{2} \sum_{a} \tanh \left (\frac{\beta z_a}{2} \right) \Res[g](z_a)
+\end{align*}
+and the relations ($n \in \mathbb{Z}$)
+\begin{align*}
+&\tanh(z + n  \i  \pi) = \tanh(z) = \coth\kla*{z - \frac{(2 n + 1)  \i  \pi}{2}}, \\
+&\coth(x \pm y)\klb*{\tanh(x) \pm \tanh(y)} = 1 \pm \tanh(x) \tanh(y)
+\end{align*}
+for hyperbolic functions.
+The diagonal components of $M_{s,s'}$ can be expressed through $M_0$ as
+\begin{align*}
+&M_{\A, \A}(k ,  \i  \omega_n) = M_{\B, \B}(k , \i \omega_n)  \\
+&\quad =\frac{1}{8} \sum_{\substack{r_1, r_2, \\  r_3 = \pm 1}} M_0\kla[\big]{r_1 \epsilon(q_1),  r_2 \epsilon(q_2), r_3 \epsilon(k - q_1 + q_2),  \i  \omega_n}
+\end{align*}
+and the off-diagonals as
+%\begin{align*}
+%M_{\A, \B}(k ,  \i  \omega_n) =&-\frac{1}{8} \sum_{\substack{r_1, r_2,\\ r_3 = \pm 1}} r_1 r_2 r_3 f(q_1) f^\ast (q_2) f(k - q_1 + q_2) \\
+%&\times M_0(r_1 \epsilon(q_1),  r_2 \epsilon(q_2), r_3 \epsilon(k - q_1 + q_2),  \i  \omega_n), \\
+%M_{\B, \A}(k ,  \i  \omega_n) =&-\frac{1}{8} \sum_{\substack{r_1, r_2,\\ r_3 = \pm 1}} r_1 r_2 r_3 f^\ast (q_1) f(q_2) f^\ast (k - q_1 + q_2) \\
+%&\times M_0(r_1 \epsilon(q_1),  r_2 \epsilon(q_2), r_3 \epsilon(k - q_1 + q_2),  \i  \omega_n).
+%\end{align*}
+\begin{align*}
+&M_{\A, \B}(k, \i \omega_n) = M_{\B, \A}(k, -\i  \omega_n)^\ast\\
+&\quad = \bsplit{-\frac{1}{8} &\sum_{\substack{r_1, r_2,\\ r_3 = \pm 1}} r_1 r_2 r_3 f(q_1) f^\ast (q_2) f(k - q_1 + q_2) \\
+&\ \ \times M_0\kla[\big]{r_1 \epsilon(q_1),  r_2 \epsilon(q_2), r_3 \epsilon(k - q_1 + q_2),  \i  \omega_n}.}
+\end{align*}
+
+Finally, the retarded self-energy correction at frequency $\omega$ is found by adding the CS conjugate as indicated by \autoref{eqn:app:He_sym} and performing the analytic continuation $\i \omega_n \to \omega + \i \eta$, yielding
+\begin{align}
+\Sigma^R(k, \omega) = 
+ \begin{pmatrix}
+U_\A U_\A D_\text{diag} & U_\A U_\B D_\text{offdiag} \\ U_\B U_\A D^\ast_\text{offdiag}& U_\B U_\B D_\text{diag}
+\end{pmatrix} . \label{eqn:app:Sigma_ret}
+\end{align}
+Here, the symmetrized components of the ``skeleton'' of the self-energy are $D_\text{diag}(k, \omega) = \frac{1}{2} \klb[\big]{D_{\A,\A} (k, \omega +  \i \eta) - D^\ast_{\A,\A} (k, -\omega +  \i \eta)}$, which is given by
+\begin{align*}
+& \int_{-\pi}^\pi \frac{\d q_1}{2\pi} \int_{-\pi}^\pi \frac{\d q_2}{2\pi} \klb*{\cos(q_1 - q_2) - \cos(k - q_1)} \cos(k - q_1) \\
+&\times \frac{1}{8} \sum_{\substack{r_1, r_2, \\  r_3 = \pm 1}} \klb*{1 - t_1 t_2 + t_1t_3 - t_2t_3}\\
+& \qquad\qquad\times \frac{\omega +  \i \eta}{(\omega +  \i \eta)^2 - [r_1 \epsilon(q_1)  - r_2 \epsilon(q_2) + r_3 \epsilon(q_3)]^2 },
+\end{align*}
+and $D_\text{offdiag}(k, \omega) = \frac{1}{2} \klb[\big]{D_{\A,\B} (k, \omega +  \i \eta) + D^\ast_{\B,\A} (k, -\omega +  \i \eta)}$, given by
+\begin{align*}
+& \int_{-\pi}^\pi \frac{\d q_1}{2\pi} \int_{-\pi}^\pi \frac{\d q_2}{2\pi} \klb*{\cos(q_1 - q_2) - \cos(k - q_1)} \cos(k - q_1) \\
+&\times \frac{1}{8} \sum_{\substack{r_1, r_2, \\  r_3 = \pm 1}} r_1 r_2 r_3 f(q_1) f^\ast (q_2) f(q_3) \klb*{1 - t_1 t_2 + t_1t_3 - t_2t_3}\\
+& \qquad\qquad\times   \frac{r_1 \epsilon(q_1)  - r_2 \epsilon(q_2) + r_3 \epsilon(q_3)}{[r_1 \epsilon(q_1)  - r_2 \epsilon(q_2) + r_3 \epsilon(q_3)]^2 - (\omega +  \i \eta)^2},
+\end{align*}
+where $t_a \equiv \tanh\kla*{\frac{\beta r_a}{2} \epsilon(q_a)}$ and $q_3 = k-q_1+q_2$.
+The above results follow immediately from the previous definitions and the identities 
+\begin{align*}
+\frac{1}{\omega + \i \eta + z} - \frac{1}{-\omega - \i \eta + z} &= 2 \frac{\omega + \i \eta}{(\omega + \i \eta)^2 - z^2},\\
+\frac{1}{\omega + \i \eta + z} + \frac{1}{-\omega - \i \eta + z} &= 2 \frac{z}{z^2 - (\omega + \i \eta)^2}.
+\end{align*}
+
+\subsection{Comparison to Data from \acrlong{csba}}
+Here, we compare the results of the analytical approach as per \autoref{eqn:app:Sigma_ret} to the numerical data from \gls{csba}. 
+
+Note that the \gls{csba} result is obtained by calculating the retarded self-energy on the real time domain and Fourier transforming the result as $\Sigma^\text{\gls{csba}} (k, \omega) = \intx{0}{\infty}{\powe{\i \omega t} \Sigma^\text{\ret, \gls{csba}}(k, t)}{t}$.
+Since \gls{csba} captures Feynman diagrams beyond plain second order \gls{pt}, including higher order decay processes, we expect an excitation to equilibrate faster in \gls{csba}. Further, there is the well-known artificial, $k$-dependent damping \cite{Friesen2010} within the \gls{csba} real-time formalism.
+This essentially corresponds to the finite $\eta$ that is used to regularize the analytic result.
+
+\autoref{fig:PT_vs_CSBA} shows data for the self-energy components $\Sigma_{\A,\A}$ and $\Sigma_{\A,\B}$ ($\Sigma_{\B,\A}$ and $\Sigma_{\B,\B}$ follow from symmetry) obtained from \gls{csba} and fermionic plain \gls{pt} at $\omega=0$ for $U_\A = U_\B = 0.1$ and $\beta = 1$.
+In panels (a) and (b), the regularization parameter for fermionic plain \gls{pt} is set to $\eta = 0.01$.
+The quantitative discrepancies in the vicinity of $k=0$ are presumably an artefact from the regularization:
+As illustrated in panels (c) and (d), evaluating the \gls{csba} result at $\omega=0+\i\eta$ and using a larger value of $\eta=0.1$ for both methods significantly improves the agreement.
+The rationale behind this is that any discrepancies resulting from faulty damping of the \gls{csba} result at large $t$ should be overridden by the comparatively large value of $\eta$.
+\begin{figure}[htp]
+\centering
+\includegraphics{figures/fpt_num_sigma_example.pdf}
+\caption{Comparison of results for the self-energy at $\omega=0+\i \eta$ from analytic \gls{pt} (solid lines) and \gls{csba} (dots), for $U_\A = U_\B = 0.1$ and $\beta = 1$.
+The value of $\eta$ corresponds to the regularization of the integral in \autoref{eqn:app:Sigma_ret}.
+Panels (a) and (b) show $\Sigma_{\A,\A}$ and $\Sigma_{\A,\B}$, with $\eta=0.01$ for the fermionic \gls{pt} and $\eta=0$ for \gls{csba}.
+Panels (c) and (d) instead use $\eta=0.1$ for both methods.
+}
+\label{fig:PT_vs_CSBA}
+\end{figure}
+
+As long as $U_\A$, $U_\B$ are kept small and $\beta \lesssim 1$, the sample data shown here is representative of the agreement between \autoref{eqn:app:Sigma_ret} and the \gls{csba} result, meaning that there is always some deviation around $k = 0$ that can be mitigated by a finite $\eta$.

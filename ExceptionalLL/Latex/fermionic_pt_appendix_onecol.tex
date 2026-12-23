@@ -1,0 +1,182 @@
+\subsection{Symmetries}
+\subsubsection{Symmetries of the Hamiltonian}
+We consider the free Hamiltonian from the main text which has the $k$-space representation 
+\begin{align*}
+H_0 =& \sum_k (c_{k, A}^\dagger , c_{k, A}^\dagger ) H_0 (k) 
+\begin{pmatrix}
+c_{k,A} \\ c_{k,B}
+\end{pmatrix} \nonumber \\
+\text{where}  \quad H_0 (k) =& [t_x\cos(k) - J] \sigma_x - t_y \sin(k) \sigma_y \nonumber
+\end{align*}
+plus the particle-hole symmetric interaction 
+\begin{align*}
+H_\mathrm{int} = \sum_{\alpha = A,B} \sum_{j} U_\alpha \left(n_{j, \alpha} - \frac{1}{2} \right) \left(n_{j + 1, \alpha} - \frac{1}{2} \right).
+\end{align*}
+This Hamiltonian exhibits the time reversal symmetry (TR):
+\begin{align*}
+\text{TR}:  c_{j,\alpha} &\to c_{j, \alpha}, & \qquad c^\dagger_{j, \alpha} &\to c^\dagger_{j, \alpha},& \qquad i &\to -i, \\
+c_{k,\alpha} &\to c_{-k, \alpha}, & \qquad c^\dagger_{k, \alpha} &\to c^\dagger_{-k, \alpha},& \qquad i &\to -i,
+\end{align*}
+where the mapping in the last column means complex conjugation in the sense that when written in terms of strings of real-space operators, all coefficients appearing in the Hamiltonian are real. The second line is the action of TR on the $k$-space operators $c_{k, \alpha}^\dagger = \frac{1}{\sqrt{N}} \sum_j e^{ikj} c_{j, \alpha}^\dagger$. 
+
+It also possesses the particle-hole-symmetry (PH):
+\begin{align*}
+\text{PH}:  c_{j, A} &\to c_{j, A}^\dagger, & \qquad c_{j, B} & \to -c_{j, B}^\dagger, & \qquad i &\to i, \\
+c_{k, A} &\to c_{-k, A}^\dagger, & \qquad c_{k, B} &\to -c^\dagger_{-k, B},&  \qquad i &\to i,
+\end{align*}
+Their combination implies the chiral symmetry (CS)
+\begin{align*}
+\text{CS}:  c_{j, A} &\to c_{j, A}^\dagger, & \qquad c_{j, B} & \to -c_{j, B}^\dagger, & \qquad i &\to -i, \\
+c_{k, A} &\to c_{k, A}^\dagger, & \qquad c_{k, B} &\to -c^\dagger_{k, B},&  \qquad i &\to -i,
+\end{align*}
+
+\subsubsection{Symmetries of Green's functions and self-energy}
+The consequence of the symmetries outlined before on the Matsubara GF of the system in $k, \omega$-space is:
+\begin{align*}
+\text{TR}&:& \left(G^M(k, z)\right)^* =& G^M(-k, z^*) \\
+\text{PH}&:& G^M(k, z) =& -\sigma_z \left(G^M(-k, -z) \right)^T \sigma_z \\
+\text{CS}&:& G^M(k, z) =& -\sigma_z \left(G^M(k, -z^*) \right)^\dagger \sigma_z \\
+\end{align*}
+for general complex argument $z$. The $G^M(k, z)$ are $2\times 2 $ matrices in $A,B$-space, the standarad Matsubara GF are recovered by setting $z = i \omega_n$, and the retarded/advanced GF by setting $z = \omega \pm i\eta$ for infinitesimal $\eta$. The symmetries for the GF $G^M(k, z) = [z - (H_0(k) + \Sigma^M(k, \omega))]^{-1}$ carry over directly to the effective Hamiltonian $H_e(k, z) = H_0(k) + \Sigma(k, z)$ by elementary algebraic manipulation. \benmi{The symmetries for the retarded self energy also follow directly from this. Is it enough if we give these relations or should we add the derivation?}
+
+We note that a perturbative symmetry-respecting expansion of the the self-energy in powers of $U_\alpha$
+\begin{align*}
+\Sigma^M(k, z) =& U_\alpha \Sigma^{(1) \alpha}(k, z) + U_\alpha U_\beta \Sigma^{(2) \alpha, \beta}(k, z) \\
+&+ U_\alpha U_\beta U_\gamma \Sigma^{(3) \alpha, \beta, \gamma}(k, z)+...
+\end{align*}
+must obey these symmeries order by order, i.e. already on the level of the individual $2\times2$ matrices $\Sigma^{(n) \alpha_1...\alpha_n}(k, z)$ appearing in the series.
+
+\subsection{Perturbation theory for pair interactions}
+To apply standard fermionic perturbation theory for a density-density interaction (see, e.g., \cite{Bruus-Flensberg}), we shift the chemical potential terms arising on each sublattice from the PH-symmetric interaction into the quadratic part of the Hamiltonian yielding
+
+\begin{align*}
+H_0' =& \sum_k (c_{k, A}^\dagger , c_{k, A}^\dagger ) H'_0 (k) 
+\begin{pmatrix}
+c_{k,A} \\ c_{k,B}
+\end{pmatrix} \quad \text{where}  \nonumber \\
+H'_0 (k) =& [t_x\cos(k) - J] \sigma_x - t_y \sin(k) \sigma_y - \text{diag}[U_A, U_B] \nonumber 
+\end{align*}
+and consider the remaining density-density term 
+\begin{align}
+H'_\mathrm{int} =& \sum_{\alpha = A,B} \sum_{j} U_\alpha n_{j, \alpha} n_{j + 1, \alpha} \nonumber \\
+=& \frac{1}{2} \sum_{\substack{\alpha,\beta \\ \in (A,B)}} \sum_{j,j'} \underbrace{\delta_{\alpha, \beta} U_\alpha (\delta_{j, j' + 1} + \delta_{j+1, j'})}_{=:U_{\alpha, \beta}(j-j')}n_{j, \alpha} n_{j', \alpha} \label{eqn:app:U_int}
+\end{align}
+as the perturbation. 
+
+The resulting self energy correction to $H_0'$ in Matsubara frequency space can be represented schematically as the sum over all topologically inequivalent Feynman diagrams:
+\begin{align}
+{\Sigma^M}' _{\alpha, \beta}(k, i \omega_n) =& 
+ \SHTnoLabel{0.12}  + \SFnoLabel{0.12} \nonumber \\
+&+ \SSoOneNoLabel{0.12} +  \SSoTwoNoLabel{0.12}+ ..., \label{eqn:app:S_expansion_no_sym}
+\end{align}
+where we have suppressed all labels, but summation over internal indices, Matsubara frequencies and momenta is implied. The free propagator is given by 
+\begin{align*}
+\GfreeU{0.15} = {G'}^0_{\alpha, \beta}(k, i \omega_n) = \left( [i \omega_n - H_0'(k)]^{-1} \right)_{\alpha, \beta} 
+\end{align*}
+and the interaction vertex is the Fourier transform of the interaction potential $U_{\alpha, \beta}(j-j')$ (cf. Eq.~(\ref{eqn:app:U_int}))
+\begin{align*}
+\Vint{0.15} = \delta_{\alpha, \beta} U_\alpha 2\cos(k)
+\end{align*}
+To obtain the expansion from Eq.~(\ref{eqn:app:S_expansion_no_sym}), we divided the system into $H_0'$ and $H_{int}'$ which do not obey PH symmetry on their own, so this symmetry is also not conserved at each order of the perturbative expansion. To remedy this, we symmetrize the resulting effective Hamiltonian $H_e'(k, i \omega_n) = H_0'(k) + {\Sigma^M}'(k, i \omega_n)$ with its CS-conjugate (since TR is still conserved order-by-order, this is equivalent to symmetrizing w.r.t. PH symmetry). This amounts to setting
+\begin{align}
+H_e(k, i \omega_n) =& \frac{H_e'(k, i \omega_n) - \sigma_z [H_e'(k,- (i \omega_n)^*)]^\dagger \sigma_z}{2} \nonumber \\
+=&: H_0(k) + \Sigma^M(i \omega_n) \label{eqn:app:He_sym}
+\end{align}
+Note that the analytical continuation of the second term to the real axis should be $- (i \omega_n)^* \to - \omega + i \eta$ to obtain the symmetrized retarded GF at general $\omega$ and we cannot simply replace the argument by $i\omega_n$. However, we are only interested in the case $\omega = 0$, so we will still make this replacement in the following.
+
+The effect of the symmetrization on Eq.~(\ref{eqn:app:He_sym}) is to cancel the matrix $U = - \text{diag}[U_A, U_B]$ from $H_0'(k)$ and turn it into $H_0(k)$ and to cancel some diagrams from Eq.~(\ref{eqn:app:S_expansion_no_sym}). This affects in particular the diagrams that are diagonal in $A,B$ and do not depend on the external frequency $i \omega_n$, which means all diagrams with an uninterrupted interaction line connecting the external vertices. 
+To second order this leaves us only with contributions of the two diagrams 
+\begin{align*}
+\SSoOneNoLabel{0.12} +  \SSoTwoNoLabel{0.12} 
+\end{align*}
+to the symmetrized self-energy $\Sigma^M(i \omega_n)$. 
+
+To arrange the result in powers of $U$, we must account for the $U$-dependence of the free propagator ${G'}^0(k, i \omega_n)$ in form of the matrix $U = - \text{diag}[U_A, U_B]$. To obtain an expression in powers of $U_\alpha$, we consider the propagator $G^0(k, i \omega_n) = [i \omega_n - H_0(k)]^{-1}$ associated with the original free Hamiltonian $H_0(k)$ and note that that ${G'}^0(k, i \omega_n)$ obeys the Dyson equation
+\begin{align*}
+{G'}^0(k, i \omega_n) =&G^0(k, i \omega_n) + G^0(k, i \omega_n) U {G'}^0(k, i \omega_n) \\
+=& G^0(k, i \omega_n) \sum_{l=0}^\infty \left(U G^0(k, i \omega_n) \right)^l
+\end{align*}
+The series in the second line is obtained by self insertion of the Dyson equation. Since $H_0(k = 0) = 0$, this geometric series expansion can only be expected to hold for general $k$ if $U_\alpha < \omega_n = \frac{(2n + 1)\pi}{\beta}$, which limits the perturbative approach to high temperatures. \benmi{Maybe emphasize this more?}. We introduce the symbol for the free propagator associated to $H_0(k)$ 
+
+\begin{align*}
+\Gfree{0.15} = {G}^0_{\alpha, \beta}(k, i \omega_n) = \left( [i \omega_n - H_0(k)]^{-1} \right)_{\alpha, \beta}.
+\end{align*}
+To collect terms up to order $U^2$, we can simply use $G^0(k, i \omega_n)$ in the two diagrams contributing to the symmetrized self energy, any higher powers in the expansion of ${G'}^0(k, i \omega_n)$ should be combined with the contributions from higher order diagrams to correctly capture higher orders of $U$. 
+
+Thus, we need to evaluate
+\begin{align*}
+&\SSoOneLabelled{0.4} + \SSoTwoLabelled{0.4} \\
+=& U_\alpha U_\beta  4 \int_{-\pi}^\pi \frac{d q_1}{2 \pi} \int_{-\pi}^\pi \frac{d q_2}{2 \pi} [\cos(q_1 - q_2) \cos(k - q_1) - \cos(k - q_1)\cos(k - q_1)] \\
+&\times \frac{1}{\beta} \sum_{i \nu_n} \frac{1}{\beta} \sum_{i \nu_n'} G^0_{\alpha, \beta}(q_1, i \nu_n) G^0_{\beta, \alpha}(q_2, i \nu_n') G^0_{\alpha, \beta}(k - q_1 + q_2, i \omega_n - i \nu_n + i \nu_n'), \nonumber 
+=: U_\alpha U_\beta  D_{\alpha, \beta} (k, \i \omega_n)
+\end{align*}
+where $D_{\alpha, \beta} (k, \i \omega_n)$ denotes the $U$-independent part of the expression. The free propagator $G_0(k, i \omega_n)$ can be written as
+\begin{align*}
+G^0(k, i \omega_n) = \frac{1}{(i \omega_n)^2 - d^2_x(k) -d^2_y(k)^2} [i \omega_n + d_x(k) \sigma_x + d_y(k) \sigma_y ] \nonumber 
+\end{align*}
+where $d_x(k) =t_x\cos(k) - J$, $d_y(k) = - t_y \sin(k)$ denote the $\sigma_x, \sigma_y$ coefficients appearing in $H_0(k)$. With the dispersion $\epsilon(k) = \sqrt{d^2_x(k) + d^2_y(k)}$, the components can be written as
+\begin{align*}
+G^0_{A,A}(k, i \omega_n) =& G^0_{B, B}(k, i \omega_n) = \frac{i \omega_n}{(i \omega_n)^2 - \epsilon^2(k)} = \frac{1}{2} \left \{ \frac{1}{[i \omega_n + \epsilon(k)] } + \frac{1}{[i \omega_n - \epsilon(k)]} \right \} \\
+G^0_{A,B}(k, i \omega_n) =& \left( G^0_{B, A}(k, i \omega_n) \right)^* = \underbrace {\frac{d_x(k) - i d_y(k)}{2 \epsilon(k)}}_{f(k)}\frac{2 \epsilon(k)}{(i \omega_n)^2 - \epsilon^2(k) } = f(k) \left[\frac{1}{[i \omega_n - \epsilon(k)]} - \frac{1}{[i \omega_n + \epsilon(k)]} \right]
+\end{align*}
+We now consider the Matsubara summations appearing in the diagrammatic expression
+\begin{align*}
+M_{AA}(k , i \omega_n) = \frac{1}{\beta} \sum_{i \nu_n} \frac{1}{\beta} \sum_{i \nu_n'} G^0_{A, A}(q_1, i \nu_n) G^0_{A, A}(q_2, i \nu_n') G^0_{A, A}(k - q_1 + q_2, i \omega_n - i \nu_n + i \nu_n') \\ 
+M_{AB}(k , i \omega_n) = \frac{1}{\beta} \sum_{i \nu_n} \frac{1}{\beta} \sum_{i \nu_n'} G^0_{A, B}(q_1, i \nu_n) G^0_{B, A}(q_2, i \nu_n') G^0_{A, B}(k - q_1 + q_2, i \omega_n - i \nu_n + i \nu_n') 
+\end{align*}
+\begin{comment}
+
+The standard perturbative expansion for $G^M(k, i \omega_n)$ can be represented as the sum over all topologically inequivalent Feynman diagrams:
+
+\begin{align}
+G_{\alpha, \beta}^M(k, i \omega_n) =& \GfreenoLabel{0.07} + \GHTnoLabel{0.07} +  \GFocknoLabel{0.08} + ... \label{eqn:app:G_expansion}
+\end{align}
+
+
+We note that a perturbative symmetry-respecting expansion of the GF in powers of $U_\alpha$
+\begin{align*}
+G^M(k, z) =& U_\alpha G^{(1) \alpha}(k, z) + U_\alpha U_\beta G^{(2) \alpha, \beta}(k, z) \\
+&+ U_\alpha U_\beta U_\gamma G^{(3) \alpha, \beta, \gamma}(k, z)+...
+\end{align*}
+must obey these symmetries order by order, i.e. already on the level of the individual $2\times2$ matrices $G^{(n) \alpha_1...\alpha_n}(k, z)$ appearing in the series.
+
+We note that since the free Hamiltonian $H_0(k)$ already obeys these symmetries, the self-energy  $\Sigma^M(k, z)$ should obey them too. Thus, a symmetry-expecting expansion in powers of $U_\alpha$
+\begin{align*}
+\Sigma^M(k, z) =& U_\alpha \Sigma^{(1) \alpha}(k, z) + U_\alpha U_\beta \Sigma^{(2) \alpha, \beta}(k, z) \\
+&+ U_\alpha U_\beta U_\gamma \Sigma^{(3) \alpha, \beta, \gamma}(k, z)+...
+\end{align*}
+must obey these symmeries order by order, i.e. already on the level of the individual $2\times2$ matrices $\Sigma^{(n) \alpha_1...\alpha_n}(k, z)$ appearing in the series.
+
+\subsection{Perturbation theory for pair interactions}
+To apply standard fermionic perturbation theory for a density-density interaction (see, e.g., \cite{Bruus-Flensberg}), we shift the chemical potential terms arising on each sublattice from the PH-symmetric interaction into the quadratic part of the Hamiltonian yielding
+
+\begin{align*}
+H_0' =& \sum_k (c_{k, A}^\dagger , c_{k, A}^\dagger ) H'_0 (k) 
+\begin{pmatrix}
+c_{k,A} \\ c_{k,B}
+\end{pmatrix} \quad \text{where}  \nonumber \\
+H'_0 (k) =& [t_x\cos(k) - J] \sigma_x - t_y \sin(k) \sigma_y - \text{diag}[U_A, U_B] \nonumber 
+\end{align*}
+and consider the remaining density-density term 
+\begin{align*}
+H'_\mathrm{int} =& \sum_{\alpha = A,B} \sum_{j} U_\alpha n_{j, \alpha} n_{j + 1, \alpha} \nonumber \\
+=& \frac{1}{2} \sum_{\substack{\alpha,\beta \\ \in (A,B)}} \sum_{j,j'} \underbrace{\delta_{\alpha, \beta} U_\alpha (\delta_{j, j' + 1} + \delta_{j+1, j'})}_{=:U_{\alpha, \beta}(j-j')}n_{j, \alpha} n_{j', \alpha} \nonumber
+\end{align*}
+as the perturbation. The resulting self energy correction to $H_0'$ in Matsubara frequency space can be represented schematically as the sum over all topologically inequivalent Feynman diagrams:
+
+\begin{align*}
+{\Sigma^M}' _{\alpha, \beta}(k, i \omega_n) =& 
+\delta_{\alpha, \beta} \SHTnoLabel{0.12}  + \SFnoLabel{0.12} \\
+&+ \SSoOneNoLabel{0.12} +  \SSoTwoNoLabel{0.12}+ ...,
+\end{align*}
+where solid lines represent the free electron propagator in Matsubara space and the wiggled line the fourier transform of the interaction potential $U_{\alpha, \beta}(j-j')$. 
+
+Integration over
+
+We note that the total system $H_0' + H'_\mathrm{int}$ possesses time-reversal and particle-hole symmetry, so the effective Hamiltonian $H_e(k, \omega) = H_0' + \Sigma'(k, \omega)$ would obey the chiral symmetry
+\begin{align*}
+\sigma_z H_\eff^\dagger(k,\omega) \sigma_z &= -H_\eff(k,-\omega)
+\end{align*}
+if we were able to calculate $\Sigma'(k, \omega)$ exactly. 
+
+\end{comment}

@@ -1,0 +1,237 @@
+\documentclass{scrartcl}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\usepackage[
+	backend=biber,
+	sorting=none,
+	style=phys,
+	giveninits=true,
+	sortcites=true,
+	citestyle=numeric-comp,
+	% url=false,
+	doi=false,
+	biblabel=brackets,
+	% eprint=false,
+	maxnames=1,minnames=1]{biblatex}
+\addbibresource{bibliography.bib}
+
+\usepackage{pgfplots}
+\usetikzlibrary{pgfplots.colorbrewer,pgfplots.groupplots}
+\pgfplotsset{
+    compat=newest,
+    legend cell align={left},
+    ylabel near ticks,
+    xlabel near ticks,
+    ticklabel style={
+        font=\footnotesize,
+        },
+    legend style={
+        font=\footnotesize,
+        line width=0.4pt,
+        cells={line width=1.2pt},
+        },
+    cycle list/Set1-5,
+    axis on top,
+    axis line style=thin,
+}
+
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{reply}{
+    breakable,
+    enhanced,
+    boxrule=0pt,frame hidden,
+    borderline west={1pt}{0pt}{green},
+    colback=green!13!white,
+    sharp corners,
+    left=3pt,right=3pt,top=3pt,bottom=3pt,
+    spread sidewards=-1in - \hoffset - \oddsidemargin + 1pt
+    }
+
+\usepackage{csquotes}
+
+\newcommand\Hs{\mathcal{H}}
+\newcommand\bra[1]{\langle #1 \vert}
+\newcommand\ket[1]{\vert #1 \rangle}
+\newcommand\braket[2]{\langle #1 \vert #2 \rangle}
+\newcommand\ketbra[1]{\ket{#1}\bra{#1}}
+\newcommand\set[1]{\{\,#1\,\}}
+\newcommand\norm[1]{\|#1\|}
+\newcommand\abs[1]{|#1|}
+\newcommand\order[1]{\mathcal{O}(#1)}
+\newcommand\idmat{\mathbb{I}}
+\newcommand\Complx{\mathbb{C}}
+\newcommand\Reals{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator\vect{vec}
+\DeclareMathOperator\trace{tr}
+
+\newcommand{\jcb}[1]{\bgroup\color{orange} JCB: #1\egroup}
+\definecolor{dgreen}{rgb}{0.1,0.5,0.1}
+\definecolor{babyblue}{rgb}{0.54, 0.81, 0.94}
+\newcommand{\carl}[1]{\bgroup\color{dgreen} CL: #1\egroup}
+\newcommand{\benmi}[1]{\bgroup\color{babyblue!70!black} BM: #1\egroup}
+\newcommand{\jsc}[1]{\bgroup\color{purple!75!blue} JS: #1\egroup}
+\newcommand{\TODO}[1]{\bgroup\color{red!60!black}TODO: #1\egroup}
+
+
+\usepackage{parskip}
+
+\begin{document}
+
+Dear Dr.\ Vakaryuk,
+
+Thank you very much for sending us the referee reports on our manuscript \enquote{Exceptional Luttinger Liquids from sublattice dependent interaction}, the attached revised version of which we would like to resubmit for publication in Physical Review B.
+
+We would also like to thank the referee for their efforts in reviewing our manuscript as well as their constructive feedback, which helped us to improve the presentation of our results.
+The referee is positive towards publication of our manuscript in Physical Review B, but 
+has some remaining concerns which we fully address in our point-by-point reply below.
+
+%We emphasize that our manuscript does represent the first study on the braid topology in the complex quasiparticle spectrum of interacting one-dimensional systems. We do not only apply recently discovered non-Hermitian physics, but also pinpoint novel phenomenona in condensed matter systems that are likely to be relevant in experiments. This includes nodal points that are stabilized by orbital dependent interactions and non-reciprocal dynamics in the quasiparticle and charge dynamics. Both findings are clearly relevant beyond the field of non-Hermitian topology and highlight the predictive power of dissipative physics in condensed matter physics. 
+%
+%Hence, we are convinced that the revised version of our manuscript now is ready for publication in Physical Review B.
+
+Thank you for your time and consideration.
+
+Sincerely
+
+Joachim Schwardt\\
+Benjamin Michen \\
+Carl Lehmann \\
+Jan Carl Budich
+
+\thispagestyle{empty}
+\newpage
+\vfill
+In the following, the referee comments are typeset as normal text,
+\begin{reply}
+      while our replies are in green boxes.
+\end{reply}
+
+\section*{Reply to the Referee - BV14587 Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}Referee}
+
+The authors study a specific variant of the fermionic interacting SSH model and demonstrate that from the interacting single particle Green's function, one can derive an effective non-hermitian Hamiltonian which contain exceptional points at finite temperatures. I think the results are nice and interesting and deserve to be published. However, a few things need to be cleared up before that.
+
+\begin{reply}
+      We thank the referee for their clear synopsis of our work as well as for their positive overall assessment. 
+      In the following, we address the specific questions and comments by the referee point by point. 
+\end{reply}
+
+\begin{enumerate}
+\item There are powerful numerical methods designed to 1D, such as DMRG or TEBD. 
+It would be great to include some data containing unbiased numerics for the interacting Hamiltonian. 
+This could be challenging at finite $T$, so maybe quantum Monte Carlo or even many-body exact diagonalization would fit the bill. 
+While the latter is limited to small systems, but if it captures to some extent the structures of Fig. 1b or 2, this would significantly increase the quality of the paper and would make the results more convincing.
+    \begin{reply}
+    We thank the referee for this relevant question.
+    
+    We have included numerical data via Conserving Second Born Approximation (CSBA) in the paper, which is generally considered a reliable tool for high temperatures. 
+    However, given its perturbative nature and the rather high interaction strengths, it is certainly worthwhile to verify the validity of the method.
+    Further below we argue that the qualitative results are indeed correct, and that also quantitatively deviations are rather small.
+
+    As mentioned by the reviewer, Density Matrix Renormalization Group (DMRG) is not quite suitable due to the high temperature.
+    Instead, we use Exact Diagonalization (ED) as an unbiased numerical approach, although this is limited to small system sizes.
+    The qualitative behavior and Exceptional Point (EP) structure is confirmed by it, and even for the relatively low temperatures we consider in the Luttinger Liquid (LL), quantitative differences are small.
+    A direct comparison of ED and CSBA data for two different parameter sets is given in the figure below (this is included in an appendix of the revised manuscript, see the list of changes):%\autoref{fig:comp_ed_csba_quad_example}.
+    {\,\\ \centering \includegraphics[width=\linewidth]{figures/comp_ed_csba_quad_example_zoom.pdf}}
+    Shown here is a comparison of the spectrum of the interacting model Hamiltonian obtained via CSBA (dots and solid lines) and ED (crosses and dashed lines) for various parameters.
+    In panel (a), $U_\text{A} = 1$, $\beta=0.1$ and $U_\text{B} = 1$.
+    In panel (b), $U_\text{A} = 1$, $\beta=0.1$ and $U_\text{B} = 0$.
+    In panel (c), $U_\text{A} = 1.5$, $U_\text{B} = 1.1$ and $\beta=1$.
+    In panel (d), $U_\text{A} = 1.5$, $U_\text{B} = 0$ and $\beta=0.01$.
+    Except for (c), the CSBA results are very close to ED.
+    For the relatively low temperature and high interaction case (c), the imaginary part is slightly off.
+    However, the ED data shows the same qualitative behavior, i.e. EPs.
+    Also, despite the differences, using ED for the discussion in Section IV is not practical, as too few points in $k$-space can be resolved (for an equivalent of Figure 2 we would only have three in the relevant region, i.e. $k=0$ and $k=\pm k_1$, although the latter two are of course equivalent due to symmetry).
+    \end{reply}
+\item I wonder to what extent fine tuning is required to observe the EP.
+The model in Eq. (1) is rather specific, can one get EPs by considering a more conventional LL, e.g. such as the one arising from the gapless phase of the 1d XXZ model?
+What are the minimal requirements to observe the EP at the level of microscopic models?
+    \begin{reply}
+    We thank the referee for this interesting question.
+    Note that given Chiral Symmetry (CS) and sublattice dependent interactions, no fine-tuning is required to observe the Exceptional Points (EPs).
+    
+    At the level of Luttinger Liquids (LLs), i.e. disregarding the microscopic origin, we only require the standard interacting LL, $H_0$, with some $K \neq 1$.
+    Then, adding $H_2$ leads to the formation of EPs.
+    These should be robust against small perturbations, given that they are protected by the chiral symmetry present in the model (also see our answer to question 3).
+    
+    At the level of microscopics, we should make the distinction between the free and interacting parts.
+    
+    Regarding the interaction, it is essential to obtain sublattice dependence in the scattering rates.
+    Our density-density term is a rather direct option, but Spontaneous Symmetry Breaking (SSB) is also a possible mechanism (e.g. \cite{PRL.130.186403}).
+    
+    Regarding the free part, the only relevant aspect is that we have two branches with linear dispersion around $k=0$.
+    A finite Fermi momentum $k_\text{F}$, e.g. through moving away from half-filling, might compete with the EPs, as this breaks the symmetry that ensures $\textbf{d}_\text{r}\cdot \textbf{d}_\text{i}=0$.
+    However, as is confirmed by CSBA numerics, the EPs in Figure 2 smoothly depend on this parameter and as such do not require fine-tuning.
+    For small chemical potentials $\mu$ the EPs are merely shifted to small finite frequencies $\omega$, see the figure below (an abbreviated version of this is part of the revised manuscript, see the list of changes):
+    {\,\\ \centering\includegraphics[width=\linewidth]{figures/ep_contour_csba_quad_example.pdf}}
+    Shown here is a contour plot of the equations $\textbf{d}_\text{r}^2 - \textbf{d}_\text{i}^2 = 0$ (blue) and $\textbf{d}_\text{r} \cdot \textbf{d}_\text{i} = 0$ (orange), as well as the phase of the energy gap $\vartheta$ obtained via CSBA numerics (this is an analogue of our Figure 2).
+    The parameters are $U_\text{A} = 1.5$, $U_\text{B} = 0$, $\beta=1$ and $\mu\in\{0, 0.04, 0.08, 0.2\}$ for panels (a)--(d) respectively.
+    Clearly, the EPs smoothly depend on the chemical potential $\mu$, demonstrating that fine-tuning to half-filling is not required to observe the effect.
+
+    That said, for the suggested gapless phase of the XXZ chain we would have $k_\text{F}=\frac{\pi}{2}$, and for such large deviations from half-filling the EPs vanish.
+%    Presumably, one would need two more branches at the respective $k=\pm k_\text{F}$ points to observe the effect.  \jsc{essentially I would then expect to get 4 EPs similar to Benjamins disorder paper}
+    {\,\\ \centering\includegraphics[width=\linewidth]{figures/ep_contour_csba_mu_variant.pdf}}
+    Shown here is the dependence of the location of the EPs close to $\omega=0$ for $U_\text{A} = 1.5$, $U_\text{B} = 0$, $\beta=1$ and various $\mu$.
+    Note that for $\mu \gtrsim 0.4$ the EPs vanish.
+    \end{reply}
+\item At finite temperature, the $k$ and $\omega$ resolved spectral function of LL is often influenced by curvature effects, giving rise to nonlinear LLs.
+Probably such terms would arise to the non-interacting dispersion below Eq. (1) and could provide some lifetime or additional effects as well.
+Can this compete with the $H_2$ Hamiltonian and induce additional effects or even destroy the EPs?
+    \begin{reply}
+    We thank the referee for this interesting question.
+    
+    Curvature corrections certainly warrant further research.
+    By a qualitative consideration of the bosonization of the leading term, $k^2\sigma_x$, these effects might indeed compete with the EPs, as they are structurally not too dissimilar from $H_2$ itself.
+    This could potentially also explain the vanishing of EPs observed in the numerics very close to $|U_\text{A}| = |U_\text{B}|$, which is not reflected in the linearized LL, as briefly mentioned in Section IV.C.
+    However, due to $k_\text{F}=0$ even the leading order correction in the bosonic language is rather involved, and an analytic treatment, even via simple Perturbation Theory (PT), would be beyond the scope of this paper.
+    That said, given the agreement between our LL and the numerics, we do not expect these corrections to be of qualitative relevance outside the specific parameter regime $|U_\text{A}| \approx |U_\text{B}|$.
+    We have expanded the corresponding remark in the manuscript.
+    \end{reply}
+\item What are the physical consequences of having an EP in the spectral function?
+Why should we be excited about this besides the mathematical fact?
+Is it accompanied by some peculiar dynamics? 
+Can it influence other correlation function in a unique way?
+When considering response function, multiple Green's function with self energies as well as vertex corrections appear, can the EP be completely be absent from response functions?
+Answering this question in full depth is certainly beyond the scope of this paper, but at least a few comment about the ensuing physics could be important.
+    \begin{reply}
+    We thank the referee for these questions.
+        
+    We emphasize that the main focus of our work is the demonstration of EPs within the framework of a purely Hermitian Luttinger Liquid, which we consider to be an important step toward analyzing the world of non-Hermitian physics from a different point of view, i.e. that of bosonization.
+    Note that the EPs themselves are similar to those of previous works, and as such their physics are not original.
+    This is why the manuscript was rather light on comments on the physics of EPs.
+    We want to mitigate this by providing a more detailed presentation of the literature:
+    \begin{itemize}
+        \item There exist several extensive reviews on the general physics of EPs, including various examples of systems and effects \cite{NH_Physics_review_Ashida_2020,ExceptTop_RevModPhys.93.015005,EP_Physics_Heiss_2012}.
+        \item EPs are visible in the spectral function of interacting systems \cite{PRB.101.085122,PRL.125.227204,PRB.104.235153,NHT_FiniteLifetime_QuasiParticles_Kozii_2017,NHT_SymmetryProtectedExceptRings_Chiral_Yoshida_2019,NH_Heff_SelfEnergy_1d_Hubbard_Rausch_2021}.
+        \item EPs are also found in optics, see \cite{science.aar7709} for a review, and are relevant for transport and dynamics \cite{NHT_ExceptPhases_DisorderQWire_Michen_2021,PRR.4.023248,EP_DynamicInduced_Quenched_Lehmann_2021}.
+        \item EPs can lead to strong suppression of correlation functions and anomalous power-law decays \cite{PRB.108.075133}.
+    \end{itemize}
+    \end{reply}
+\end{enumerate}
+
+\begin{reply}
+      We again thank the referee for their helpful report. 
+      We appreciate the constructive feedback that has led to improvements in our manuscript and hope that they consider the revised version suitable for publication in PRB.
+\end{reply}
+
+\newpage
+\section*{List of changes}
+
+To address the points by the referee we applied the following changes to the manuscript (see also the attached version with changes highlighted in \textcolor{red}{red} for details):
+\begin{itemize}
+      \item We have added a comment on the comparison of CSBA to ED and a reference to a short corresponding appendix with example data.
+      \item We have added a brief discussion of deviations from half-filling via CSBA numerics.
+      \item We have slightly expanded the note on the effect of the neglected curvature corrections in Section IV.C.
+      \item We have included additional references on the relevance of EPs in the introduction.
+\end{itemize}
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,525 @@
+\documentclass[twocolumn, longbibliography]{revtex4-2}
+
+%optional : nofootinbib -> footnotes as actual "footnotes", rather than in Bib.
+
+% CONFIG: biber build/% (for BibLaTeX) and bibtex build/%.aux (for BibTeX) (issues with build directory, bibtex must be run from within the folder -> manual input required)
+% COMPILE: pdflatex -output-directory=build main.tex; cd build; bibtex main.aux; cd ..; pdflatex -output-directory=build main.tex; lualatex -interaction=nonstopmode -output-directory=build -shell-escape main.tex
+
+\newcommand*{\Title}{Exceptional Luttinger Liquids from sublattice dependent interaction}
+\newcommand*{\Author}{Joachim Schwardt}
+
+\input{preamble_shared.tex}
+\input{preamble.tex}
+\input{preamble_Feynman_tikz.tex}
+\input{glossary.tex}
+
+\newcommand{\jcb}[1]{\bgroup\color{orange} JCB: #1\egroup}
+\definecolor{dgreen}{rgb}{0.1,0.5,0.1}
+\definecolor{babyblue}{rgb}{0.54, 0.81, 0.94}
+\newcommand{\carl}[1]{\bgroup\color{dgreen} CL: #1\egroup}
+\newcommand{\benmi}[1]{\bgroup\color{babyblue!70!black} BM: #1\egroup}
+\newcommand{\jsc}[1]{\bgroup\color{purple!75!blue} JS: #1\egroup}
+\newcommand{\TODO}[1]{\bgroup\color{red!60!black}TODO: #1\egroup}
+
+\begin{document}
+
+\title{\Title}
+\author{\Author$^{1,2}$}
+\email{joachim.schwardt@tu-dresden.de}
+\author{Benjamin Michen$^1$}
+\author{Carl Lehmann$^1$}
+\author{Jan Carl Budich$^{1,2}$}
+
+\affiliation{$^1$Institute of Theoretical Physics, Technische Universit\"{a}t Dresden and W\"{u}rzburg-Dresden Cluster of Excellence ct.qmat, 01062 Dresden, Germany}
+\affiliation{$^2$Max Planck Institute for the Physics of Complex Systems, N\"{o}thnitzer Str.~38, 01187 Dresden, Germany}
+
+\date{\today}
+
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+
+\maketitle
+
+%TODO Natbib de-capitalization issue
+
+%TODO note to JS, interior SG model paper uses an interesting approach, maybe worth a closer look
+%TODO note to JS, formatting: comparison figures in one column
+% new insight: alpha value does not matter whatsoever! fitting results for alpha=2 and alpha=1e-3 look essentially identical within fit covariance (except of course for the coupling strength; constant offset in log plot for the g-pars; decreases for decreasing alpha (consistent with K<1 expectation, probably increase for K>1))
+
+% LL PT probably very accurate for low temperatures (because no excitation of dof's beyond the linearized dispersion), which is presumably the reason for the amazing qualitative agreement in Figure2. FPT demonstrates that linearizing leads to massive quantitative impact at beta=1, which might be part of the explanation of our quantitative problems with the LL -- alpha-issues aside, it is simply not "okay" to linearize the dispersion at such high temperatures. Personally, I am not convinced the quantitative problems would go away for low T, but the evidence certainly supports the hypothesis that the situation would improve some.
+
+%INTRODUCTION REFERENCES
+%Miranda has REFs for many bosonization reviews
+%REFs Giamarchi intro (3d example + intuition), FermiLiquid_Vignale_2022 (2d/3d lifetimes, comment on non-FL examples)
+%FermiLiquid_Vignale_2022 EXPLICITLY says that the formula does not work in 1d, because FL theory is invalid -> does the symbol "tau" even have any meaning if QP's don't exist?
+%FermiLiquid_LL_review_Voit literally only has 3 mentions of "lifetime". Why does noone talk about this in 1d?!
+%MAYBE (LL_nonlinear_review_Imambekov_2012) RevModPhys.84.1253 nonlinear_LL_review, eqn. 188--192. But if anything, this disproves the simple tau \sim 1/T claim... 
+
+%Schonhammer claims that Tommonaga pioneered the two-body interaction solution in 1d (also contains some T vs. TL vs. LL names)
+%Bosonization_Bowen : Tomonaga 1950, Luttinger 1963 and solved by Mattis and Lieb 1965
+%original Landau papers: Sov.Phys.JETP 3 (1957) 6, 920 and tau\sim 1/T^2 in "Oscillations in a fremi liquid"
+
+%FermiLiquid_Breakdown_Castellani_1999 -> explicitly says that there are no QP's in 1d (p.199)
+%Fradkin p.181, "fact that there are no stable electron-like QP's"
+
+%PhysRevB.34.6372 -> Schulz, 1986, LL corr. function with beta functions; mentions neglecting alpha explicitly
+
+%LL REFs Bosonization_Schonhammer_1996, Bosonization_TLL_Schonhammer_1997, LL_TLL_review_Schonhammer_2003, Bosonization_LowE_1d_fluids_Haldane_1981
+
+%https://iopscience.iop.org/article/10.1088/0305-4470/21/22/018/pdf nice history; Tomonaga-Luttinger model is essentially the g-ology model with g2 and g4. So, if anything, we have the "non-interacting" TL model. The LL Hamiltonian is really only called "Luttinger Liquid", although some people also credit Tomonaga
+
+\section{Introduction}\label{sec:intro}
+
+%\cite{Bosonization_LowE_1d_fluids_Haldane_1981,
+%Bosonization_LL_LectureNotes_Schulz_1998,
+%RG_LL_Boundary_Grap_2009}
+%\nocite{Bosonization_LowE_1d_fluids_Haldane_1981,Bosonization_Shankar_1994,FermiLiquid_LL_review_Voit_1995,Bosonization_Schulz_1995,Bosonization_Gogolin_1999,Bosonization_Rao_2001,Bosonization_FiniteT_Bowen_2001,Bosonization_Miranda_2003,Giamarchi_2004,Bosonization_Senechal_2004}
+%\nocite{FermiLiquid_Oscillations_Landau_1957,Lifetime_QP_Qian_2005,FermiLiquid_Vignale_2022}
+%\nocite{LL_Electron_Dephasing_Gornyi_2005,LL_Electron_Lifetime_LeHur_2006}
+%\nocite{Bosonization_AndersonLocal_Giamarchi_1988,QHallEdgeStates_LL_Wen_1990,Bosonization_TwoChainScaling_Nersesyan_1993,LL_Phases_2LLs_Schulz_1996,LL_LongRangeElectricInteractions_Giamarchi_2000,LL_CompetingOrders_Wu_2003,LL_ImpuritySingleQuantumWires_Dolcini_2005,QImpurity_review_Furusaki_2005,Bosonization_SG_interior_Imambekov_2008,RG_LL_Boundary_Grap_2009,LL_EntanglementEntropy_Furukawa_2010,Helical_Rashba_SpinOrbit_QSH_Stroem_2010,Helical_Edge_PhononBackscat_Budich_2012,Helical_RashbaImp_RG_Crepin_2012,Helical_SyntheticQWire_Japaridze_2013,Helical_RashbaNanowires_LowElectronDensity_Schmidt_2016,QImpurity_LL_Rylands_2016,Bosonization_SSH_Giamarchi_2023,TLL_Kitaev_Gamma_Gohlke_2024}
+\gls{ll} \footnote{Tomonaga-Luttinger Liquids \cite{Bosonization_DelftSchoeller_1998,QImpurity_review_Furusaki_2005,LL_EntanglementEntropy_Furukawa_2010,NHT_TLL_ExpVals_Yamamoto_2022,NH_LL_dissipative_BetheAnsatz_Exponents_2023,TLL_Kitaev_Gamma_Gohlke_2024} (or even Landau-Luttinger Liquids \cite{FermiLiquid_LL_review_Voit_1995}), originate from the Tomonaga-Luttinger model \cite{Tomonaga_1950,Luttinger_1963,Bosonization_Schulz_1995,LL_FiniteT_FiniteL_Properties_Mattson_1997,Bosonization_LL_LectureNotes_Schulz_1998,FermiLiquid_Breakdown_Castellani_1999,Bosonization_FiniteT_Bowen_2001,LL_TLL_review_Schonhammer_2003,Bosonization_Senechal_2004,RG_LL_Boundary_Grap_2009} and are often simply referred to as \acrlongpl{ll} \cite{Bosonization_LowE_1d_fluids_Haldane_1981,Bosonization_LL_LectureNotes_Schulz_1998,Bosonization_Rao_2001,Bosonization_FiniteT_Bowen_2001,Bosonization_Senechal_2004,RG_LL_Boundary_Grap_2009} in analogy to Landau's Fermi Liquid \cite{FermiLiquid_Theory_Landau_1956,FermiLiquid_Oscillations_Landau_1957,FermiLiquid_Landau_Luttinger_1962,FermiLiquid_LL_review_Voit_1995,Bosonization_Schulz_1995,FermiLiquid_review_Neilson_1996,LL_FiniteT_FiniteL_Properties_Mattson_1997,Bosonization_LL_LectureNotes_Schulz_1998,Bosonization_Rao_2001,FermiLiquid_Vignale_2022}.} theory provides an important toolbox for describing the low energy properties of one-dimensional (1D) correlated electrons as an effective bosonic field theory \cite{Bosonization_LowE_1d_fluids_Haldane_1981,Bosonization_Shankar_1994,FermiLiquid_LL_review_Voit_1995,Bosonization_Schulz_1995,Bosonization_DelftSchoeller_1998,Bosonization_Gogolin_1999,Bosonization_Rao_2001,Bosonization_FiniteT_Bowen_2001,LL_TLL_review_Schonhammer_2003,Bosonization_Miranda_2003,Giamarchi_2004,Bosonization_Senechal_2004}.
+In higher spatial dimensions, Landau's Fermi Liquid theory tells us that the lifetime of quasi-particle excitations generically diverges with temperature as $1/T^2$ at the Fermi surface \cite{FermiLiquid_Oscillations_Landau_1957,Lifetime_QP_Qian_2005,FermiLiquid_Vignale_2022}, thus justifying an independent particle approximation.
+By contrast, in 1D the lifetime $\sim 1/T$ \cite{LL_Electron_Dephasing_Gornyi_2005,LL_Electron_Lifetime_LeHur_2006} of single-particle type electronic excitations defies a free effective description, which may be remedied by bosonization in the framework of \gls{ll} theory in a wide range of settings \cite{Bosonization_AndersonLocal_Giamarchi_1988,QHallEdgeStates_LL_Wen_1990,Bosonization_TwoChainScaling_Nersesyan_1993,LL_Phases_2LLs_Schulz_1996,LL_FiniteT_FiniteL_Properties_Mattson_1997,LL_LongRangeElectricInteractions_Giamarchi_2000,LL_CompetingOrders_Wu_2003,LL_ImpuritySingleQuantumWires_Dolcini_2005,QImpurity_review_Furusaki_2005,Bosonization_SG_interior_Imambekov_2008,RG_LL_Boundary_Grap_2009,LL_EntanglementEntropy_Furukawa_2010,Helical_Rashba_SpinOrbit_QSH_Stroem_2010,Helical_Edge_PhononBackscat_Budich_2012,Helical_RashbaImp_RG_Crepin_2012,Helical_SyntheticQWire_Japaridze_2013,Helical_RashbaNanowires_LowElectronDensity_Schmidt_2016,QImpurity_LL_Rylands_2016,Bosonization_SSH_Giamarchi_2023,TLL_Kitaev_Gamma_Gohlke_2024}.
+
+Realistic experimental circumstances to some extent deviate from the ideal zero temperature fixed point, hence putting finite lifetime effects back on the table in any of the aforementioned scenarios. %\cite{NHT_FiniteLifetime_QuasiParticles_Kozii_2017,
+%NH_Heff_SelfEnergy_1d_Hubbard_Rausch_2021
+%}.
+When scattering rates acquire a non-trivial matrix structure in some orbital or spin degree of freedom, imaginary parts of excitation spectra may be promoted to intriguing \gls{nh} topological properties \cite{NHT_QWalk_Transition_Rudner_2009,NHT_AnomalousEdgeState_Lee_2016,NHT_SSH_phases_Lieu_2018,NH_TopologicalPhases_Gong_2018,NHT_SymmetryProtectedNodalPhases_Budich_2019,NHT_EPs_QMBP_Luitz_2019,NHT_SymmetryProtectedExceptRings_Chiral_Yoshida_2019,NH_Topology_Sensors_Budich_2020,NHT_SkinEffect_Okuma_2020,NH_Topology_SkinEffect_Lin_2023,NH_SkinEffect_QuasiParticles_NNint_Micallo_2023} such as exceptional degeneracies \cite{NH_Exceptional_Berry_2004,EP_Physics_Heiss_2012,NHT_FiniteLifetime_QuasiParticles_Kozii_2017,NH_Physics_review_Ashida_2020,
+ExceptTop_RevModPhys.93.015005,NH_Heff_SelfEnergy_1d_Hubbard_Rausch_2021,EP_DynamicInduced_Quenched_Lehmann_2021,NHT_ExceptPhases_DisorderQWire_Michen_2021,Emergent_NH_models_Eek_2024}.
+
+%In the context of \glspl{ll}, despite the peculiar role of lifetime effects in 1D, \gls{nh} topology has been hardly studied, apart from a few cases where non-Hermitian terms accounting for external dissipation have been added phenomenologically. 
+In the context of \glspl{ll}, despite the peculiar role of lifetime effects in 1D, \gls{nh} physics has thus far only been considered for $\mathcal{PT}$-symmetric Hamiltonians \cite{NH_LL_PT_RG_QCritical_Ashida_2017,NH_LL_PT_Quench_Dora_2020,NH_LL_Quenched_Correlators_Dubey_2023}, or by phenomenologically adding external dissipation terms \cite{NH_LL_dissipative_Lindblad_EP_Nakagawa_2021,NHT_TLL_ExpVals_Yamamoto_2022,NH_LL_dissipative_BetheAnsatz_Exponents_2023}.
+%2021 diss ref is based on the (different authors!) ref in the bethe-ansatz-exponents 2023 paper
+Both of these cases have in common that the initial model is already explicitly \gls{nh}.
+
+\begin{figure}[htp!]
+\centering
+\includegraphics{figures/sketch_complex_E_ll_num.pdf}
+\caption{Panel (a) shows the non-interacting dispersion of the free model \autoref{eqn:free_model}, with dots representing the exact result and the solid line corresponding to the linearization (with $\vf = t_ya = 0.5$).
+As illustrated in panel (b), including sublattice dependent interactions \autoref{eqn:hint} leads to an effective \gls{nh} Hamiltonian and the formation of \glspl{ep} (here at $\omega=0$, $\beta=1$, $U_\A=1.5$ and $U_\B=1.1$).
+Dots represent numerical data within \acrshort{csba}, and solid lines correspond to \gls{ll} \acrshort{pt} with effective parameters (see \autoref{sec:gf} and \autoref{sec:ep:comparison} for details).}
+\label{fig:sketch_complex_E}
+\end{figure}
+
+Here, we demonstrate how \glspl{ep} naturally emerge in \gls{ll} Theory by bosonizing and studying a Hermitian microscopic one-dimensional lattice model of fermions with sublattice-dependent interactions.
+Upon linearizing the dispersion relation of an extended critical \gls{ssh} model \cite{SSH_Su_1979,SSH_review_Heeger_1988} (see \autoref{fig:sketch_complex_E}a), bosonization leads to a novel \acrlong{sg}-type interaction term of the form $\cos\kla*{2\phi(x)}\partial_x\phi(x\pm a)$, where $a$ is the lattice spacing.
+%Due to its structure, obtaining a proper continuum limit is difficult and we instead keep the lattice spacing $a$ finite.
+We compute the single-particle \gls{gf} at finite temperature by treating this term in Matsubara \gls{pt} to leading order.
+Note that in our construction it is necessary to keep the lattice spacing $a$ finite to obtain rigorous results.
+This gives rise to an intricate residue structure, and we handle the relating technical challenges by breaking the problem down into manageable parts.
+
+Analytic continuation to real frequencies and inference of an effective \gls{nh} Hamiltonian from the \gls{gf} then yields quasi-particle spectra that feature \glspl{ep} (see \autoref{fig:sketch_complex_E}b) in an extended parameter range.
+We demonstrate these properties by numerically implementing our perturbative solution along with an analytical continuity argument exploiting the \gls{cs} of the model.
+We quantitatively analyze how the four important parameters, inverse temperature $\beta$, Luttinger parameter $K$, renormalized Fermi velocity $v$ and effective coupling $g$, continuously impact the \glspl{ep}. 
+To corroborate our findings, we also provide comparisons to complementary methods based on plain fermionic \gls{pt}, as well as a fully numerical approach via \gls{csba}.
+
+\paragraph*{Outline.}
+In \autoref{sec:methods}, we introduce and bosonize our model.
+The single-particle \gls{gf} is perturbatively computed in \autoref{sec:gf}.
+The \gls{nh} topology of the corresponding effective Hamiltonian is subsequently discussed in \autoref{sec:ep}, where we also provide quantitative comparisons to results from fermionic \gls{pt} and microscopic numerics via \gls{csba}.
+In \autoref{sec:conclusion}, we conclude our results and provide an outlook.
+
+\section{Model and Low-Energy Theory}\label{sec:methods}
+In \autoref{sec:fermionic_model}, we introduce the microscopic lattice model which we subsequently bosonize in \autoref{sec:boson}.
+\subsection{Fermionic lattice model}\label{sec:fermionic_model}
+We consider an extended \gls{ssh} model given by \cite{EP_DynamicInduced_Quenched_Lehmann_2021}
+\begin{align}
+H_0 &= -\frac{1}{2} \sum_{j=0}^{N-1} \klb*{J \textbf{c}_j^\dagger \sigma_x \textbf{c}_j - \textbf{c}_j^\dagger \kla*{t_x\sigma_x - \i t_y \sigma_y} \textbf{c}_{j+1}} + \hc,
+\label{eqn:free_model}
+\end{align}
+where $N$ is the number of sites and $J,t_x,t_y$ are real-valued hopping parameters, and we focus on the gapless regime $J=t_x$.
+The two-component annihilation operators $\textbf{c}_j = (c_{j,\A}, c_{j,\B})^\transpose$ act on site $j$, and the indices $\A,\B$ refer to the respective sublattice.
+Note that $\textbf{c}_{N} \equiv \textbf{c}_0$, i.e. we assume periodic boundary conditions.
+We introduce Fourier modes via $\textbf{c}_j = \frac{1}{\sqrt{N}} \sum_k \powe{\i kja} \textbf{c}_k$, where $a$ is the lattice spacing and the sum runs over momenta $k=\frac{2\pi}{Na} n_k$ with $n_k=-\frac{N}{2},\dots,\frac{N}{2}-1$ for even $N$.
+Linearizing the dispersion around the Fermi energy yields
+\begin{align*}
+H_0 &= \sum_k \textbf{c}_k^\dagger \vf k \sigma_y \textbf{c}_k,
+\end{align*}
+where $\vf=t_ya$ is the Fermi velocity.
+To model interactions between the particles, we include a sublattice-dependent density-density term given by \cite{EP_DynamicInduced_Quenched_Lehmann_2021,NHT_SymmetryProtectedExceptRings_Chiral_Yoshida_2019,NH_SkinEffect_QuasiParticles_NNint_Micallo_2023}
+\begin{align}
+H_\tint &= \sum_{\bra*{j,j'}} \sum_{s\in \klc*{\A,\B}} U_s \varnormord{n_{j,s}} \varnormord{n_{j',s}}.
+\label{eqn:hint}
+\end{align}
+Here, $n_{j,s} = c_{j,s}^\dagger c_{j,s}$ is the density operator, $\bra*{j,j'}$ denotes nearest neighbors and $\varnormord{A} = A - \bra*{A}_0$.
+We assume half-filling, thus $\bra*{n_{j}}_0 = 1$ due to translational invariance (one particle per unit cell).
+The free Hamiltonian also admits sublattice symmetry, $\klc*{H_0, \sigma_z}=0$, and therefore $\bra*{n_{j,s}}_0 = \frac{1}{2}$ as in \refcite{EP_DynamicInduced_Quenched_Lehmann_2021}.
+
+
+Note that the interaction strengths $U_\A$ and $U_\B$ on the sublattices are allowed to be different, which is a key requirement for \glspl{ep}, as it introduces sublattice staggering in the scattering rates.
+Furthermore, one requirement for \glspl{ep} is a non-trivial matrix structure of the self-energy $\Sigma$, i.e. $\klb*{\Sigma, H_0}\neq 0$ \cite{EP_DynamicInduced_Quenched_Lehmann_2021,EP_Physics_Heiss_2012,NH_SkinEffect_QuasiParticles_NNint_Micallo_2023}. 
+For $U_\A\neq U_\B$ this should be satisfied, because the interaction term facilitates a $\sigma_z$-contribution, while $H_0$ corresponds to $\sigma_y$.
+
+\autoref{fig:sketch_complex_E} illustrates the dispersion relation with and without interactions.
+In concrete examples, such as the above, we always use the parameter values $a=J=t_x=1$ and $t_y=\frac{1}{2}$.
+
+\subsection{Bosonization}\label{sec:boson}
+Before applying bosonization, we first diagonalize $H_0$ by introducing left- and right-movers $c_\ell = \sum_{s={\A,\B}} U_{\ell,s} c_s$ with $U=\frac{1}{\sqrt{2}} \begin{psmallmatrix} 1 & -\i \\ -\i & 1 \end{psmallmatrix}$, which gives \footnote{This is essentially the kinetic part of the Tomonaga-Luttinger model \cite{TLL_Mattis_1965,LL_TLL_review_Schonhammer_2003}.} (we identify $\R=+1$ and $\L=-1$, as well as $\A=+1$ and $\B=-1$)
+\begin{align*}
+H_0 &= \sum_{\ell=\R,\L} \sum_k \ell \vf k \varnormord{c_{k,\ell}^\dagger c_{k,\ell}}.
+\end{align*}
+With $n_s = \frac{1}{2} \sum_\ell \kla[\big]{n_\ell +\i\ell s c_\ell^\dagger c_{-\ell}}$ and $U_\pm = \frac{1}{2} \kla*{U_\A \pm U_\B}$ the interaction can be split into
+\begin{align*}
+H_+ &= \frac{U_+}{2} \sum_{\bra*{j,j'}} \sum_{\ell,\ell'} \bsplit{\kla[\Big]{&\varnormord{n_{j,\ell}} \varnormord{n_{j',\ell'}} \\
+&-\ell\ell' \varnormord{c_{j,\ell}^\dagger c_{j,-\ell}} \varnormord{c_{j',\ell'}^\dagger c_{j',-\ell'}}},}\\
+H_- &= U_- \sum_{\bra*{j,j'}} \sum_{\ell,\ell'} \i\ell \varnormord{c_{j,\ell}^\dagger c_{j,-\ell}} \varnormord{n_{j',\ell'}}.
+\end{align*}
+Using the replacement $c_{j,\ell} = \sqrt{a} \psi_\ell(ja)$ \cite{MajoranaZeroModes_PeriodicallyGated_Malard_2015}, we write $H_\pm = \frac{U_\pm a}{2} \sum_{\ell,\ell'} \intx{ }{ }{\mathcal{H}_{\pm,\ell,\ell'}}{x}$ in the spirit of a continuum limit.
+The bosonization identity reads
+\begin{align}
+\psi_\ell(x) &= \frac{\eta_\ell}{\sqrt{L}} \powe{\i\ell \frac{2\pi}{L} N_\ell x} \normord{\powe{-\i\varphi_\ell(x)}}, \label{eqn:boson_identity}
+\end{align}
+where $\normord{(\dots)}$ denotes normal-ordering with respect to the bosonic operators $b_{q,\ell} = \frac{-\i}{\sqrt{n_q}} \sum_k c_{k-q,\ell}^\dagger c_{k,\ell}$ \cite[\ssec 10.A]{Bosonization_DelftSchoeller_1998}.
+The bosonic fields are given by $\varphi_\ell=\varphi_\ell\eminus + \varphi_\ell\eplus$ with
+\begin{align*}
+\varphi_\ell\eminus(x) &= -\sum_{q>0} \frac{1}{\sqrt{n_q}} \powe{-\alpha q/2} \powe{\i q\ell x} b_{q,\ell}
+\end{align*}
+and $\varphi_\ell\eplus = \kla*{\varphi_\ell\eminus}^\dagger$.
+Ideally, the \acrshort{uv} regulator $\alpha$ should be taken to zero, but one may argue that it can also mimic a finite bandwidth \cite[\ssec 5]{Bosonization_DelftSchoeller_1998}.
+However, this leads to a subtle issue with fundamental properties of the \glspl{gf} that we discuss in \autoref{sec:gf}.
+
+For $\ell=\L$ the dispersion is decreasing -- thus we have to count the momenta in the opposite way -- which amounts to the replacement $x \rightarrow -x$ \cite[\ssec 10.A]{Bosonization_DelftSchoeller_1998}.
+It is more convenient to adjust the relations impacted by undoing this change via $\varphi_\L(-x)\rightarrow \varphi_\L(x)$, which leads to additional factors of $\ell$ (e.g. the exponent of $\powe{\i q\ell x}$).
+
+In the thermodynamic limit, the Klein factors $\eta_\ell$ become \thermit{} \cite[\spage 25]{Bosonization_LL_LectureNotes_Schulz_1998} and we may neglect the additional phase factor in \autoref{eqn:boson_identity}.
+The density operator and standard commutation relations are then given by
+\begin{align*}
+\rho_\ell(x) = \lim_{\epsilon\rightarrow 0} \varnormord{\psi_\ell(x)^\dagger \psi_\ell(x+\epsilon)} =  \frac{-\ell}{2\pi} \partial_x\varphi_\ell(x),\\
+\klb*{\varphi_\ell\eplus(x), \varphi_{\ell'}\eminus(x')} = \delta_{\ell,\ell'} \log\klb*{\frac{2\pi}{L} \kla*{\alpha + \i\ell (x-x')}}.
+\end{align*}
+Our model takes the form $H=H_0+H_2+H_4$, where (see \appref{sec:app:boson} for details)
+\begin{align*}
+H_0 &= \frac{v}{2\pi} \intx{ }{ }{\normord{\klb*{K \kla*{\partial_x\theta}^2 + \frac{1}{K} \kla*{\partial_x\phi}^2}}}{x}
+\end{align*}
+corresponds to an interacting \gls{ll} with Luttinger parameter $K=\klb[\big]{1 + \frac{2U_+a}{\pi\vf} \frac{\alpha^2}{a^2+\alpha^2}}^{-1/2}$, renormalized Fermi velocity $v=\frac{\vf}{K}$ and the fields $\varphi_\ell \equiv \ell \phi - \theta$.
+The remaining perturbations read
+\begin{align*}
+H_2 &= \frac{U_-a}{4\pi^2\alpha} \i\eta_\L \eta_\R \sum_\ell \sum_{s_a=\pm 1} \intx{ }{ }{\powe{2\i\ell \phi(x)} \partial_x\phi(x+s_aa)}{x},\\
+H_4 &= \frac{U_+a}{4\pi^2\alpha^2} \sum_\ell \intx{ }{ }{\powe{4\i\ell \phi(x)}}{x},
+\end{align*}
+and we refer to $H$ as the \gls{ell}.
+Note that $H$ itself is still \thermit{} and that it is not straightforward to take either limit $a,\alpha\rightarrow 0$, as this would give a trivial $K=1$ and eliminate $H_2$ due to its integrand becoming a total derivative.
+
+\section{Perturbative Approach}\label{sec:gf}
+In this section, we are interested in the single-particle Matsubara \acrlong{gf} that in fermionic and bosonic language is given by (imaginary time $\tau = \i t$)
+\begin{align*}
+G^\M_{\ell,\ell'}(x,\tau) &= -\bra*{\mathcal{T}_\tau \psi_\ell(x,\tau) \psi_{\ell'}^\dagger (0,0)} \\
+&= -\frac{\eta_\ell \eta_{\ell'}}{2\pi\alpha}\bra*{\mathcal{T}_\tau \powe{-\i\varphi_\ell(x,\tau)} \powe{\i\varphi_{\ell'}(0,0)}}.
+\end{align*}
+Due to the complex (non-bilinear) nature of the model, an exact evaluation of the expectation value is infeasible, and we instead resort to a perturbative approach.
+We start by computing the free \gls{gf} in \autoref{sec:order0}, before discussing the first order corrections in \autoref{sec:order1}.
+
+\subsection{Zeroth order}\label{sec:order0}
+We intentionally write $H$ in a form that is not normal-ordered, because one can evaluate the expectation value of an arbitrary product of vertex operators,
+\begin{align*}
+\bsplit{\bra[\Big]{\prod_j &\powe{\i \klb*{A_j \phi(z_j) + B_j\theta(z_j)}}}_0 = \\
+&\prod_{j<k} \prod_\ell \powe{-\frac{1}{4} \klb*{KA_jA_k + \frac{1}{K} B_jB_k + \ell \kla*{A_jB_k + A_kB_j}} \Phi(z_{jk,\ell})}.}
+\end{align*}
+Here, we introduce $z=(z_{+}, z_{-})$ with the dimensionless variables $z_{\pm}=\frac{\pi}{\beta v} \kla*{v\tau \pm \i x}$ for each space-time point $(x_j,\tau_j)$.
+Furthermore, we write $z_{jk} = z_j-z_k$ and assume the neutrality conditions $\sum_jA_j = 0$ and $\sum_j B_j=0$; otherwise the right hand side is zero \cites[\ssec 3]{Gogolin_1999}[\sapp C]{Giamarchi_2004}.
+The function $\Phi(z) = \bra{\varphi_\R(x,\tau)\varphi_\R(0,0) - \varphi_\R(0,0)^2}_0$ is given by (see \appref{sec:app:special_func})
+\begin{align*}
+\log\klb*{\frac{\Gamma\kla[\big]{1 + \frac{w + z_+}{\pi}} \Gamma\kla[\big]{1 + \frac{w - z_+}{\pi}}}{\Gamma\kla[\big]{1 + \frac{w}{\pi}}^2 \kla*{1 + \frac{z_+}{w}}}} \overset{w\ll |z_+|}{\simeq} \log\klb*{w \csc(z_+)},
+\end{align*}
+where $w=\frac{\pi\alpha}{\beta v}$.
+Interestingly, although the condition for the asymptotic equality is not always satisfied, the approximation of $\Phi(z)$ appears to be the physically correct result.
+To see why, consider the single-particle Matsubara \gls{gf} for $H_0$,
+\begin{align*}
+G_{0,\ell,\ell'}^\M(z) &= -\bra*{\mathcal{T}_\tau \psi_\ell(z) \psi_{\ell'}^\dagger(0)}_0 \\
+&= -\frac{\delta_{\ell,\ell'}}{2\pi\alpha} \prod_{s=\pm 1} \powe{-\frac{1}{4} \klb*{-K - \frac{1}{K} + 2\ell s} \Phi(z_s)}\\
+&\asymeq{\alpha\rightarrow 0} -\frac{\delta_{\ell,\ell'} w^{2M}}{2\beta v} \csc\kla*{z_{-\ell}}^{M+1} \csc\kla*{z_{\ell}}^M, \numberthis\label{eqn:gf_order0_matsubara_real_space}
+\end{align*}
+where $M=\frac{1}{4} \klb*{K + \frac{1}{K} - 2}\ge 0$.
+This result is consistent with the generic anti-periodicity of fermionic Matsubara \glspl{gf}, but only within the asymptotic limit $\alpha\rightarrow 0$, i.e. for the approximate form of $\Phi(z)$.
+Nevertheless, this matches the result stated in literature, e.g. \cites[\ssec IV.C]{Bosonization_FiniteT_Bowen_2001}[\ssec III.A]{LL_Electron_Dephasing_Gornyi_2005}{LL_Electron_Lifetime_LeHur_2006}[\ssec 6.8.4]{Fradkin_2013}.
+
+The \gls{ft} of $G_0$ (see \appref{sec:app:detailed_ell_gf} for details) leads to
+\begin{align*}
+G_{0,\ell,\ell'}^\M(k,\i\omega_n^\F) &= -\delta_{\ell,\ell'} \frac{\beta w^{2M}}{2\pi^2} J_{M,1}\kla*{-\ell \frac{\beta vk}{\pi}, \frac{\beta\i\omega_n^\F}{\pi}},
+\end{align*}
+where $\omega_n^\F = \frac{(2n+1)\pi}{\beta}$ for $n\in\mathbb{Z}$ are the fermionic Matsubara frequencies and the functions $J_{b,N}$ are defined in \appref{sec:app:special_func}.
+As a side note, the \gls{ft} of $G_0^\ret(k,\omega)$ to $(k,t)$ via a straightforward application of the residue theorem yields the lifetime $\tau = \frac{\beta}{2\pi M}$ in accordance with \cite{LL_Electron_Lifetime_LeHur_2006}.
+
+\subsection{Leading corrections}\label{sec:order1}
+For now, we ignore $H_4$ and focus on the perturbation $\sact_\tint = \intx{0}{\beta}{H_2}{\tau}$.
+Then the first order correction is
+\begin{align*}
+&G^\M_{1,\ell,\ell'}(z) = +\bra*{\mathcal{T}_\tau \psi_\ell(z) \psi_{\ell'}^\dagger(0) \sact_\tint }_0\\
+&\quad = \sum_{s,s_a=\pm 1} \frac{\i sv g}{2\pi\alpha^2} \int \bsplit{\bra[\Big]{&\mathcal{T}_\tau \eta_\ell \powe{-\i\varphi_\ell(z)} \eta_{\ell'} \powe{\i\varphi_{\ell'}(0)} \eta_{-s} \eta_{s}\\
+&\times \powe{2\i s\phi(z')} s_a\partial_a (-\i\partial_J) \powe{\i J\phi(\tilde{z}')}}_0,}
+\end{align*}
+where $g=\frac{U_-a}{4\pi^2v}$, $\tilde{z}=(\tilde{z}_+,\tilde{z}_-)$ corresponds to $z$ but with shifted spatial coordinate $\tilde{x}=x+s_aa$, and $J\rightarrow 0$ is implied.
+The neutrality violating factor drops out due to $\partial_J \powe{AJ^2 + BJ} = B$, and the neutrality condition requires $\ell'=-\ell$ and $s=\ell$.
+The time-ordering splits the integration over $\tau'$, but one can show that it is possible to recombine the two parts by carefully treating sign factors.
+Thus we find
+\begin{align*}
+\int &\sum_{s,s_a=\pm 1} \frac{-\i\ell\pi (1-Ks)}{4\beta v} \frac{\pi v g\delta_{\ell,-\ell'} w^{2M+2K_-}}{2(\beta v)^2} \\
+&\times \csc(z_+)^{M-K_-} \csc(z_-)^{M-K_-} \csc(z_{-\ell}')^{K_-} \csc(z_{\ell}')^{K_+} \\
+&\times \csc(z_{-\ell}-z_{-\ell}')^{K_+} \csc(z_{\ell}-z_{\ell}')^{K_-} \\
+&\times \klb*{\cot\kla*{z_{\ell s}-z_{\ell s}' - \i \ell ss_a \tilde{a}} + \cot\kla*{z_{-\ell s}' - \i \ell ss_a\tilde{a}}}
+\end{align*}
+with $\tilde{a} = \frac{\pi a}{\beta v}$ and $K_\pm = \frac{K\pm 1}{2}$.
+The \gls{ft} can be performed via the \gls{ct} and leads to $G_1^\M(k,\i\omega_n^\F) = \beta g w^{2M+K-1}\sigma_y \tilde{G}_1^\M$, where
+\begin{align*}
+\tilde{G}_1^\M &= \int_\mathbb{R} \sum_{s,s'=\pm 1} \sum_{m\in\mathbb{Z}} \frac{(1+Ks)}{8\pi^4} J_{M-K_-,0}\kla*{k',2\i m} \\
+&\qquad \times J_{K_-,1} \kla*{s' \frac{\beta v}{\pi}k-s' k',\frac{\beta\i\omega_n^\F}{\pi} - 2\i m} \\
+&\qquad \times S_{K_-,1,s}\kla*{s' k' - s' \frac{\beta v}{\pi} k,\frac{\beta\i\omega_n^\F}{\pi} - 2\i m, \tilde{a}}\,\d k'
+\end{align*}
+with $S_{b,1,s}$ defined in \appref{sec:app:special_func}.
+Performing the analytic continuation $\i\omega_n^\F\rightarrow \omega + \i\eta$ is now straightforward and yields the retarded \gls{gf} to first order in $H_2$.
+Note that we identify the ratio
+\begin{align}
+\PTR(k,\omega) &= \abs*{g\frac{G_1(k,\omega)}{G_0(k,\omega)}} \label{eqn:ell:gf:PTR_def}
+\end{align}
+as the ``small quantity'' of the perturbation series, and $R\approx 1$ coincides with several breakdowns of the theory, e.g. positive imaginary energies and unphysical divergences.
+
+We can justify disregarding the perturbation $H_4$ for the calculation of the \gls{gf} via a \gls{rg} argument.
+For this purpose, we use a standard perturbative momentum-shell \gls{rg} \cite{Bosonization_Shankar_1994,AltlandSimons,RG_NonPerturbative_Introduction_Delamotte_2012,Fradkin_2013}.
+Consistent with power counting, the tree-level flow equations are
+\begin{align*}
+\frac{\d g_4}{\d l} &= \kla*{2 - 4K} g_4 \quad\text{and}\quad \frac{\d g_2}{\d l} = \kla*{1 - K} g_2,
+\end{align*}
+where at \gls{rg}-time $l=0$ we have $g_4 = \frac{U_+a}{4\pi^2v}$ and $g_2 = \frac{U_-a}{4\pi^2v}$.
+Thus, $H_4$ is indeed irrelevant for $K>\frac{1}{2}$ (which is typically satisfied, see \autoref{sec:ep:comparison}).
+In \appref{sec:app:rg}, we also derive the one-loop corrections for an arbitrary cut-off function.
+
+\section{Exceptional Points}\label{sec:ep}
+Using the single-particle \gls{gf}, the effective Hamiltonian can be defined as $H_\eff^\ret(k,\omega) = (\omega+\i\eta) - \kla*{G^\ret(k,\omega)}^{-1}$, or, in terms of the self-energy, as $H_\eff^\ret(k,\omega) = H_0(k) + \Sigma^\ret(k,\omega)$ \cite{NHT_FiniteLifetime_QuasiParticles_Kozii_2017,NH_Heff_SelfEnergy_1d_Hubbard_Rausch_2021,GF_SelfEnergyFunctionals_Eder_2021}.
+In \autoref{sec:ep:symmetry_heff}, we discuss our results by analysing the quasi-particle spectrum of $H_\eff$ with a focus on the occurrence and stability of \glspl{ep}.
+We discuss the quantitative dependence of the characteristic parameters of the \glspl{ep} in \autoref{sec:ep:eps_par_dependence} and compare to \gls{csba} as well as fermionic plain \gls{pt} in \autoref{sec:ep:comparison}.
+
+\subsection{Symmetries of the effective Hamiltonian}\label{sec:ep:symmetry_heff}
+In the following, quantities are always assumed to be in the $\A\B$-basis, i.e. indices correspond to a sublattice.
+Whenever an object is instead in the basis of left- and right-movers, we denote it with a subscript.
+
+Our result for the single-particle \gls{gf} takes the form
+\begin{align*}
+G^\ret_{\R\L}(k,\omega) &= \begin{pmatrix}
+G_0(k,\omega) & -\i gG_1(k,\omega) \\ \i gG_1(k,\omega) & G_0(-k,\omega)
+\end{pmatrix} + \mathcal{O}(g^2),
+\end{align*}
+where $G_0\equiv G_{0,\R,\R}^\ret$ and $G_1 \equiv \frac{\i}{g} G_{1,\R,\L}^\ret \equiv \beta w^{2M+K-1} \tilde{G}_1^\M$.
+Writing $G_\pm(k) = \frac{1}{2} \klb*{G_0(k) \pm G_0(-k)}$, we have $G^\ret_{\R\L} = G_+ \sigma_0 + \textbf{g}_{\R\L}\cdot \bm{\sigma}$.
+Here, $\bm{\sigma}$ is the vector of Pauli matrices, $\textbf{g}_{\R\L} = (0, gG_1, G_-)^\transpose$, and by construction $G_+$ ($G_-$) is symmetric (anti-symmetric) in $k$.
+
+Our model admits chiral symmetry $\chs$ with the transformation matrix $U_S=\sigma_z$ in the $\A\B$-basis.
+The important consequence of this symmetry is the relation \cite{EP_DynamicInduced_Quenched_Lehmann_2021} (see \appref{sec:app:cs} for a derivation)
+\begin{align*}
+\sigma_z H_\eff^\dagger(k,\omega) \sigma_z &= -H_\eff(k,-\omega)
+\end{align*}
+for the effective Hamiltonian defined via the single-particle \gls{gf} $\sgf^\ret(k,\omega) = \kla*{\omega + \i \eta - H_\eff(k,\omega)}^{-1}$.
+Due to the $2\times 2$-matrix structure we can write $H_\eff = d_0 \sigma_0 + \textbf{d}\cdot\bm{\sigma}$ (arguments $k$ and $\omega$ are omitted), where $d_0\in\mathbb{C}$ and $\textbf{d}=\textbf{d}_\r + \i \textbf{d}_\i$ with $\textbf{d}_\r, \textbf{d}_\i \in\mathbb{R}^3$.
+The conditions for an \gls{ep} then become \cite{ExceptTop_RevModPhys.93.015005}
+\begin{align}
+\textbf{d}_\r^2 &= \textbf{d}_\i^2 \qquad\text{and}\qquad \textbf{d}_\r\cdot \textbf{d}_\i = 0, \label{eqn:dr2_di2_and_drdi_condition}
+\end{align}
+and in one dimension stable \glspl{ep} generically require an additional symmetry to reduce the codimension of these equations:
+In our case, the chiral symmetry trivializes $\textbf{d}_\r\cdot\textbf{d}_\i = 0$ at the Fermi energy $\omega=0$ \cite{NHT_SymmetryProtectedNodalPhases_Budich_2019}. %, because $d_0$ and $d_z$ are purely imaginary, while $d_x$ and $d_y$ are real.
+
+Let us now explicitly compute the coefficients and demonstrate the occurrence of \gls{ep}.
+With $U$ from \autoref{sec:boson},
+\begin{align*}
+G^\ret &= U G^\ret_{\R\L} U^\dagger = G_+\sigma_0 + \textbf{g} \cdot \bm{\sigma}
+\end{align*}%np.allclose(U.conj()@sigma_z@U,-sigma_y); np.allclose(U.conj()@sigma_y@U,sigma_z)
+where $\textbf{g}=(0, -G_-, gG_1)^\transpose$.
+Omitting the frequency argument, the functions $d_0$ and $\textbf{d}$ are then given by \footnote{Note that we have the general result $\kla*{g_0 \sigma_0 + \textbf{g}\cdot \bm{\sigma}}^{-1} = \frac{1}{g_0^2 - \textbf{g}^2} \kla*{g_0 \sigma_0 - \textbf{g}\cdot\bm{\sigma}}$ for non-singular matrices. }
+\begin{align*}
+d_0(k) &= \frac{\omega - G_+(k)}{G_0(k) G_0(-k) - g^2G_1(k)^2}, \\
+\textbf{d}(k) &= -\frac{\textbf{g}(k)}{G_0(k) G_0(-k) - g^2G_1(k)^2}.
+\end{align*}
+Since $G_1(k,\omega)=G_1(-k,\omega)$, this means that $d_0$ and $d_z$ are symmetric in $k$, while $d_y$ is anti-symmetric.
+%The remaining condition for an \gls{ep} reduces to
+%\begin{align*}
+%\kla*{\Re G_-(k)}^2 + g^2 \kla*{\Re G_1(k)}^2 &= \kla*{\Im G_-(k)}^2 + g^2 \kla*{\Im G_1(k)}^2.
+%\end{align*}
+Due to $G_0(k,0)=-G_0(-k,0)^\ast$, we have $G_-(k,0) = \Re G_0(k,0)$.
+Similarly $J_{b,0}(k,\i\omega)\in\mathbb{R}$, $J_{b,1}(k,\i\omega)^\ast = -J_{b,1}(-k,\i\omega)$ and $S_{b,1,s}(k,\i\omega,a)^\ast = S_{b,1,s}(-k,\i\omega,a)$ lead to $G_1(k,0)^\ast = -G_1(k,0)$, and thus the remaining condition for an \gls{ep} simplifies to $\abs*{G_-(k_\text{EP},0)} = \abs*{g G_1(k_\text{EP},0)}$.
+By construction $G_-(0,\omega)=0$, so $\abs*{G_-(k,0)}$ must be increasing on some interval $k\in (0,k_1)$.
+Fixing such a $k$, we then have $\abs*{G_-(k,0)}>\abs*{g G_1(k,0)}$ for sufficiently small $g$, and consequently an \gls{ep} must exist by virtue of the intermediate value theorem (note that $G_1(0,0)\neq 0$ because the imaginary part of the $k'$-integrand is symmetric).
+ 
+\subsection{EPs and parameter dependence}\label{sec:ep:eps_par_dependence}
+The complicated structure of the formal solution makes quantitative comparison to fermionic \gls{pt} and \gls{csba} difficult.
+We therefore proceed to numerically explicate our formal solution for the \gls{gf}.
+
+\begin{figure}[htp]
+\centering
+\includegraphics{figures/ep_contour_dual_example.pdf}
+\caption{Visualization of the contour lines for \autoref{eqn:dr2_di2_and_drdi_condition} as well as the phase of the complex energy gap $\vartheta$ in frequency space.
+\glspl{ep} correspond to intersections of the contours and are marked with black dots connected by imaginary Fermi arcs \cite[\ssec II.B]{ExceptTop_RevModPhys.93.015005}.
+The parameters are $\beta=20$, $K=0.4$, $v=0.8$, $g=0.1$ and $\alpha=2$ ($\PTR_\text{max} \approx 0.3$).}
+\label{fig:ep_contour_dual_example}
+\end{figure}
+The energies are $E_\pm = d_0 \pm \sqrt{\textbf{d}_\r^2 - \textbf{d}_\i^2 + 2\i\textbf{d}_\r \cdot \textbf{d}_\i}$ and $\vartheta = \arg\kla*{E_+-E_-}$ is the phase of the energy gap; \autoref{fig:ep_contour_dual_example} illustrates our \gls{ell} result for a specific choice of parameters.
+Note that qualitatively this is remarkably similar to the brute force numerical results in \refcite{EP_DynamicInduced_Quenched_Lehmann_2021}: Our result shares all the symmetries and features, such as the three arcs protruding from the horizontal line, and the additional pair of \glspl{ep} at finite $\omega$.
+The main visual difference is that, in the \gls{csba} result, the three lobes of $\textbf{d}_\r^2 = \textbf{d}_\i^2$ are connected into one contour.
+However, this is merely a quantitative problem, and one should keep in mind that the temperatures are very different.
+
+\autoref{fig:ep_size_quad_example} illustrates the dependence of the \gls{ep} on the four parameters $g$, $K$, $v$ and $\beta$.
+\begin{figure}[!ht]
+\centering
+\includegraphics{figures/ep_size_quad_example.pdf}
+\caption{Plot of the size and offset of the \glspl{ep}, as well as the location of the \gls{ep} (scaled by $v_0=0.1$ to give an energy) for $\beta=20$, $K=0.4$, $v=0.8$ and $g=0.1$ ($\alpha=2$).
+The inset in (d) visualizes the meaning of the three variables.
+In panel (a), $g$ is varied, and as anticipated from a first order calculation the size of the gap scales linear with the coupling (and so does $k_\text{EP}$).
+The deviation from this behavior toward larger couplings corresponds to the breakdown of the first order approximation and coincides with $\PTR\approx 1$.
+In panel (b), $K=1+2K_-$ is varied, and the $x$-axis is symmetrically logarithmic around $K=1$ (hence the visual gap around $K_-=0$).
+The advantage of this visualization is that the symmetry $K\leftrightarrow \frac{1}{K}$ becomes apparent.
+As in (a), the offset is primarily dictated by the free \gls{gf} while the size and location of the \glspl{ep} are determined by the perturbation.
+In panel (c), $v$ is varied, and here the impact on size and location is asymmetric, thus the velocity changes the shape of the ``bubble''.
+Finally, in (d) $\beta$ is varied, and as expected the \glspl{ep} vanish for sufficiently large or small temperatures.}
+\label{fig:ep_size_quad_example}
+\end{figure}
+Fermi liquid theory breaks down in one dimension, because the lifetime asymptotically scales as $\tau \sim \beta$ \cite{LL_Electron_Lifetime_LeHur_2006}, and thus does not diverge fast enough for well-defined quasi-particles.
+Yet, it is still natural to expect any imaginary parts at $\omega = 0$ to vanish in the zero temperature limit.
+Panel (d) demonstrates this, as the \glspl{ep} shrink as $\beta\rightarrow \infty$, albeit slowly ($\bra*{E_\text{EP}} \sim \beta^{2M-1}$ for $g=0$, slightly modified for finite $g$).
+%labels = ["beta", "K", "v", "g", "a", "w", "mmln"]
+%g=0.1; beta=20; K=0.4; v=0.5; a=1; alpha=2
+%num_params = {"mmax" : 10, "mmaxp" : 10, "lmax" : 10, "numkp" : 48}
+%beta_lower = np.geomspace(3e-1, 2e1, 2, endpoint=False)
+%beta_upper = np.geomspace(2e1, 1e2, 2)
+%beta_peak = np.array([750])
+%beta = np.concatenate((beta_lower, beta_upper))
+%num_params_upper = {"mmax" : 50, "mmaxp" : 10, "lmax" : 50, "numkp" : 48}
+%num_params_lower = [num_params] * beta_lower.size
+%num_params_upper = [num_params_upper] * beta_upper.size
+%num_params = np.concatenate((num_params_lower, num_params_upper))
+%w = tlk.get_w(None, alpha, beta, v)
+%args=(beta, K, v, g, a, w, num_params)
+%ep_delta, ep_offset = tlk.timer(algo.ep_size_iter, gf.green_perturbative, args=args)
+%argi, indx = algo.find_iterable_argument(args)
+%arg = argi
+%fig,axis=plt.subplots()
+%axis.set_xscale("log")
+%axis.set_xlabel(tlk.get_label(labels[indx]))
+%axis.set_yscale("log")
+%axis.set_xlim(arg[0], arg[-1])
+%axis.plot(arg, ep_delta.real, label=tlk.get_ep_delta_string())
+%axis.plot(arg, -ep_offset.imag, label=tlk.get_ep_offset_string())
+%#axis.plot(arg, k_ep.real * vf, label="$v_0$" + tlk.get_label("k ep"))
+%exponent = np.log(ep_offset.imag[-1]/ep_offset.imag[0]) / np.log(beta[-1]/beta[0])
+%print(exponent)
+%#Ks.append(K); exponents.append(exponent)
+%axis.plot(beta, (beta/beta[0])**exponent * -ep_offset.imag[0], c='k', ls='--')
+%plt.plot(Kv,-1 + (1-Kv)**(5/2)*5/3) #fits unreasonably well... coincidence? (yes, probably. But it is really surprising)
+%plt.plot(K, -1+(K+1/K-2)/2) #this fits exactly for g=0. So yes, the other thing is coincidence and G1 affects the behavior
+%-1+(K+1/K-2)/2 + g*(K-1)**2 seems like a decently close approximation; this would require some more sophisticated data analysis though (fitting to 13 points is a bit dubious)
+
+\subsection{Comparison to other methods}\label{sec:ep:comparison}
+In this section, we compare our first order \gls{ell} \gls{pt} to fermionic second order plain \gls{pt} (see \appref{sec:app:fermionic_pt}), as well as to the numerics on the full lattice model within \gls{csba} along the lines of \refcite{EP_DynamicInduced_Quenched_Lehmann_2021}.
+This comparison is challenging, because the regions in which the three methods are valid are almost disjoint: The \gls{ell} \gls{pt} is limited to comparatively low temperatures $\beta \gtrsim 1$, while the range of validity is $\beta \lesssim 1$ for the fermionic \gls{pt}.
+\gls{csba} requires interactions strengths $|U_\A| \gtrsim 0.1$ to make interaction effects visible at the feasible system sizes, which is roughly the upper bound for the fermionic \gls{pt}.
+%For the \gls{ll} \gls{pt}, the requirement on the interaction strengths is more subtle.
+
+Using the explicit formulas for $K$, $v$ and $g$ from \autoref{sec:boson} does not yield quantitative agreement, and we instead use them as fit parameters to demonstrate that the \gls{ell} \gls{pt} can in principle reproduce the results from the other methods.
+The hope is that it might then be possible to predict these values via a \acrlong{rg} analysis; we briefly discuss this in \appref{sec:app:rg}.
+The results of this fit to the fermionic \gls{pt} for $|U_\B|\le U_\A=0.1$ and \gls{csba} for $|U_\B|\le U_\A=1.5$ are shown in \autoref{fig:ll_fpt_fit} and \autoref{fig:ll_num_fit} respectively.
+We once again fix $\alpha=2$, but smaller $\alpha$ merely lead to a constant shift of the values for $g$ (since $K<1$, smaller $\alpha$ give smaller $g$).
+This is because the \glspl{ep} only depend on the ratio between $G_0$ and $G_1$, and a change in $\alpha$ can thus always be compensated by a change in $g$.
+\begin{figure}[htp]
+\centering
+\includegraphics{figures/ep_ll_fit_fpt_UBI4.14_UA0.100_UB-0.100.0.100_beta1.000.pdf}
+\caption{Panel (a) illustrates optimal parameters $K$, $v$ and $g$ for a fit of the \gls{ell} \gls{pt} to the fermionic \gls{pt} at $\beta=1$ and $U_\A=0.1$ as a function of $U_\B$. 
+The coupling shows exponential dependence on $U_\B$ and is therefore measured on the logarithmic axis to the right of (a).
+Two examples of the result of the fit are shown in panel (b) and (c) where $U_\B=0.08$ and $U_\B=-0.07$ respectively (dashed line for fermionic \gls{pt}).}
+\label{fig:ll_fpt_fit}
+\end{figure}
+\begin{figure}[htp]
+\centering
+\includegraphics{figures/ep_ll_fit_num_UBI3.11_UA1.500_UB-1.500.1.500_beta1.000.pdf}
+\caption{Counterpart to \autoref{fig:ll_fpt_fit}, now comparing the \gls{ell} \gls{pt} to the \gls{csba} result at $U_\A=1.5$.
+Two examples of the fit are shown in panel (b) and (c) where $U_\B=1.2$ and $U_\B=-0.9$ respectively (dots for \gls{csba}).
+Note that the gap in (a) around $U_\B=0$ is not accessible using the \gls{ell} \gls{pt} and the underlying problem is exemplified in (c) by the onset of a divergent imaginary part toward larger $k$.}
+\label{fig:ll_num_fit}
+\end{figure}
+
+Note that qualitatively, the figures are almost identical.
+Let us start the discussion starting from the right of panel (a), i.e. $U_\B=U_\A$.
+Here, both the fermionic \gls{pt} and \gls{csba} predicts a small real-valued gap, which is not contained in the \gls{ell} result (this is a consequence of the linearization eliminating the $\sigma_x$-part).
+Since there are no \glspl{ep}, $g=0$ and $K$ is determined by the imaginary part of the energy, while $v$ roughly corresponds to the slope of the linear section (this is also the case for $U_\B=-U_\A$).
+
+As $U_\B$ is decreased, the coupling increases -- but contrary to the microscopic prediction, the increase is exponential rather than linear.
+Furthermore, while at least qualitatively a decrease in $K$ is to be expected, the value of $v$ is much further from the simple $v=\frac{\vf}{K}$.
+Unsurprisingly, the exponential growth of $g$ rapidly increases $\PTR$, and at around $\frac{U_\B}{U_\A} \approx \frac{1}{2}$ ($U_\B=0.05$ or $U_\B=0.7$) we can no longer obtain a reasonable fit using our first order \gls{ell} \gls{pt}.
+Intuitively, approaching $U_\B=0$ is infeasible even if truncating the perturbation series at a higher order.
+This is because the ``bubble'' constituting the imaginary energy gap has to touch the origin at $k=0$.
+But, in the language of the \gls{ell} this scenario is highly unstable, as an arbitrarily small increase in $g$ would then immediately lead to a positive imaginary energy.
+Another hint that this barrier may be insurmountable is the qualitative change in the behavior for $U_\B<0$:
+Evidently, the dependence of $g$ is once again exponential, but despite the increase in $U_-$ the coupling actually goes down.
+Similarly, the decrease in $U_+$ would naively lead to an increase of $K$ towards unity, while we observe the opposite.
+Finally, $v$ is much larger than for $U_\B>0$ (which also compensates for the significantly smaller coupling, see \autoref{fig:ep_size_quad_example}c).
+
+At least partially, the quantitative problems are presumably due to the comparatively high temperature of $\beta=1$.
+Using the linearized instead of the exact dispersion in the fermionic \gls{pt} also leads to strong deviations, which suggests the excitation of degrees of freedom beyond the momenta where the linearization provides a good approximation.
+Consequently, there is every reason to assume that the \gls{ll} approach suffers from this as well, and that the accuracy significantly improves for larger $\beta$ (e.g. as chosen for \autoref{fig:ep_contour_dual_example}).
+
+\section{Concluding discussion}\label{sec:conclusion}
+
+By bosonizing and perturbatively solving a microscopic lattice model with sublattice dependent interaction in the low energy limit, we have demonstrated how exceptional points naturally emerge in Luttinger liquid theory.
+The essential new component is the \acrlong{sg}-type perturbation $H_2$, which at finite temperature and for a non-trivial Luttinger parameter $K\neq 1$ leads to the formation of \acrlongpl{ep}.
+Qualitatively, our analytic results match predictions from numerical \gls{csba} data for the microscopic model along the lines of \cite{EP_DynamicInduced_Quenched_Lehmann_2021} as well as plain fermionic \acrlong{pt}.
+The structural similarity of our \autoref{fig:ep_contour_dual_example} to Fig.~2 in \cite{EP_DynamicInduced_Quenched_Lehmann_2021} is particularly striking.
+Quantitative agreement in our present analysis requires fitting parameters of the effective bosonized model to the numerical data.
+It might be possible to even predict these parameter values via \gls{rg}, where non-perturbative schemes might be necessary since we work quite far from the zero temperature fixed point.
+
+While this issue is not specific to our model, we find it unsatisfactory that, for $K\neq 1$, there is a residual dependence on the \acrshort{uv} cut-off $\alpha$ in the final result.
+Although a finite value of $\alpha\propto\frac{1}{\beta v}$ can be argued via \gls{rg} (or $\alpha\approx a$ for a nearest-neighbor interaction \cite[\ssec 2.2.2]{Giamarchi_2004}), the analytic inconsistency with the fundamental periodicity of Matsubara \glspl{gf} remains.
+On a similar note, we cannot quite take a proper continuum limit for the bosonized Hamiltonian, because setting $a=0$ eliminates the all-important perturbation $H_2$.
+Interestingly, this problem cannot easily be solved by an expansion in the lattice spacing, as intermediate results are non-perturbative in $a$ due to the residue structure in certain integrals.
+Thus, removing the mild non-locality induced by $a$ while retaining the \glspl{ep} requires additional insight.
+
+Beyond our present study showing that \acrlong{ll} theory is capable of describing \glspl{ep}, it will be interesting to see which other \gls{nh} phenomena, such as the \gls{nh} Skin Effect or the anomalous spectral sensitivity of \gls{nh} systems can be investigated using the \acrlong{ll}  framework.
+
+\begin{acknowledgments}
+We acknowledge financial support from the German Research Foundation (DFG) through the Collaborative Research Centre (SFB 1143, project ID 247310070) and the Cluster of Excellence ct.qmat (EXC 2147, project ID 390858490).
+Our numerical calculations were performed on resources at the TU Dresden Center for Information Services and High Performance Computing (ZIH).
+\end{acknowledgments}
+
+\appendix
+
+%\onecolumngrid
+\section{\gls{ell} bosonization details}\label{sec:app:boson}
+\input{ell_boson_app.tex}
+
+\section{\acrlong{gf} of the \gls{ell}}\label{sec:app:special_func}
+\input{ell_special_func.tex}
+
+\section{RG Flow Equations}\label{sec:app:rg}
+\input{ell_rg_appendix.tex}
+
+\section{Fermionic \acrlong{pt}}\label{sec:app:fermionic_pt}
+\input{fermionic_pt_appendix.tex}
+
+\section{Symmetries of \glspl{gf} at general complex argument}\label{sec:app:symmetries_kl}
+\input{gf_symmetries_kl.tex}
+
+\bibliography{bibliography}
+
+%Convert all title=... entries to "title = {...}"
+%with open(r"../Latex/build/bibliography.bib", "r") as file:
+%    lines = file.readlines()
+%new_lines = []
+%for line in lines:
+%    if "title" in line:
+%        new_line = ""
+%        for i, char in enumerate(line):
+%            if char == "=":
+%                if line[i-1] != " ":
+%                    new_line += " "
+%                new_line += char
+%                if line[i+1] != " ":
+%                    new_line += " "
+%            elif char == '"':
+%                if line[i-1] in [" ", "="]:
+%                    new_line += "{"
+%                else:
+%                    new_line += "}"
+%            else:
+%                new_line += char
+%        new_lines.append(new_line)
+%    else:
+%        new_lines.append(line)
+%with open(r"../Latex/build/bibliography.bib", "w") as file:
+%    file.writelines(new_lines)
+
+\end{document}
