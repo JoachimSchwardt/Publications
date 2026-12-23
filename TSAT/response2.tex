@@ -1,0 +1,233 @@
+\documentclass{scrartcl}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{bm,bbm}
+
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{placeins}
+\usepackage{xurl}
+
+\usepackage[
+	backend=biber,
+	sorting=none,
+	style=phys,
+	giveninits=true,
+	sortcites=true,
+	citestyle=numeric-comp,
+	% url=false,
+	doi=false,
+	biblabel=brackets,
+	% eprint=false,
+	maxnames=1,minnames=1]{biblatex}
+\addbibresource{bibliography.bib}
+
+\usepackage{pgfplots}
+\usetikzlibrary{pgfplots.colorbrewer,pgfplots.groupplots}
+\pgfplotsset{
+    compat=newest,
+    legend cell align={left},
+    ylabel near ticks,
+    xlabel near ticks,
+    ticklabel style={
+        font=\footnotesize,
+        },
+    legend style={
+        font=\footnotesize,
+        line width=0.4pt,
+        cells={line width=1.2pt},
+        },
+    cycle list/Set1-5,
+    axis on top,
+    axis line style=thin,
+}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+
+\newtcolorbox{reply}{
+    breakable,
+    enhanced,
+    boxrule=0pt,frame hidden,
+    borderline west={1pt}{0pt}{green},
+    colback=green!13!white,
+    sharp corners,
+    left=3pt,right=3pt,top=3pt,bottom=3pt,
+    spread sidewards=-1in - \hoffset - \oddsidemargin + 1pt
+    }
+
+\usepackage{csquotes}
+
+\newcommand{\jcb}[1]{\bgroup\color{orange} JCB: #1\egroup}
+\newcommand{\jsc}[1]{\bgroup\color{purple!75!blue} JS: #1\egroup}
+\newcommand{\TODO}[1]{\bgroup\color{red!60!black}TODO: #1\egroup}
+\newcommand{\modifiedtwo}[1]{\bgroup\color{red!80!black}#1\egroup}
+
+\newcommand{\referee}[1]{Referee #1}
+
+\usepackage{parskip}
+
+\begin{document}
+
+Dear Dr.~Landi,
+
+Thank you very much for sending us the new referee reports on our manuscript \enquote{Targeting Clause Type Distributions: a Picklock for Random Satisfiability Problems}, the attached revised version of which we would like to resubmit for publication in PRR.
+
+We would also like to again thank the referees for their efforts in reviewing out manuscript.
+\referee{1} states that \enquote{the algorithmic interest of Tsat is not in question}, but still has remaining concerns regarding the fixed clause density, for which we now present additional data.
+\referee{2} states that their \enquote{questions and concerns have been quite carefully addressed}, and has provided third-person remarks that have helped us fully address the critique of \referee{1} with our point by point reply below.
+
+We are convinced that the revised version of our manuscript is now ready for publication in PRR.
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Joachim Schwardt\\
+Jan Carl Budich
+
+\thispagestyle{empty}
+\newpage
+\vfill
+In the following, the referee comments are typeset as normal text,
+\begin{reply}
+      while our replies are in green boxes.
+\end{reply}
+
+\section*{Reply to \referee{1} -- XS11169W Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{1}}
+I thank the authors for their reply and for the revisions.
+The clarification on Survey Propagation is appreciated, and the algorithmic interest of Tsat is not in question.
+However, the replies to the main points of the first report are not satisfactory, because several central claims are still asserted rather than demonstrated.
+I recommend a further round of major revision, limited to the following two points.
+\begin{reply}
+    We thank \referee{1} for their concerns and address the two points below with additional data.
+\end{reply}
+
+Dependence on $\alpha$.
+The reply states that $\alpha$ has only quantitative effects and that the qualitative picture holds for any $\alpha \ge \alpha_c$, but few data are shown to support this.
+The condition defining the line $r_2 = \frac{3}{2}-2r_1$ is indeed independent of $\alpha$.
+This does not imply that the hardness along the line, or the structure of the barriers, is also independent of $\alpha$.
+I ask the authors to repeat the central results at a second value of $\alpha$, for example $\alpha$ = 4.5 or 4.7.
+The concern about accidental solutions at small N can be addressed by measuring the overlap between the solutions found and the planted one.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics{overlap_multi_walksat_n1000.pdf}
+    \caption{Walksat for planted problems at $N=1000$ throughout CTDS at various $\alpha$.
+    We use $300N$ flips per trial as in the paper and 100 CNFs at each point, but only 1 trial per run.
+    Here we define the overlap as $\frac{1}{2}\bm{\sigma}\cdot\bm{s}$, where $\bm{\sigma}$ is the best spin configuration found by Walksat and $\bm{s}$ is the solution spin configuration.
+    An overlap of zero means that half the bits match, as would be expected for a completely random state.
+    At an overlap of $\frac{1}{2}$ we have $\bm{\sigma} \equiv \bm{s}$ and at $-\frac{1}{2}$ we have $\bm{\sigma} \equiv -\bm{s}$.
+    Below the critical $\alpha$, Walksat has very high success probability everywhere but only because of the existence of the accidental solutions (the overlap with the hidden solution is very low).
+    Every Walksat solution at $\alpha=4.1$ has $r_1 < \frac{1}{2}$ and $r_2 > \frac{3}{8}$, with an average CTD of $\bm{r}\approx(0,0.44,0.42,0.14)$.
+    }
+    \label{fig:overlap_multi_walksat}
+\end{figure}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics{overlap_multi_tsat_n1000.pdf}
+    \caption{Same as \autoref{fig:overlap_multi_walksat} but for Tsat.
+    If Tsat finds a solution, it usually has very high overlap with the hidden solution.
+    This is also the case near the critical line, but there the average overlap drops because of the low success probability.
+    Conditioning on only successful runs again reveals a very high overlap.
+    Note that the change in clause density merely leads to slightly harder problems.
+    }
+    \label{fig:overlap_multi_tsat}
+\end{figure}
+\begin{reply}
+    We thank \referee{1} for these comments and in the following present data at different values of $\alpha$.
+    As shown in \autoref{fig:overlap_multi_walksat}, in some parts of CTDS accidental solutions are common even at $N=1000$ and $\alpha=4.5$.
+    This can be seen from the combination of high success probability and low overlap with the hidden solution (especially toward the lower left corner).
+    For larger $\alpha$, Walksat can instead mostly find a solution if it has high overlap with the hidden solution, which is why the \enquote{hard} region expands.
+    The only exception is the thin line near $r_3=0$, where the mirrored state $\bm{s}'=-\bm{s}$ only has few unsatisfied clauses, which apparently leads to a high probability for solutions close to $\bm{s}'$ in Hamming distance.
+    That this region shrinks with increasing $\alpha$ is intuitive, since $r_3$ has to be closer to zero for this effect to remain despite the higher number of constraints.
+
+    Bringing the focus back to Tsat, \autoref{fig:overlap_multi_tsat} shows that there are only small quantitative change for different $\alpha > \alpha_c$.
+    As expected, problems are on average slightly harder since there are fewer constraints, but there are no interesting qualitative changes, and a slight quantitative increase of complexity around the critical line in CTDS pertains to all studied solvers including Walksat and Cadical. These observations are thus fully in line with our arguments for fixing a specific $\alpha > \alpha_c$ that largely suppresses accidental solutions in the range of studied system sizes.
+\end{reply}
+\FloatBarrier
+\newpage
+Interpretation of the \enquote{density of states} and of the barriers.
+As clarified in the reply to Referee 2, the histograms in Figs. 1, 4 and 5 count the configurations visited by Tsat.
+They therefore describe the dynamics of this algorithm, not the density of states of the problem.
+Likewise, the \enquote{barrier} and the \enquote{final search} are properties of Tsat trajectories.
+The terminology and the corresponding statements, including those in the abstract and conclusions, should be revised accordingly.
+Alternatively, the authors could show that the same bottleneck is present under qualitatively different dynamics.
+\begin{reply}
+    % TODO: I \enquote{know} that the barrier is the true bottleneck, but to be fair, I can not actually demonstrate this clearly with data at the moment.
+    % Perhaps it is thus wiser to not die on this hill and instead rephrase it as a conjecture: we \emph{believe} that the observed barrier is (close to) the fundamental bottleneck for these problems, but we concede that for the time being we can merely show that this is the case for Tsat.
+    We thank \referee{1} for these comments.
+    It is correct that the mentioned figures show the configurations visited by Tsat, rather than the true density of states of the problem, and we have now made this more explicit in the revised manuscript.
+    Computing the true density of states inherent to the SAT instance is impossible for any relevant system size since it would require checking all $2^N$ states (although finding a good approximation would be very interesting).
+    
+    That said, the point of phrasing the difficulty in terms of the two mentioned complexity barriers is that these seem to present the fundamental \emph{practical} challenge for solving these problems, regardless of whether there is a high density of states in the vicinity of either barrier.
+    As an example, consider the vicinity of the point $\bm{r}=(\frac{1}{8},\frac{3}{8},\frac{3}{8},\frac{1}{8})$ in the clause-type distribution space (CTDS), which corresponds to the binomial distribution of random states.
+    Random states are clearly very numerous, and yet the region of CTDS in which they are located is easy to navigate for Tsat.
+    Thus, even though the \enquote{true} density of states near this point in CTDS is very high, the region still does not present a practical challenge.
+    
+    While we do not know this density of states behind the barrier, we do know that Tsat again makes rapid progress toward the target distribution in this region.
+    Thus, we conjecture that it is just as hard to find a state with CTD close to the target distribution, as it is to find a state with CTD merely on the right side of the barrier (which can be quite far away from the target).
+    % So if we believe that the problems on the critical line are indeed difficult (which we do), then it cannot be easy to overcome the barrier for \emph{any} algorithm, since even if that algorithm would get stuck afterward, Tsat could simply \enquote{take over}.
+    % As such, we claim that the \enquote{true} bottleneck can only be more localized than observed by Tsat, not less.
+    In this sense, even though the observed dynamics are \enquote{only} those of Tsat, they still provide an interesting metric for understanding progress toward a solution.
+\end{reply}
+
+\newpage
+
+\section*{Reply to \referee{2} -- XS11169W Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{2}}
+I appreciate the authors revision.
+All of my questions and concerns have been quite carefully addressed and if appropriate revised in the manuscript.
+\begin{reply}
+    We thank \referee{2} for their feedback and are glad to hear that our revisions were satisfactory.
+\end{reply}
+
+Some third-person remarks regarding the more critical assessment of \referee{1} and the authors response:
+
+I agree to \referee{1} that the authors frame the issue of finding the planted solution as related to finding random solutions in satisfiable random K-SAT, e.g., their current abstracts reads \enquote{progress on solving [instances of random 3-SAT problems near the critical line] has been scarce. [...] Here, introducing Target-SAT, [we do better]}.
+This would indeed imply the necessity of following the standard assessment for such problems, such as the benchmark proposed in Skenderi et al.
+
+But as the referee and the authors agree on in the review discussion:
+The authors' model (planted K-SAT in a regime were apart from the planted solution there is no other one) is quite distinct conceptually from random K-SAT alone.
+Trying to solve random K-SAT in this phase would not make sense because there would be no solutions.
+
+My assessment of this is:
+
+The authors do currently not meet referee 1's wish to disentangle the random and the planted cases, as exemplified by the abstract cited above.
+I leave it to \referee{1} to make this critique more complete and specific.
+If this confusion was avoided (which is currently not the case), the authors choices and defense seem reasonable:
+Of course you can use solvers designed for something else (random K-SAT) and see how they perform in planted cases/ if solvers specialized to planted cases outperform them (provided you don't discredit the solvers).
+Of course you can decide to focus on the case where the only solution is the planted one which puts you in a regime where benchmarks such as Skenderi et al. focusing on the satisfiable regime of random K-SAT become meaningless.
+
+Specifically, I agree to the authors that varying alpha is not nearly as interesting or necessary as in the random K-SAT situation.
+
+Overall, my perception is that the manuscript at hand is not systematic.
+E.g., it is hard for me to extrapolate if the advantages would hold when searching a planted solution in a phase which also has other solutions.
+I second \referee{1}'s desire for a more systematic treatment.
+But I see value in the current, more anecdotal, analysis, too.
+\begin{reply}
+    We thank \referee{2} for these comments.
+    In the revised manuscript, we have made it more explicit that we are focusing on the planted case, especially in the abstract, and that we \enquote{only} claim an advantage for finding hidden solutions.
+    Specifically, we claim that the planted problems on the critical line constitute the hardest known (satisfiable) SAT problems, and that Tsat outperforms the previously dominant complete solvers such as \textsc{CaDiCaL} in this category.
+
+    To address whether the advantages would remain in the presence of other solutions: the relevant factor is whether those other solutions are easier to find.
+    For example, as shown in \autoref{fig:overlap_multi_walksat}, Walksat readily solves every problem at $N=1000$ for $\alpha=4.1<\alpha_c$ by finding an accidental solution.
+    Tsat is certainly not better at doing this, and as such presents no advantage in this regime.
+
+    % Finally, we understand the desire for more data. TODO: unfortunately I do not currently understand what exactly is deemed unsystematic about this paper, as being systematic was part of the goal
+\end{reply}
+
+\newpage
+\section*{List of changes}
+
+To address the points by the referees we applied the following changes to the manuscript (see also the attached version with changes highlighted in \modifiedtwo{red} for details):
+\begin{itemize} 
+    \item we have made it more explicit (especially in the abstract) that we only claim an advantage for solving planted problems, i.e. for finding hidden solutions
+    \item we have added some more clarification in Section V on the barrier observed by Tsat and its interpretation
+    \item we have made it more explicit that both the \enquote{barrier} and \enquote{final search} are observed through the dynamics of Tsat to avoid confusion with the \enquote{true} density of states in those regions
+\end{itemize}
+
+\printbibliography
+
+\end{document}

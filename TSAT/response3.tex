@@ -1,0 +1,133 @@
+\documentclass{scrartcl}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{bm,bbm}
+
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{placeins}
+\usepackage{xurl}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+
+\newtcolorbox{reply}{
+    breakable,
+    enhanced,
+    boxrule=0pt,frame hidden,
+    borderline west={1pt}{0pt}{green},
+    colback=green!13!white,
+    sharp corners,
+    left=3pt,right=3pt,top=3pt,bottom=3pt,
+    spread sidewards=-1in - \hoffset - \oddsidemargin + 1pt
+    }
+
+\usepackage{csquotes}
+
+\newcommand{\jcb}[1]{\bgroup\color{orange} JCB: #1\egroup}
+\newcommand{\jsc}[1]{\bgroup\color{purple!75!blue} JS: #1\egroup}
+\newcommand{\TODO}[1]{\bgroup\color{red!60!black}TODO: #1\egroup}
+\newcommand{\modifiedthree}[1]{\bgroup\color{red!80!black}#1\egroup}
+
+\newcommand{\referee}[1]{Referee #1}
+
+\usepackage{parskip}
+
+\begin{document}
+
+Dear Dr.~Landi,
+
+Thank you very much for sending us the third round of referee reports on our manuscript \enquote{Targeting Clause Type Distributions: a Picklock for Random Satisfiability Problems}, the attached revised version of which we would like to resubmit for publication in PRR.
+
+We are glad that both referees now recommend publication.
+\referee{1} states that the new data \enquote{convincingly show that Tsat finds the hidden solution rather than accidental ones}, and recommends publication after a few minor changes.
+\referee{2} states that, apart from including the figures from our previous reply in the manuscript, it is now \enquote{ready for publication}.
+We have implemented all requested changes, as detailed in our point-by-point reply below.
+In particular, the data at different clause densities $\alpha$ are now included in a new appendix.
+
+We are convinced that the revised version of our manuscript is now ready for publication in PRR.
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Joachim Schwardt\\
+Jan Carl Budich
+
+\thispagestyle{empty}
+\newpage
+\vfill
+In the following, the referee comments are typeset as normal text,
+\begin{reply}
+      while our replies are in green boxes.
+\end{reply}
+
+\section*{Reply to \referee{1} -- XS11169W Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{1}}
+I thank the authors for the additional data and the revisions.
+The new results, including the overlap with the planted solution, convincingly show that Tsat finds the hidden solution rather than accidental ones, and that changing $\alpha$ within the studied range has mainly quantitative effects on the success probability.
+The terminology concerning the histograms has also been improved in Sections V and VI.
+Regarding the point raised by Referee 2, I find that the revised abstract now adequately distinguishes the planted problem from the random uniform case.
+
+I recommend publication after the following minor changes:
+\begin{reply}
+    We thank \referee{1} for their positive assessment and for recommending publication.
+    We address the remaining points below.
+\end{reply}
+
+The data at different $\alpha$ shown in the reply (Figs.~1 and 2) should be included in the manuscript, e.g. in an appendix, since they support the choice $\alpha = 5$ and the claim that the results do not depend qualitatively on $\alpha$.
+The authors should also state explicitly that the barrier analysis (Figs.~4--6) was performed at $\alpha = 5$ only.
+\begin{reply}
+    We have added a new appendix containing those plots, which we have recomputed with higher statistics for better resolution.
+    The new appendix is referenced in Section II\,D, where we motivate the choice of $\alpha=5$.
+    Furthermore, we now state explicitly at the beginning of Section V and in the captions of Figs.~4--6 that the barrier analysis has been performed at $\alpha=5$ only.
+\end{reply}
+
+The caption of Fig.~1 still refers to the \enquote{density of states (DoS)}; it should refer to the states visited by Tsat.
+\begin{reply}
+    We thank \referee{1} for pointing this out and have implemented this change.
+\end{reply}
+
+In the abstract, the sentence on the \enquote{dominant additional complexity barrier} should specify that the barrier is observed in the Tsat dynamics.
+Likewise, the statements that the analysis \enquote{explains} the limitations of other local search algorithms (abstract and Sec.~V.A) should be phrased as an interpretation or conjecture, in line with the authors' own reply.
+\begin{reply}
+    We agree and have rephrased these statements accordingly.
+    The abstract now states that the additional complexity barrier is found in the dynamics of Tsat, and that our analysis suggests why established local search algorithms are limited to relatively small system sizes.
+    Similarly, in Section V we now present this as our interpretation, and explicitly state that we conjecture (but cannot prove at this point) that the barrier observed in the Tsat dynamics reflects an intrinsic property of the instances.
+    For consistency, we have applied analogous changes to the corresponding statements in the introduction and at the beginning of Section V.
+\end{reply}
+
+I would also like to thank Referee 2 for the very insightful remarks on the distinction between the planted and the random uniform cases, and to commend Referee 2 for their professionalism and expertise.
+I thank the authors for their valuable work and wish them, as well as Referee 2, all the best.
+\begin{reply}
+    We thank \referee{1} for these kind words, and for their thorough reports which have helped us to improve our manuscript.
+\end{reply}
+
+\section*{Reply to \referee{2} -- XS11169W Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{2}}
+I appreciate the authors revision.
+The remaining concerns (better expressed by referee 1) have been met in the reply letter and fit to the discussions consensus.
+The only change that I would suggest is to put the figures from the reply letter also into the paper, at least in the appendix.
+It is quite likely that readers familiar with satisfiability are having the same questions as referee 1 concerning the dependence on alpha and the figures settle this.
+I leave it to decide for the authors, unless the other referee suggests this, too.
+Apart from this I think this is ready for publication.
+\begin{reply}
+    We thank \referee{2} for their positive assessment and for recommending publication.
+    We agree that readers may well have the same questions, and have therefore included these figures (with higher-resolution data) in a new appendix, as also requested by \referee{1}.
+    We would also like to thank \referee{2} for their constructive and insightful remarks throughout the review process.
+\end{reply}
+
+\newpage
+\section*{List of changes}
+
+To address the points by the referees we applied the following changes to the manuscript (see also the attached version with changes highlighted in \modifiedthree{red} for details):
+\begin{itemize}
+    \item We added a new appendix on the dependence on the clause density $\alpha$, containing the data from our previous reply (recomputed with higher statistics), and refer to it in Section II\,D.
+    \item We state explicitly at the beginning of Section V and in the captions of Figs.~4--6 that the barrier analysis has been performed at $\alpha=5$ only.
+    \item We replaced the reference to the \enquote{density of states} in the caption of Fig.~1 by the number of states visited by Tsat.
+    \item We rephrased the statements that our analysis \enquote{explains} the limitations of other local search algorithms as an interpretation/conjecture, and specified that the complexity barriers are observed in the dynamics of Tsat.
+\end{itemize}
+
+\end{document}
+

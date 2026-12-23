@@ -1,0 +1,425 @@
+\documentclass[9pt,twocolumn,twoside]{pnas-new}
+% Use the lineno option to display guide line numbers if required.
+
+% https://www.overleaf.com/latex/templates/template-for-preparing-your-research-report-submission-to-pnas-using-overleaf-2023/whbdryzwztnd Original PNAS Latex Template for reference
+
+% https://www.pnas.org/author-center/submitting-your-manuscript Information for submission procedure at PNAS
+
+\templatetype{pnasresearcharticle} % Choose template
+% {pnasresearcharticle} = Template for a two-column research article
+% {pnasmathematics} %= Template for a one-column mathematics article
+% {pnasinvited} %= Template for a PNAS invited submission
+
+\newcommand{\walksat}{{WalkSAT}}
+\newcommand{\probsat}{{ProbSAT}}
+\newcommand{\yalsat}{{YalSAT}}
+\newcommand{\kissat}{{Kissat}}
+\newcommand{\surveyprop}{{SP}}
+\newcommand{\docsat}{{DOCSAT}}
+\newcommand{\doc}{{\text{doc}}}
+
+% list of acronyms, use via \gls{sls} (or \glspl{sls} for plural version)
+\usepackage[acronym]{glossaries}
+%\makenoidxglossaries
+\newacronym{sls}{SLS}{stochastic local search}
+\newacronym{tlc}{TLC}{true literal count}
+\newacronym{cnf}{CNF}{conjunctive normal form}
+\newacronym{doc}{DOC}{dissipating oversatisfied constraints}
+% make glossary references not coloured
+\makeatletter
+\newcommand*{\glsplainhyperlink}[2]{%
+    \begingroup%
+      \hypersetup{hidelinks}%
+      \hyperlink{#1}{#2}%
+    \endgroup%
+}
+\let\@glslink\glsplainhyperlink
+\makeatother
+
+\usepackage{hyperref}
+
+\renewcommand{\equationautorefname}{Eq.}
+\renewcommand{\figureautorefname}{Fig.} %this appears to get ignored by the PNAS template
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\subsubsectionautorefname}{Section}
+\renewcommand{\appendixautorefname}{Appendix}
+
+\newcommand{\algoref}[1]{\hyperref[#1]{Algorithm~\ref*{#1}}}
+\newcommand{\appref}[1]{\hyperref[#1]{Appendix~\ref*{#1}}}
+
+\newcommand{\jcb}[1]{\bgroup\color{orange} JCB: #1\egroup}
+\newcommand{\jsc}[1]{\bgroup\color{purple!75!blue} JS: #1\egroup}
+\newcommand{\TODO}[1]{\bgroup\color{red!60!black}TODO: #1\egroup}
+\newcommand{\modified}[1]{\bgroup\color{red!80!black}#1\egroup}
+
+\begin{document}
+
+\title{Advancing Stochastic 3-SAT Solvers by Dissipating Oversatisfied Constraints}
+
+% Use letters for affiliations, numbers to show equal authorship (if applicable) and to indicate the corresponding author
+\author[a,b,1]{Joachim Schwardt}
+\author[b,a]{Jan Carl Budich}
+
+\affil[a]{Max Planck Institute for the Physics of Complex Systems, N\"{o}thnitzer Str.~38, 01187 Dresden, Germany}
+\affil[b]{Institute of Theoretical Physics, Technische Universit\"{a}t Dresden and W\"{u}rzburg-Dresden Cluster of Excellence ct.qmat, 01062 Dresden, Germany}
+
+% Please give the surname of the lead author for the running footer
+\leadauthor{Schwardt}
+
+%SUBMISSION INFO
+% TODO ORCIDs
+%      JS : 0009-0007-4938-7313
+%     JCB : 0000-0002-9859-9626
+% CLASSIFICATION
+%     Physical sciences -- Computer sciences
+% PREPRINT
+%     https://arxiv.org/abs/2506.15774
+% Include the name, complete address, phone number, and email address of the author(s) to whom correspondence and proofs should be sent.
+%+49 160 2667261, jschwardt@pks.mpg.de
+
+
+% Please add a significance statement to explain the relevance of your work
+\significancestatement{Hard decision problems, in  computational complexity theory known as NP-complete, clearly are of universal importance. From a practical perspective, paradigmatic examples such as the Boolean satisfiability problem 3-SAT have ubiquitous applications from circuit design to logistics. From a conceptual perspective, an efficient solution to one complete problem, e.g. 3-SAT, is tantamount to solving any other in the wide class of efficiently verifiable (NP) problems. In this paper, we introduce the heuristic algorithm DOCSAT that drastically outperforms previous methods on tackling 3-SAT in the notoriously difficult parameter regime of barely satisfiable instances. Specifically, our DOCSAT solver pushes the feasible problem sizes by about an order of magnitude, quite remarkably so in light of the asymptotically exponential cost reflecting the NP-completeness of 3-SAT. \TODO{Adapt to Referee 1}} 
+
+
+% Please include corresponding author, author contribution and author declaration information
+\authorcontributions{Author contributions: Both authors conceived the research project, J.S. performed research with supervision by J.C.B, both authors contributed to the interpretation of results and writing of the article.}
+\authordeclaration{The authors declare no conflict of interest.}
+\correspondingauthor{\textsuperscript{1}E-mail for correspondence: jschwardt@pks.mpg.de}
+
+\keywords{Boolean satisfiability $|$ stochastic local search algorithms $|$ NP-complete combinatorial problems}
+
+\begin{abstract}
+We introduce and benchmark a stochastic local search heuristic for the NP-complete satisfiability problem 3-SAT that drastically outperforms existing solvers in the notoriously difficult realm of critically hard instances. 
+Our construction is based on the crucial observation that well established previous approaches such as \walksat{} are prone to get stuck in local minima that are distinguished from true solutions by a larger number of oversatisfied combinatorial constraints. 
+To address this issue, the proposed algorithm, coined \docsat{}, dissipates oversatisfied constraints (DOC), i.e. reduces their unfavorable abundance so as to render them critical. 
+We analyze and benchmark our algorithm on a randomly generated sample of hard but satisfiable 3-SAT instances with varying problem sizes up to N = 15000. 
+Quite remarkably, we find that \docsat{} outperforms both \walksat{} and other well known algorithms including the complete solver \kissat, even when comparing its ability to solve the hardest quintile of the sample to the average performance of its competitors. 
+The essence of \docsat{} may be seen as a way of harnessing statistical structure beyond the primary cost function of a combinatorial problem to avoid or escape local minima traps in stochastic local search, which opens avenues for generalization to other optimization problems.
+\glsresetall
+\end{abstract}
+
+\dates{This manuscript was compiled on \today}
+\doi{\url{www.pnas.org/cgi/doi/10.1073/pnas.XXXXXXXXXX}}
+
+
+\maketitle
+\thispagestyle{firststyle}
+\ifthenelse{\boolean{shortarticle}}{\ifthenelse{\boolean{singlecolumn}}{\abscontentformatted}{\abscontent}}{}
+
+\firstpage{1}
+% Use \firstpage to indicate which paragraph and line will start the second page and subsequent formatting. In this example, there are a total of 11 paragraphs on the first page, counting the first level heading as a paragraph. The value {12} represents the number of the paragraph starting the second page. If a paragraph runs over onto the second page, include a bracket with the paragraph line number starting the second page, followed by the paragraph number in curly brackets, e.g. "\firstpage[4]{11}".
+
+% If your first paragraph (i.e. with the \dropcap) contains a list environment (quote, quotation, theorem, definition, enumerate, itemize...), the line after the list may have some extra indentation. If this is the case, add \parshape=0 to the end of the list environment.
+\dropcap{H}ard combinatorial problems such as the NP-complete satisfiability problem 3-SAT \cite{sat.NP_complete.Cook_1971,np_complete.reducibility.combinatoric_problems.Karp_1972,np_complete.guide.computers_intractibility.Garey_1990} are of ubiquitous importance, both from a scientific perspective and for a wide range of applications from integrated circuit design \cite{sat.circuits.Nam_1999,sat.circuits.FPGA_islands.Mukherjee_2015}, model checking \cite{sat.model_checking.survey.Prasad_2005,sat.model_checking.verification.Gupta_2006} and logistics \cite{sat.timetables.Matos_2021,sat.routing.biochips.Yuh_2011,sat.routing.system_on_a_chip.Zhukov_2020} via frustrated magnetism \cite{np_complete.comp_complexity.ising_spinglass.Barahona_1982,np_complete.ising_formulations.lucas_2014} to protein folding \cite{sat.protein.optimization.Allouche_2014,sat.protein.Ollikainen_2009} and AI development \cite{ai.prob_reasoning.maxsat.Park_2002,ai.constraint_processing.Dechter_2003,ai.maxsat.maxsolver.Xing_2005,ai.MMP.MarquesSilva_2013}. 
+Although a full solution to such universal problems remains elusive and is not even expected to become viable with the advent of quantum computers \cite{qc.cc.Preskill_2021,qc.democrit.Aaronson_2013}, their gravitas has motivated intense research efforts for decades.
+Besides conceptual advances in complexity theory \cite{qc.democrit.Aaronson_2013}, impressive progress towards unlocking more and more complex 3-SAT problem instances has been made in at least two directions \cite{sat.model_checking.survey.Prasad_2005,sat.practical.review.complete.Kullmann_2008,sat.handbook.Biere_2009,sat.preprocessing.Een_2005,sat.CDCL.solvers.Silva_2009}.
+First, the practical performance of so-called complete solvers proven to eventually master any instance, albeit at the expense of exponentially long worst-case runtime, has tremendously improved \cite{sat.revolution.Fichte_2023,sat.review.advances.Alouneh_2019}.
+Second, stochastic solvers such as \walksat{} that heuristically approach the problem by sampling techniques frequently solve even hard instances up to quite remarkable problem sizes \cite{SLS.walksat.review.Hoos_2000,SLS.review.overview.Hoos_2015,SLS.WalkSAT.random_3sat.Fu_2020}.
+Further improving on this latter class of stochastic computational tools is the main objective of our present article. Below, we introduce and benchmark a stochastic 3-SAT solver coined \docsat{} (cf.~\algoref{alg:docsat}) which provides a major advance in solving critically hard instances as compared to existing algorithms (see \autoref{fig:sol_ratio_wsat}). 
+The underlying heuristic is based on the crucial insight that the landscape of local and global minima has additional structure beyond the natural 3-SAT cost function (energy) that simply counts unsatisfied constraints.
+Specifically, we find that local minima in which \walksat{} is prone to get trapped for hard instances are distinguished from global minima (true solutions) by containing significantly more oversatisfied constraints (see \autoref{fig:wsat_tlc_stats}), i.e. combinatorial expressions that would remain logically true upon changing one of their correct Boolean variables (cf.~\autoref{fig:sol_ratio_wsat} upper panel).
+Building on the celebrated \walksat{} heuristic \cite{sls.walksat.Selman_1994}, our \docsat{} solver (see \autoref{fig:sol_ratio_wsat} upper panel and \autoref{fig:illustration} for illustration) exploits this structure by \gls{doc}, thus rendering more constraints critically satisfied so as to escape the aforementioned local minima towards true solutions of hard instances (cf.~\autoref{fig:hists_docsat_wsat_f1000v0}).
+Considering the hardest quintile from our sample of Weigt-type benchmark instances \cite{opt_alg_in_physics.chapter7.Weigt_2004} in the critical regime, we demonstrate that \docsat{} performs stronger even on this unfavorable selection than \walksat{} does on the entire sample (see \autoref{fig:p_avg_wsat}). % or \cite[\ssec 7.3]{optimization.algorithms.physics.SAT_Weigt.Hartmann_2004}
+
+\noindent We also verify with benchmark data that the \docsat{} heuristic indeed generates critical clauses at the expense of oversatisified clauses at a higher rate than \walksat{} (see \autoref{fig:critical_clauses_f1000}). Finally, to broaden the scope of our benchmark, we compare \docsat{} to a wide range of previous algorithms, including both SLS and complete solvers (see \autoref{fig:sol_ratio_kissat_demo} and \autoref{fig:wsat_ysat_f1000_demo}).  
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics{sol_ratio_wsat_rsat_demo.pdf}
+    \caption{Upper panel: Illustration of two competing processes based on the 8 logical types of 3-SAT constraints.
+    Minimizing violations, i.e. unsatisfied constraints, typically leads to excessive oversatisfied ones, which is counteracted by \acrshort{doc}.
+    The desirable critical clauses are highlighted as a compromise of both processes.
+    Lower panel: Fraction $R_\text{sol}$ of solved 3-SAT instances as a function of the number of variables $N$ for \walksat{} \cite{sls.walksat.Selman_1994} and \docsat{} (cf.~\algoref{alg:docsat}).
+    At every $N$, 250 instances at critical clause density $\alpha=\alpha_\text{crit}=4.27$ are generated using the Weigt-protocol \cite{opt_alg_in_physics.chapter7.Weigt_2004}.
+    The solvers are run $10^3$ times with $300N$ iterations per trial.
+    The various walk probabilities $p_\text{walk}$ for \walksat{} are displayed in the legend, while $p_\text{walk}=0.4$ and $r_\doc=0.15$ are fixed for \docsat{}.
+    }
+    \label{fig:sol_ratio_wsat}
+\end{figure}
+
+\section*{Results}
+\subsection*{Structure behind low-energy caveats of \walksat{}}\label{sec:tlc_stats}
+The motivation for our \docsat{} solver (cf. next section) is based on new insights regarding the landscape of local minima that limit the performance of existing stochastic algorithms such as \walksat{}, with particular reference to hard critical 3-SAT instances generated by the Weigt-protocol \cite{opt_alg_in_physics.chapter7.Weigt_2004} (cf.~\algoref{alg:weigt}).
+To establish notation, we start by briefly discussing the key ingredients of our analysis, i.e. the 3-SAT problem and the \walksat{} heuristic.
+
+A 3-SAT problem consists of $N$ Boolean  variables $\textbf{x}=(x_1,\dots,x_N)$ constrained by $M = \alpha N$ clauses, with the \emph{clause density} $\alpha$. 
+Every clause $C_m$ consists of three literals, $C_m=l_{m,1}\lor l_{m,2} \lor l_{m,3}$, that can be either a variable (\emph{positive} literal, e.g. $l_{m,1}=x_{m_1}$) or its negation (\emph{negative} literal, e.g. $l_{m,1}=\bar{x}_{m_1}$). 
+An assignment (or bitstring) $\textbf{x}$ solves the problem if all the clauses $\textbf{C}=(C_1,\dots,C_M)$ simultaneously evaluate to \emph{true} under it.
+Formally, a 3-SAT problem is a Boolean formula in \gls{cnf}, i.e. $C_1 \land \ldots \land C_M$. 
+\modified{For any assignment $\textbf{x}$, we define its \emph{energy} as
+\begin{align}
+    E(\textbf{x}) &= \text{number of clauses violated by }\textbf{x},
+\end{align}
+such that solutions are distinguished by $E=0$, while each unsatisfied constraint contributes an energy penalty of $+1$.}
+As an example, the clause $C_1=x_1\lor \bar{x}_3 \lor \bar{x}_7$ is satisfied by 7 out of the $2^3=8$ possible assignments to the involved triple of variables. 
+Note that under insertion of an assignment, say $x_1=1$, $x_3=0$ and $x_7=1$, the individual literals of the clause $C_1$ become either \emph{true} ($x_1=1$, $\bar{x}_3=1$) or \emph{false} ($\bar{x}_7=0$). 
+\modified{We define the \gls{tlc} of an assignment $\textbf{x}$ as
+\begin{align}
+    \text{\gls{tlc}}(\textbf{x}) &= \text{total number of true literals in the formula}.
+\end{align}
+For the explicit example above, the clause $C_1$ contributes 2 true literals to $\text{\gls{tlc}}(\textbf{x})$, because both $x_1$ and $\bar{x}_3$ evaluate to true under the assignment in the example.
+Note that every other occurrence of $x_1$ or $\bar{x}_3$ in subsequent clauses would further increase the count.}
+For a satisfying assignment $\textbf{x}$, every clause must contain at least one true literal.
+We refer to clauses with more than one true literal as \emph{oversatisfied}, as opposed to critical clauses (one true literal) and unsatisfied clauses (no true literal), respectively (cf.~\autoref{fig:sol_ratio_wsat} upper panel). 
+Promoting critical clauses at the expense of oversatisfied clauses is at the heart of our present work. 
+
+\Gls{sls} solvers approach a 3-SAT problem via a focused search starting from a random initial state $\textbf{x}$ \cite{sls.walksat.Selman_1994,SLS.walksat.review.Hoos_2000,SLS.review.overview.Hoos_2015,SLS.WalkSAT.random_3sat.Fu_2020}.
+Focused means that every iteration of the algorithm starts by (randomly) selecting one of the unsatisfied clauses.
+Guided by a heuristic, one then flips a variable associated with a literal in this clause, satisfying it in the process.
+This is iterated for a fixed number of flips, and then the search can be restarted from a new random state.
+The essence of such \gls{sls} algorithms then lies in the heuristic for selecting variables and clauses.
+
+In the \gls{sls} heuristic \walksat{}, one keeps track of the breakcount $b$ for every variable, which is the number of clauses that would be broken by flipping that variable.
+Then, with a certain probability $(1-p_\text{walk})$, one performs a greedy step by picking a variable with minimal breakcount in a randomly chosen unsatisfied clause.
+With the remaining \emph{walk probability} $p_\text{walk}$, one instead mimics a random walk by flipping a variable at random within the aforementioned unsatisfied clause; this noise provides the major advantage over the GSAT heuristic \cite{sls.walksat.Selman_1994}.
+Finally, if a breakcount is zero, that variable is always selected (i.e. ``free'' moves are preferred).
+Note that \walksat{} can be recovered from our \docsat{} heuristic (cf.~\algoref{alg:docsat}, see \autoref{fig:illustration} for an illustration) by setting the parameter $r_\doc=0$ in \autoref{eqn:doc_score}.
+A \walksat{} implementation can be found in \cite{walksat}, which is the version we adapted for our benchmarks.
+
+\subsubsection*{True literal counting statistics}
+We are now ready to reveal the crucial structure of low-energy minima that motivates our \docsat{} heuristic. 
+Using the Weigt-protocol \cite{opt_alg_in_physics.chapter7.Weigt_2004}, we generate 250 problem instances with $N=200$ variables with critical clause density $\alpha_\text{crit}=4.27$, which corresponds to the hardest regime of 3-SAT at a given $N$ \cite{sat.hard_regime.Cheeseman_1991,sat.hard_regime.distributions.Mitchell_1992,opt_alg_in_physics.chapter7.Weigt_2004}.
+For each instance, we run \walksat{} for $10^4$ trials with $10^4$ flips per trial with walk probability $p_\text{walk} = 0.5$.
+To study the low-energy landscape, we record the energy $E$ and \gls{tlc}, i.e. the total number of true literals, of every assignment occurring during the search.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics{wsat_stats_hard_stilts_demo.pdf}
+    \caption{Density of assignments $\#\textbf{x}$ at a fixed energy $E$ as a function of \gls{tlc} for $10^4$ runs of \walksat{} with $10^4$ flips per run and $p_\text{walk} = 0.5$.
+    Out of 250 instances with $N=200$, those with success probability $p > 90\%$ (easy) and $p < 1\%$ (hard) are compared.
+    The black vertical stilts correspond to individual solutions for the hardest (for \walksat{}) four instances.
+    \modified{For easy instances, differences between the low-energy states ($E=5$) and solutions ($E=0$) are small; in both cases the average \gls{tlc} is roughly 1450.
+    For hard instances, the distribution of low-energy states ($E=5$) is instead largely disjoint in \gls{tlc} from the solutions ($E=0$), i.e. there is a large difference in the average \gls{tlc}.}
+    This indicates that the regime of low $E$ and large \gls{tlc} constitutes a vast landscape of local minima for \walksat{}\modified{, from which solutions of hard instances are difficult to reach}.}
+    \label{fig:wsat_tlc_stats}
+\end{figure}
+
+Generally speaking, \walksat{} shows strong variability in the success probability $p=\frac{\text{successful trials}}{\text{total trials}}$, and we refer to the extremes as (comparably) \emph{hard} ($p<1\%$) and \emph{easy} ($p>90\%$) instances, thus yielding 29 hard and 26 easy instances. 
+Remarkably, as shown in \autoref{fig:wsat_tlc_stats}, we observe that the discrepancy between $\text{TLC}(E=0)$ and $\text{TLC}(E>0)$ is clearly correlated with $p$: For easy problems, the distribution of solution states ($E=0$) has \glspl{tlc} similar to that of the low-energy sector (exemplified by $E=5$). 
+By contrast, for the hard problems, all of the (few) solutions found have significantly lower \gls{tlc}. This quantitatively substantiates the quite natural picture that solutions to hard instances should be fragile in the sense of combining many critical constraints. 
+In summary, we conclude that \walksat{} is prone to ending up in a regime of high \gls{tlc}, a desert of low-energy minima that is far from a true solution. 
+
+\subsection*{The dissipating oversatisfied constraints heuristic}\label{sec:docsat}
+Having identified a high \gls{tlc} as an obstruction to \walksat{}, we now introduce a new heuristic aimed at addressing this issue.
+To start with, note that finding a state with minimal or maximal number of true literals is easy, because the problem factorizes into one for each variable:
+to determine whether say $x_3$ should be set to true or false in the interest of \gls{tlc}, one merely needs to count the number of positive and negative occurrences of $x_3$ in the clauses, which can be stored in $N$-vectors $\textbf{p}$ and $\textbf{n}$ respectively.
+\modified{Note that $\textbf{p}$ and $\textbf{n}$ are fixed for a problem instance and do not depend on the assignment $\textbf{x}$.}
+A positive difference $(\textbf{p}-\textbf{n})_3$ then implies that $x_3=1$ in the assignment with maximal \gls{tlc} and $x_3=0$ in the one with minimal \gls{tlc}.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics{heuristic_illustration_fs8.pdf}
+    \caption{Illustration of the variable selection heuristic in \docsat{} (see \algoref{alg:docsat}) for a state $\textbf{x}$ and an exemplary 3-SAT instance, where a literal associated with variable $x_k$ ($\bar x_k$) is denoted by $k$ ($-k$).
+    The number of critical clauses broken by flipping a variable $x_k$ is represented by $b_k$, and the change in the \gls{tlc} by $T_k$.
+    The greedy step in \walksat{} flips the variable with minimal $b$.
+    Instead \acrshort{doc} amounts to introducing the minimization of $T$, which leaves the fewest number of true literals after the flip.
+    \docsat{} uses a weighted compromise of both incentives by minimizing a weighted score (see \autoref{eqn:doc_score}).
+    The central schematic illustrates the average effect of the individual processes on the true literal patterns: \walksat{} avoids breaking clauses, on average leading to more oversatisfied clauses, while \acrshort{doc} has the opposite effect (cf.~\autoref{fig:sol_ratio_wsat} upper panel).}
+    \label{fig:illustration}
+\end{figure}
+
+Our goal is to reduce the \gls{tlc} by \acrfull{doc}. 
+Instead of minimizing the breakcount $b$ as in \walksat{}, we can define a pure \acrshort{doc}-heuristic that minimizes the \gls{tlc}, leaving as few true literals as possible after a flip.
+For a literal $l$ associated with the $k$-th Boolean variable, the change in the \gls{tlc} for flipping $x_k$ is given by
+\begin{align}
+    T=(\textbf{p}-\textbf{n})_{k}\cdot (2x_{k}-1). 
+\end{align}
+In \autoref{fig:illustration}, we illustrate the individual optimization with respect to $b$ and $T$ for a concrete example. Both figures of merit have their advantages and caveats. 
+$b$ tends to reduce energy but accumulates oversatisfied constraints driving \walksat{} into the aforementioned local-minima desert. 
+$T$ is designed to reduce oversatisfied constraints at the expense of occasionally increasing energy, thus the terminology \gls{doc}. 
+As a trade-off aimed at combining the benefits of both, we introduce a total score  
+\begin{align}
+    s &= b + r_\doc\cdot T, \label{eqn:doc_score}
+\end{align}
+where $r_\doc$ is the relative weight of the \gls{doc}-term.
+This implements a pull toward lower \gls{tlc} because the new term can act as a tiebreaker for identical breakcounts even for small $r_\doc$, thus favoring critical clauses. %this factor can also be negative, which pulls in the opposite direction. This might perhaps be useful for some types of planning problems that often have very many TLs
+The resulting pseudocode for selecting a variable to be flipped in a randomly chosen unsatisfied clause is given in \algoref{alg:docsat}.
+\begin{algorithm}[H]%https://tex.stackexchange.com/questions/231191/algorithm-in-revtex4-1 [H] is required to avoid an error with the float env
+\caption{Variable selection in \docsat{}}\label{alg:docsat}
+\begin{algorithmic}[1]
+\Require $\text{unsatisfied clause } C$ and $p_\text{walk},r_\doc$
+\For{literal in $C$}
+\State $\text{score} \gets \text{breakcount} + r_\doc \cdot (\text{\acrshort{tlc} change})$
+\EndFor
+\State $p\gets \Call{RandomUniform}{0,1}$
+\If{all $\text{scores} > 0$ and $p < p_\text{walk}$}
+\State $l\gets \text{random variable in }C$
+\Else
+\State $l\gets \text{variable in } C \text{ with minimal score}$
+\EndIf
+\State \Return $l$
+\end{algorithmic}
+\end{algorithm}
+By viewing true literals as a finite resource, we can gain an intuitive understanding of the mechanism behind \gls{doc}.
+Consider having to choose between two states with identical (and low) energy $E$, but different \gls{tlc}.
+Trying to fix the remaining broken clauses demands an increase in \gls{tlc} by introducing new true literals, and because the \gls{tlc} can not be increased indefinitely, the state with fewer true literals can be interpreted as the more efficient assignment.
+Additionally, from a probabilistic standpoint the chances of introducing new true literals during the process of satisfying the remaining clauses is higher in that state: the lower the \gls{tlc} is, the more likely a flip of a false literal is to produce true literals elsewhere.
+As such, the \gls{tlc} amounts to a refinement of the search criterion for states beyond their energy.
+
+Tying this back into our discussion at the end of the previous section, we expect \gls{doc} to be particularly useful when the solution states are fragile in the sense of containing many critically satisfied constraints, as appears to be common for the hardest Weigt-type instances.
+
+\subsection*{Performance benchmark}\label{sec:performance}
+In \walksat{}, it is known empirically that $p_\text{walk}\approx 0.57$ is optimal for large random 3-SAT instances \cite{solvers.walksat.optimal_noise.Kroc_2010,SLS.ProbSAT.Prob_distributions.Balint_2012}.
+To demonstrate that fine-tuning this parameter does not significantly influence the performance, we also show variants with $p_\text{walk} = 0.4$ -- which proves superior in some smaller examples -- and $p_\text{walk} = 0.5$.
+For \docsat{}, we choose $p_\text{walk} = 0.4$ and $r_\doc = 0.15$.
+
+With the new heuristic, we are able to solve all of the $N=200$ instances from our previous benchmark (cf. \autoref{fig:wsat_tlc_stats}). 
+The potential of the algorithm is further demonstrated in \autoref{fig:hists_docsat_wsat_f1000v0}, where we visualize the states found by \walksat{} and \docsat{} for a hard instance with $N=1000$.
+There, we show the number of states $\#\textbf{x}$ found as a function of energy $E$ over $10^3$ trials with $3\cdot 10^5$ flips each; \docsat{} is terminated after finding the solution, as it would just oscillate between $E=0$ and $E\ge 1$ afterward.
+Note that \walksat{} gets stuck at $E=3$, and that this instance also appears out of reach for current state-of-the-art complete solvers such as Kissat \cite{solvers.kissat_et_al.SAT_comp2024.Biere_2024,solvers.cadical2.Biere_2024}. 
+More generally, we stress that for the hard critical instances studied in our present work, more complex algorithms do not (significantly) outperform \walksat{}, which, apart from simplicity, motivates our focus on benchmarking our findings against \walksat{} in the following. 
+In \autoref{sec:performance_others} we provide further benchmark data for other algorithms and variants.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics{wsat_heuristics_f1000_427_v0_cutoff300000_trials1000.png}
+    \caption{Logarithmic plot of the number of states $\#\textbf{x}$ with energy $E$ for a hard 3-SAT instance with $N=1000$ at $\alpha=\alpha_\text{crit}$ over $10^3$ trials with $3\cdot 10^5$ flips each.
+    The walk probabilities $p_\text{walk}$ for \walksat{} are displayed in the legend; \docsat{} uses $p_\text{walk}=0.4$ and $r_\doc=0.15$.
+    Note that the solution ($E=0$) is at the left of the plot and that \docsat{} terminates after finding it, thus not exhausting all iterations.}
+    \label{fig:hists_docsat_wsat_f1000v0}
+\end{figure}
+
+For a more in-depth benchmark, we analyze samples of 250 instances each for problem sizes from $N=100$ to $N=15000$ at the critical clause density $\alpha_\text{crit}=4.27$. 
+For \walksat{} and \docsat{} we run $10^3$ trials with $300N$ flips per trial, where the linear scaling in system size is to avoid an artificial decrease in success probability.
+In \autoref{fig:sol_ratio_wsat} we visualize the solution ratio $R_\text{sol} = \frac{\text{solved instances}}{\text{total instances}}$ as a function of $N$, demonstrating the reliably strong performance of \docsat{} in the critically hard realm for unprecedented system sizes.
+
+As a different representation of the benchmark dataset, we also show the ensemble-averaged success probability per run $\langle p \rangle$ in \autoref{fig:p_avg_wsat}, where the expected runtime for finding a solution scales as $1/\langle p \rangle$.
+Additionally, the figure contains the average over the hardest quintile of instances for each solver, which filters out (comparably) easy problems.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics{p_success_avg_wsat_rsat_demo.pdf}
+    \caption{Average success probability $\langle p\rangle$ for the same dataset as in \autoref{fig:sol_ratio_wsat}.
+    The walk probabilities $p_\text{walk}$ for \walksat{} are displayed in the legend; \docsat{} uses $p_\text{walk}=0.4$ and $r_\doc=0.15$.
+    For the dashed lines, the average is taken over the hardest quintile (50 instances) for each solver.
+    Errors correspond to the standard deviation of the mean.}
+    \label{fig:p_avg_wsat}
+\end{figure}
+
+The data is consistent with an exponential fit 
+\begin{align}
+\langle p \rangle \sim (1+b)^{-N}, \label{eqn:scaling}
+\end{align}
+in agreement with an asymptotically exponential runtime.
+Quite remarkably, the asymptotic scaling of \docsat{} is found to be substantially superior to \walksat{} in all aspects. 
+Specifically, in \autoref{eqn:scaling} for the entire benchmark sample, we find $b  \approx 2\cdot 10^{-3}$ for the best-scaling \walksat{} parameter $p_{\text{walk}} = 0.57$, while $b  \approx 3\cdot 10^{-4}$ for \docsat{}. For the hardest quintile, we instead find $b \approx 3\cdot 10^{-2}$ for \walksat{}, and $b \approx 6\cdot 10^{-4}$ for \docsat{}, respectively. 
+The latter observation does not only demonstrate that \docsat{} performs stronger on the hardest quintile than \walksat{} does on average, but also that the relative loss of performance when comparing the entire sample with the hardest quintile is much smaller for \docsat{}.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics{critcls_f1000_demo.png}
+    \caption{Average number of critical clauses {\#}crit in states with energy $E$ for the hard $N=1000$ instance from \autoref{fig:hists_docsat_wsat_f1000v0} over $100$ trials with $3\cdot 10^5$ flips each.
+    The walk probabilities $p_\text{walk}$ for \walksat{} are displayed in the legend; \docsat{} uses $p_\text{walk}=0.4$ and $r_\doc=0.15$.}
+    \label{fig:critical_clauses_f1000}
+\end{figure}
+
+Finally, we find it interesting to analyze the generation of critical clauses at the expense of oversatisfied ones in \docsat{}, which was the main intuition behind its construction. 
+Upon selecting and flipping a variable in an unsatisfied clause, all the other clauses in which the variable appears change too.
+Indeed, the rate $\Gamma_c$ at which critical clauses are increased by the non-random step (see line 8 in \algoref{alg:docsat}) for \docsat{} is about a factor of $4$ higher than for \walksat{} ($r_\text{doc}=0$ in \algoref{alg:docsat}).
+Also including the transitions from unsatisfied (in addition to those from oversatisfied) to critical clauses, the overall generation of critical clauses in \docsat{} remains larger by a factor of roughly $2$. 
+To illustrate this characteristic behavior in greater depth, in \autoref{fig:critical_clauses_f1000} we compare \walksat{} and \docsat{} regarding the average number of critical clauses in assignments occurring during the (attempted) solution of a hard 3-SAT instance of size $N=1000$ (cf.~\autoref{fig:hists_docsat_wsat_f1000v0}) as a function of energy. 
+Clearly, \docsat{} maintains a higher number of critical clauses throughout its search, and the difference to \walksat{} increases with decreasing energy, which we deem crucial to \docsat{}'s capability of actually finding the global minimum ($E=0$).
+
+These properties establish a specific relation between the guiding principle behind the construction of the \docsat{} heuristic and the empirical observation of its practical performance.
+
+\subsection*{Comparison to further algorithms}\label{sec:performance_others}
+In this section, we illustrate the performance of two other SAT solvers, namely the \gls{sls} solver \yalsat{} (winner of the uniform-random track in 2017) \cite{sat.competition_2017.yalsat.Biere_2017}, which builds on \probsat{} \cite{SLS.ProbSAT.Prob_distributions.Balint_2012}, and the complete solver \kissat{} (winner in all main tracks in 2024) \cite{solvers.kissat_et_al.SAT_comp2024.Biere_2024,solvers.cadical2.Biere_2024}. %https://github.com/arminbiere/kissat
+\modified{We also include Survey Propagation (SP), which is the best known algorithm for finding solutions to very large random uniform problems close to $\alpha_\text{crit}$ \cite{sls.sp.Braunstein_2005,sls.sp.bsp.ksat.Marino_2016}.}
+Even at critical clause density, problems with $N=200$ are still sufficiently easy for \kissat{} (\yalsat{} solves all but a few of the instances that are hardest for \walksat{}). 
+However, although one can often solve practical problems with millions of variables in many applications, critically hard random instances -- such as the Weigt-protocol instances studied in our present benchmark -- already become challenging at much smaller $N$ even for these most advanced solvers (see \autoref{fig:sol_ratio_kissat_demo}).
+\modified{SP also does not work well on the Weigt instances.
+In many cases, already a few variable fixes render the problem unsatisfiable (at small $N$ provably so; sometimes after the very first variable).
+We therefore conclude that the statistical biases exploited by SP in random uniform instances are absent in the majority of Weigt instances, further emphasizing their hardness.}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics{kissat_wsat_comp.pdf}
+    \caption{Fraction $R_\text{sol}$ of solved instances for algorithms \yalsat{}, \kissat{} and \surveyprop{} for the same benchmark instances as in \autoref{fig:sol_ratio_wsat}.
+    For comparison, we also repeat the best scaling \walksat{} with $p_\text{walk}=0.57$ and \docsat{} with $p_\text{walk}=0.4$ and $r_\doc=0.15$.}
+    \label{fig:sol_ratio_kissat_demo}
+\end{figure}
+
+Due to the significantly more complex nature of these solvers, we refer to the respective original publications for a detailed description.
+Both \modified{\yalsat{} and \kissat{}} are run with the default settings used for the competitions (except hinting \kissat{} at targeting satisfiable instances).
+\yalsat{} follows the usual \gls{sls} structure of using heuristics to select clauses and variables, so we set the same limit of $300N$ flips per trial as for \walksat{} and \docsat{}.
+Because the heuristics are more involved, this results in a slightly longer runtime granted to \yalsat{}.
+For \kissat{}, we instead use a cutoff on the maximal number of so-called decisions during the search. While this has the advantage of being a hardware-independent measure, we note that the runtime scales slightly superlinear in the decisions.
+Since the solver is complete we only run it once with at least comparable total walltime to compensate for the $10^3$ restarts of the \gls{sls} solvers. 
+Specifically, using $3000N$ decisions in \kissat{} yields similar walltime as \yalsat{} at $N=500$ with an additional factor of up to 2 in favor of \kissat{} toward $N=9000$.
+\modified{For the voting phase in SP, we use $10^3$ iterations with tolerance $\epsilon = 10^{-3}$ and 1\% of variables fixed per cycle (cf.~\cite{sls.sp.Braunstein_2005}).
+SP itself benefits little from restarts, i.e. the success probability $p$ is usually close to 0 or 1 for a given problem.
+Thus, we only run SP 20 times, but with 50 \walksat{} trials per run for comparable overall runtime.
+Note that at moderate $N$, SP still performs worse than plain \walksat{} despite the same $10^3$ total trials, which is consistent with our observation that the voting phase often makes Weigt instances unsatisfiable.}
+In \autoref{fig:sol_ratio_kissat_demo}, we compare the fraction of solved instances for all aforementioned solvers with \docsat{}, further corroborating its superior performance  (cf.~\autoref{fig:sol_ratio_wsat}).
+\begin{figure}[!htp]%[H]
+    \centering
+    \includegraphics{wsat_heuristics_ysat_demo.png}
+    \caption{\walksat{} and related \gls{sls} algorithms for a hard $N=1000$ instance readily solved by \docsat{} (cf.~\autoref{fig:hists_docsat_wsat_f1000v0}).
+    The walk probability is fixed to $p_\text{walk}=0.5$; see the main text for further information on the displayed solvers and references.}
+    \label{fig:wsat_ysat_f1000_demo}
+\end{figure}
+
+In \autoref{fig:wsat_ysat_f1000_demo} we benchmark \yalsat{} on the hard $N=1000$ instance used for \autoref{fig:hists_docsat_wsat_f1000v0}.
+There we also include some of the (relatively minor) variations on \walksat{} such as Novelty and GWSAT \cite{SLS.adaptive_noise.novelty+.G2WSAT.Li_2007,SLS.gNovelty+.Pham_2007}.
+Tabu is \walksat{} with a list of recently flipped variables (here 20) that are not allowed to be flipped back; this avoids loops, but evidently is not very helpful for these random instances.
+GWSAT takes into account how many unsatisfied clauses are fixed by flipping a variable (so-called makecount $m$) and optimizes $b-m$ instead of just $b$ (corresponds to the greedy algorithm GSAT combined with random walks).
+Curiously, even \yalsat{} follows a very similar curve, while the behavior of \docsat{} is drastically different and converges to the full solution well before exhausting the iteration limit (cf.~\autoref{fig:hists_docsat_wsat_f1000v0}).
+% \FloatBarrier
+
+\section*{Concluding discussion}\label{sec:outro}
+We have introduced a \acrfull{sls} heuristic coined \docsat{} that significantly improves on existing stochastic 3-SAT solvers in the realm of particularly hard satisfiable instances by reducing the number of oversatisfied combinatorial constraints so as to promote critical clauses.
+Our construction is based on the analysis of states found by \walksat{} in the low-energy regime for satisfiable 3-SAT problems at the notoriously difficult critical value of the clause density, specifically on our observation that solutions typically have fewer true literals than readily found local minima.
+As our numerical simulations demonstrate, exploiting this statistical property yields substantial improvement over both \walksat{} and other modern solvers.
+
+Adopting a broader perspective, the idea of \acrfull{doc} can be interpreted as identifying a criterion to guide the \gls{sls} toward more favorable states that is complementary to the number of violations (energy), i.e. the primary cost function of 3-SAT. 
+We note that for natural physical problems, additional structure such as symmetries and spatially local correlations commonly distinguish beyond the physical notion of energy ground states from say random states.  
+In this sense, inspired by the search for such additional structure, our implementation of \gls{doc} provides a minimal working example for escaping a vast landscape of local minima characterized by a certain statistical property distinguishing true solutions in the context of abstract combinatorial problems. 
+In particular, moving beyond true literal counts, one could also generalize this concept to distributions of true literal patterns or directly target already satisfied constraints. 
+
+
+\matmethods{\modified{Solver methods} are described in the main text and algorithms for numerical benchmarks are implemented in Python and C without any non-standard libraries.
+\modified{For generating hard random but satisfiable 3-SAT problem instances, we use the Weigt-protocol  \cite{opt_alg_in_physics.chapter7.Weigt_2004},  which we reproduce in the form of \algoref{alg:weigt} for the readers convenience.
+\begin{algorithm}[H]
+\caption{Generating hard satisfiable random instances}\label{alg:weigt}
+\begin{algorithmic}[1]
+\Require $N$ variables, $M$ clauses and $p_0=0.08$
+\State $\text{CNF} \gets \text{array with }N \text{ rows and }3 \text{ columns}$
+\State $s\gets \text{array of size }3$ \Comment{stores literal sign changes}
+\State $p_1\gets \frac{1}{2} - p_0$
+\For{$m=0,\dots,M-1$}
+\State set all signs in $s$ to $+1$
+\State $p\gets \Call{RandomUniform}{0,1}$
+\If{$p_0 < p < p_1$}
+\State randomly flip one sign in $s$ to $-1$
+\ElsIf{$p_1 < p$}
+\State randomly flip two signs in $s$ to $-1$
+\EndIf
+\State $l\gets \text{3 random variables from }\{1,\dots,N\}$
+\State $\text{CNF}[m] \gets s\cdot l$ \Comment{element-wise multiplication}
+\EndFor
+\For{$n=1,\dots,N$} \Comment{scramble the hidden solution}
+\If{$\Call{RandomUniform}{0,1} < \frac{1}{2}$}
+\State flip every occurrence of $n$ and $-n$ in $\text{CNF}$
+\EndIf
+\EndFor
+\State \Return $\text{CNF}$
+\end{algorithmic}
+\end{algorithm}
+Particularly hard instances are expected for $p_0 \in (0.077,0.25)$, and we set $p_0=0.08$ in our main benchmark.
+The motivation for this choice is that smaller values of $p_0$ are expected to lead to a more even distribution of clause types.
+In particular, clauses with exactly two true literals in the planted solution vanish when $p_0\rightarrow 0.25$; small $p_0$ instead yield distributions closer to random uniform problems, which should mitigate unintentional exploitation of hidden structure in the generated instances.}
+}
+
+\showmatmethods{} % Display the Materials and Methods section
+
+\acknow{We acknowledge discussions with Yumin Hu and Tim Pokart as well as financial support from the German Research Foundation (DFG) through the Collaborative Research Centre (SFB 1143, project ID 247310070) and the Cluster of Excellence ct.qmat (EXC 2147, project ID 390858490).}
+
+\showacknow{} % Display the acknowledgments section
+
+\bibsplit[7]
+%Use \bibsplit to split the references from the body of the text. Value "[2]" represents the number of reference in the left column (Note: Please avoid single column figures & tables on this page.)
+
+% Bibliography
+\bibliography{bibliography}
+
+\end{document}

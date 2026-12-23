@@ -1,0 +1,72 @@
+# ignore everything, then un-ignore all folders, then un-ignore all files with an extension (to ignore extension-less files)
+*
+!*/
+!*.*
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# C / C++ extensions
+*.o
+*.out
+*.s
+*.ii
+*.so
+*.exe
+
+# Distribution / packaging
+bin/
+build/
+figures/
+!/Latex/build/*.bib
+develop-eggs/
+dist/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+.vscode/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+
+# MPL
+*.mplstyle
+
+
+# Other
+!Makefile
+*.sqlite
+*.cnf
+*.pdf
+*.djvu
+*.png
+*.npy
+data/
+logs/
+*/*/.vscode/
+*/*/*/.vscode
+*.swp
+*.txt
+*.o
+*.a
+*.p
+*.bin
+*.claude
+TSAT/.git
+ExceptionalLL/.git
+ExceptionalLL/.gitignore

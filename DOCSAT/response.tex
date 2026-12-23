@@ -1,0 +1,290 @@
+\documentclass{scrartcl}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{placeins}
+
+\usepackage[
+	backend=biber,
+	sorting=none,
+	style=phys,
+	giveninits=true,
+	sortcites=true,
+	citestyle=numeric-comp,
+	% url=false,
+	doi=false,
+	biblabel=brackets,
+	% eprint=false,
+	maxnames=1,minnames=1]{biblatex}
+\addbibresource{bibliography.bib}
+
+\usepackage{pgfplots}
+\usetikzlibrary{pgfplots.colorbrewer,pgfplots.groupplots}
+\pgfplotsset{
+    compat=newest,
+    legend cell align={left},
+    ylabel near ticks,
+    xlabel near ticks,
+    ticklabel style={
+        font=\footnotesize,
+        },
+    legend style={
+        font=\footnotesize,
+        line width=0.4pt,
+        cells={line width=1.2pt},
+        },
+    cycle list/Set1-5,
+    axis on top,
+    axis line style=thin,
+}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+
+\newtcolorbox{reply}{
+    breakable,
+    enhanced,
+    boxrule=0pt,frame hidden,
+    borderline west={1pt}{0pt}{green},
+    colback=green!13!white,
+    sharp corners,
+    left=3pt,right=3pt,top=3pt,bottom=3pt,
+    spread sidewards=-1in - \hoffset - \oddsidemargin + 1pt
+    }
+
+\usepackage{csquotes}
+
+\newcommand{\jcb}[1]{\bgroup\color{orange} JCB: #1\egroup}
+\newcommand{\jsc}[1]{\bgroup\color{purple!75!blue} JS: #1\egroup}
+\newcommand{\TODO}[1]{\bgroup\color{red!60!black}TODO: #1\egroup}
+\newcommand{\modified}[1]{\bgroup\color{red!80!black}#1\egroup}
+
+\newcommand{\referee}[1]{Referee {\#}#1}
+
+\usepackage{parskip}
+
+\begin{document}
+
+Dear Dr.~Berenbaum,
+
+Thank you very much for sending us the referee reports on our manuscript \enquote{Advancing Stochastic 3-SAT Solvers by Dissipating Oversatisfied Constraints}, the attached revised version of which we would like to resubmit for publication in PNAS.
+
+We would also like to thank the referees for their efforts in reviewing our manuscript as well as their constructive feedback, which helped us to improve the presentation of our results.
+\referee{1} is positive towards publication of our manuscript in PNAS, but 
+has some remaining concerns which we address in our point-by-point reply below.
+We also discuss \referee{2}'s concern regarding the relevance and generality of 3-SAT itself in more detail.
+Here we note that as an NP-complete problem, 3-SAT is of universal importance not only to fundamental questions about the limits of computation, but also various practical applications.
+
+\referee{1}'s main concern about our results is ``whether they are an artifact of random $K$-SAT'', as opposed to ``non-random [...] structured problems''.
+However, we respectfully disagree with the notion that random instances are artificial.
+Given that modern algorithms can often handle SAT problems from various practical applications with up to a million of variables, while still failing at random problems with a thousand of variables, it must clearly be the former that contain exploitable non-generic structure.
+Especially for the critically hard random instances we study here, which were designed with the goal of minimizing such exploitable structure, essentially no progress has been made for about 30 years.
+\jsc{Weigt actually suggested in \cite{opt_alg_in_physics.chapter7.Weigt_2004} potentially using the generator as a means of encryption. This would almost certainly have turned out to be a pretty bad idea given our DOCSAT. Perhaps we can use this to illustrate to the editor just how hard this problem was believed to be, without ``patting our backs'' too much?}
+By utilizing hitherto undiscovered structures in these critical problems, we managed to push the boundary of accessible problem sizes by an entire order of magnitude.
+Finally, we wish to appeal to the fundamental scientist in the referees by pointing out the significance of studying a problem as important as 3-SAT in its most difficult, unstructured regime, rather than in practical instances of a specific niche.
+
+We are convinced that the revised version of our manuscript is now ready for publication in PNAS.
+
+Thank you for your time and consideration.
+
+Sincerely
+
+Joachim Schwardt\\
+Jan Carl Budich
+
+\thispagestyle{empty}
+\newpage
+\vfill
+In the following, the referee comments are typeset as normal text,
+\begin{reply}
+      while our replies are in green boxes.
+\end{reply}
+
+\section*{Reply to the \referee{1} -- 2025-17297 Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{1}}
+\begin{table}[!htp]
+    \centering
+    \begin{tabular}{ll}\toprule
+       Suitable Quality? & Yes \\
+       Sufficient General Interest? & Yes \\
+       Conclusions Justified? & Yes \\
+       Clearly Written? & Yes \\
+       Procedures Described? & Yes \\
+       Sufficient data/samples? & Yes \\ \bottomrule
+    \end{tabular}
+    %\caption{\referee{1}}
+    \label{tab:placeholder}
+\end{table}
+\textbf{Comments on Significance Statement:}
+The significance statement could do more to justify the work to a audience that is not interested in SAT for its own sake.
+It should also note the the results to date are only on randomly generated problems, not on SAT encodings of real world problem instances -- or provide evidence that it is in fact a generally good heuristic for many kinds of SAT problems.
+\begin{reply}
+    \TODO{}
+\end{reply}
+\textbf{Comments:}
+The paper presents a surprisingly simply modification of the local search heuristic, Walksat, which to date has been the most power general local search algorithm for Boolean satisifiability. 
+It essentially introduces a tie-breaker in the choice of variables for stochastic descent that runs counter to previous researchers' intuitions by choosing a literal that appears least frequently in the formula (as opposed to most frequently).
+\begin{reply}
+    We thank \referee{1} for their clear synopsis of our work as well as for their positive overall assessment. 
+\end{reply}
+The writeup requires some improvements:
+\begin{enumerate}
+\item Include the exactly algorithm used for generating formulas instead of just citing the paper by Weigt.
+    \begin{reply}
+    We thank \referee{1} for this comment and have included Weigt's algorithm from \cite{opt_alg_in_physics.chapter7.Weigt_2004} in the Methods and Materials section of our revised manuscript.
+    \end{reply}
+\item Define the quantity Energy ($E$).
+    \begin{reply}
+    We appreciate \referee{1} for pointing out this deficiency.
+    We have now explicitly defined energy $E(\textbf{x})$ via an equation,
+    \begin{align}
+        E(\textbf{x}) &= \text{number of clauses violated by }\textbf{x},
+    \end{align}    
+    and slightly adjusted the surrounding text to accommodate this change.
+    \end{reply}
+\item More clearly explain that ``the number of true literals'' for an assignment means that if a literal appears $k$ times in a CNF formula and is set true, then $k$ is add to the TLC. Include a tiny example.
+    \begin{reply}
+    Similar to the previous point, we have now defined the true literal count (TLC) via an equation,
+    \begin{align}
+        \text{TLC}(\textbf{x}) &= \text{total number of true literals in the formula}.
+    \end{align}
+    Furthermore, as kindly suggested by \referee{1}, we have included an explicit example that illustrates when and how a literal contributes to this count.
+    \end{reply}
+\item Make note of the fact that $\textbf{n}$ and $\textbf{p}$ are fixed for a formula and do not depend on an assignment.
+    \begin{reply}
+    We thank \referee{1} for this comment and have added a corresponding note.
+    \end{reply}
+\item Work harder to make Fig 2 clear. I spent a long time trying to understand it and am still not sure I have it right. What does ``$E=5$ bulk states'' mean?
+    \begin{reply}
+    We apologize for the confusion caused by the inadvertent use of physics terminology in the caption of our Figure 2.
+    Rather than to explain this nomenclature inspired from our background as physicists, we have decided to instead rewrite the figure caption in question using more established formulations.
+    We hope that the revised version is easier to understand and also more clearly communicates the crucial observation contained in this figure:
+
+    We study 250 different problem instances with $N=200$ variables by running WalkSAT many times.
+    Based on very high ($>90\%$) or very low ($<1\%$) success probabilities, we classify these instances into easy and hard respectively.
+    By measuring the True Literal Count (TLC) of every assignment occurring during this search, we generate the distributions in the figure.% (this is a normalized histogram of the number of occurrences of a certain TLC at fixed energy).
+    We focus on solutions, characterized by energy $E=0$, and low-energy states, characterized in our example by $E=5$, yielding a total of four different distributions (easy/hard and two different energy sectors).
+    The difference between the distributions of solutions ($E=0$) and low-energy states is now observed to be significantly different for the easy and hard instances.
+    For easy instances, the differences are small; solutions and low-energy states both have an average TLC of about 1450.
+    Therefore, if one has already found one of the abundant $E=5$-states, the TLC does not present a barrier that would prevent WalkSAT from satisfying the few remaining unsatisfied clauses.
+    For hard instances on the other hand, the two distributions are largely disjoint, i.e. there is a very significant difference between the average TLC of solutions and the average TLC of low-energy states.
+    When starting from an $E=5$-state, one has to turn many true literals into false literals in order to accommodate the much lower TLC of the actual solution, and since this requires breaking a lot of clauses, this is generally very difficult -- hence the low success probability.
+    \end{reply}
+\end{enumerate}
+My main worry about the significance of the results is whether they are an artifact of random $K$-SAT formulas. 
+Can you provide any evidence that the heuristic is useful for non-random $K$-SAT - either structured problems from the large number of benchmarks or SAT encodings of random models that are studied in other disciplines such as Ising models?
+    \begin{reply}
+    We thank \referee{1} for this question.
+    DOCSAT was specifically designed for problem instances that are ``critically hard'', and is as yet not competitive with the decades of algorithmic improvement targeted at large structured benchmark problems.
+    The Ising models we know of (e.g. the general $NK$-model or other spinglasses) naturally embed either to MAX-SAT or to (MAX-)XOR-SAT.
+    While those can be translated to SAT, this step is inefficient in the sense that specialized solvers for the original problem perform much better (e.g. Extremal Optimization or Parallel Tempering).
+    Additionally, the embedding to XOR-SAT leads to a problem instance where the True Literal Count (TLC) becomes a conserved quantity due to the way spin interactions translate to Conjunctive Normal Form (CNF); if TLC cannot change, DOCSAT reduces to WalkSAT.
+
+    However, we want to respectfully contest the notion that the random problems we study here are artificial -- quite to the contrary.
+    Modern SAT solvers can sometimes handle real-world problems up to a million variables, but still struggle with hard random problems with a thousand variables.
+    Therefore, it must be the former type that contains non-generic structure whose exploitation allows them to be solved at much larger system sizes.
+    While exploiting hidden structure in such practical problems is of course still a difficult challenge, as is evident from the impressive progress that has been made over the past decades, it is complementary to progress on the random unstructured problems that we study here.    
+    Put differently, we believe that random problems are what remains once non-generic structure has been exploited, and thus progress on solving this ``unstructured core'' is -- at least in principal -- relevant to SAT solving in general, even if it is not immediately apparent how to incorporate our idea into algorithms that target practical (and commercial) applications.
+    This is also in line with the statistical physics perspective, where random models are often used as a benchmark for a new method precisely because they lack the non-generic structure that might be exploited by that method.
+    
+    Finally, we wish to again emphasize the significance of the observed enhancement.
+    DOCSAT, on the Weigt instances we analyzed, does not lead to a mere speed-up, but rather moves the exponential wall by an entire order of magnitude (this is similar to how Survey Propagation improved on other SLS methods specifically for random uniform problems).
+%    If such an improvement was made for practical problems from the SAT competition, that would constitute a major breakthrough.
+%    This is an unrealistic expectation, and one can ultimately not expect too generic of an improvement from an individual modification.
+    That such a significant enhancement is possible at all, especially for the the critically hard random problems previously believed to be devoid of exploitable biases, is in our opinion a very important result.
+    \end{reply}
+Finally -- for comparing with other algorithms, you should include survey propagation. 
+That should be particularly interesting since the ``voting'' phase of survey propagation favors literals that appear most often, rather than least often - the reverse of your new heuristic.
+    \begin{reply}
+    As pointed out by \referee{1}, Survey Propagation (SP) in a sense favors literals that appear more often true than false, which is (not in method but at least in spirit) the reverse of our heuristic.
+    Given that DOCSAT works very well on Weigt instances, it is therefore natural to expect that SP will not work particularly well.
+    Indeed, our main conclusion here is that SP does essentially not work on Weigt instances, which is consistent with Weigt's generator being designed to remove (known) exploitable statistical biases.
+    That SP fails -- which is based on such statistical properties -- may thus be viewed as a confirmation that the Weigt instances lack the biases that allowed the random uniform problem to be solved efficiently by SP.
+    
+    Direct application of SP was detrimental to performance for the majority of instances, especially at moderate $N\le 1000$.
+    As noted by the inventors of SP, the algorithm can show convergence issues for ``small $N$'', by which they refer to less than $N=1000$.
+    However, while we sometimes observed such problems as well, this convergence issue is not the main problem with SP on Weigt instances:
+    SP works by iteratively fixing variables to True or False based on the surveys (the underlying survey equations can fail to converge, but usually only after a significant number of variables have been fixed).
+    In order for SP to work, the sub-problem that remains after fixing $N_f$ variables must still be satisfiable, since we know that the Weigt instances are satisfiable by design.
+    However, for the majority of our $N=200$ benchmark instances we found that the sub-problem becomes provably\footnote{Up to $N\approx 500$, Kissat can still solve the problem. Since it is a complete solver, this allows us to prove that an assignment from the survey equation was wrong.} unsatisfiable already after setting only a handful of variables (sometimes after the very first variable!).
+    While backtracking variants of SP exist, the issue appears too frequently (and too early on) for it be effective.
+    Furthermore, the number of fixed variables after which the instance becomes unsatisfiable is strongly correlated with the WalkSAT success probability, i.e. the harder the instance, the worse SP becomes.
+    Thus, we believe that the statistical biases of random uniform instances are indeed sufficiently altered or entirely absent in Weigt instances, and that SP therefore fails to guide toward the solution.
+    
+    SP is certainly the most powerful algorithm for random uniform 3-SAT, given the remarkable performance up to the phase transition, but it is highly specialized:
+    the statistical physics motivation via the cavity method and the resulting SP algorithm were conceived solely for such random uniform problems.
+    From this point of view, DOCSAT presents a similar performance boost over Walksat for the critically hard instances created by the Weigt protocol, as SP presents such an enhancement for random uniform instances.
+    \jsc{SP was published in Nature (but that may be due to Parisi being co-author). My sentiment is this: if SP was sufficiently important, than DOCSAT must be too and the above comparison is in our favor. If we instead focus on DOCSAT, just as SP, being limited to its niche, we might be doing the opposite. In my opinion both perspectives are reasonable, it just depends on the views of the Referee and Editor..}
+%    Furthermore, the way that SP exploits residual structure in random uniform instances is not too dissimilar (albeit more complex) than the way that DOCSAT appears to exploit residual structure within the critically hard subset of such random instances.
+    \end{reply}
+In summary: this is an unexpected result that improves on a family of search algorithms that has not advanced in quite a few years. 
+If this were submitted to the International Conference on Theory and Applications of Satisfiability Testing, I would nominate it for best paper as is. 
+For PNAS, I would prefer to see at least a little evidence of generality of the new heuristic.
+\begin{reply}
+      We again thank \referee{1} for their helpful report. 
+      We appreciate the constructive feedback that has led to improvements in our manuscript and hope that they consider the revised version suitable for publication in PNAS.
+\end{reply}
+\section*{Reply to the \referee{2} -- 2025-17297 Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{2}}
+\FloatBarrier
+\,
+\begin{table}[!htp]
+    \centering
+    \begin{tabular}{ll}\toprule
+       Suitable Quality? & No \\
+       Sufficient General Interest? & No \\
+       Conclusions Justified? & Yes \\
+       Clearly Written? & No \\
+       Procedures Described? & Yes \\
+       Sufficient data/samples? & Yes \\ \bottomrule
+    \end{tabular}
+%    \caption{\referee{2}}
+    \label{tab:placeholder}
+\end{table}
+\FloatBarrier
+\textbf{Comments:}
+The research presented in the manuscript is well designed and executed, the presentation of methods will permit replication, the data are unambiguous and properly analyzed and the conclusions are supported by data. 
+But according to my experience with PNAS the manuscript is too specialized to be published therein: it presents an improvement of existing stochastic optimization heuristics for a specific standard problem, the 3-SAT problem, but offers no perspective for generalization or impact or importance. 
+I do not see any reason why this manuscript should be published in PNAS, it should be submitted to a mathematics or computer science journal. 
+\begin{reply}
+    We thank \referee{2} for their positive assessment of the manuscripts overall quality.
+    To argue the relevance of our results, we here want to point out the general importance of NP-complete problems.
+    These are so essential to the theory of computation, that some authors even state that their efficient solution would enable us to ``automate insight'' \cite{qc.democrit.Aaronson_2013}.
+
+    We focus on 3-SAT, which is one of the archetypic representations of this general NP problem.
+    It also is historically the first NP-complete problem, and due to its simple formulation a common choice for encoding problems from many practical applications.
+    An important aspect of SAT research is to work out how to best exploit the non-generic structure contained in one of these practical problems originating from a specific niche, say logistics or circuit design.
+    However, because the SAT landscape is as vast and diverse as it is, such progress can be very limited to that particular type of problem.
+    By instead focusing on the critically hard random problems, which lack such non-generic structure, we face the SAT problem where it is hardest, both experimentally and theoretically.
+    This focus has the consequence that we can try to find patterns within the critical nature of the problem itself, which we managed to do and even exploit via our DOCSAT.
+    But it also means that translating this performance enhancement to one of the many complex algorithms developed over decades to target the wide range of practical problems is not a simple task, and as such must be left for further research.
+    
+    We again stress that our focus in the paper is on critically hard random problems, where we demonstrate a significant advantage -- but it may certainly be possible to incorporate the essential idea behind our heuristic in solvers targeting practical instances, even if it is not immediately clear how to do so.
+    % Put differently, the generality of SAT itself implies that expectations for progress must remain within reason, in the sense that 
+    % This generality also implies that expectations for progress must remain within reason:
+    % The SAT landscape is much too vast and diverse for breakthroughs that rival DOCSAT in performance, while simultaneously being directly applicable to a wide range of practical problems.
+    % We stress that although our focus in the paper is on critically hard random problems, where we can demonstrate a significant advantage, it may certainly be possible to incorporate the essential idea behind our heuristic into one of the many algorithms targeted at practical instances.
+    % Furthermore, although it is not immediately clear how one should incorporate our findings into algorithms that perform well on other problem classes, this is not for a lack of options.
+    % \TODO{We have (if we want to -- do we?) expanded the list of possible extensions of our ideas in the concluding discussion of the revised manuscript.}
+\end{reply}
+
+\newpage
+\section*{List of changes}
+
+To address the points by the referees we applied the following changes to the manuscript (see also the attached version with changes highlighted in \modified{red} for details):
+\begin{itemize}
+    \item \TODO{We have modified the significance statement}
+    \item We have included the Weigt protocol for generating hard but satisfiable 3-SAT instances in the Materials and Methods section of our revised manuscript.
+    \item We have more explicitly defined the energy $E(\textbf{x})$ with an equation and modified the surrounding text.
+    \item We have provided an explicit example to illustrate how and when literals contribute to the true literal count (TLC).
+    \item We have added a note that the vectors storing the number of positive and negative occurrences of a variable in a problem instance is independent of the assignment $\textbf{x}$ of those variables.
+    \item We have rewritten the main part of the caption of Figure 2 for better readability, in particular focusing on a more uniform nomenclature for the four distributions that we compare there.
+    \item We have added SP to our comparison, both in Figure 7 and the surrounding discussion.
+\end{itemize}
+
+\printbibliography
+
+\end{document}

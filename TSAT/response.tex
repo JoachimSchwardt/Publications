@@ -1,0 +1,530 @@
+\documentclass{scrartcl}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{bm,bbm}
+
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{placeins}
+\usepackage{xurl}
+
+\usepackage[
+	backend=biber,
+	sorting=none,
+	style=phys,
+	giveninits=true,
+	sortcites=true,
+	citestyle=numeric-comp,
+	% url=false,
+	doi=false,
+	biblabel=brackets,
+	% eprint=false,
+	maxnames=1,minnames=1]{biblatex}
+\addbibresource{bibliography.bib}
+
+\usepackage{pgfplots}
+\usetikzlibrary{pgfplots.colorbrewer,pgfplots.groupplots}
+\pgfplotsset{
+    compat=newest,
+    legend cell align={left},
+    ylabel near ticks,
+    xlabel near ticks,
+    ticklabel style={
+        font=\footnotesize,
+        },
+    legend style={
+        font=\footnotesize,
+        line width=0.4pt,
+        cells={line width=1.2pt},
+        },
+    cycle list/Set1-5,
+    axis on top,
+    axis line style=thin,
+}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+
+\newtcolorbox{reply}{
+    breakable,
+    enhanced,
+    boxrule=0pt,frame hidden,
+    borderline west={1pt}{0pt}{green},
+    colback=green!13!white,
+    sharp corners,
+    left=3pt,right=3pt,top=3pt,bottom=3pt,
+    spread sidewards=-1in - \hoffset - \oddsidemargin + 1pt
+    }
+
+\usepackage{csquotes}
+
+\newcommand{\jcb}[1]{\bgroup\color{orange} JCB: #1\egroup}
+\newcommand{\jsc}[1]{\bgroup\color{purple!75!blue} JS: #1\egroup}
+\newcommand{\TODO}[1]{\bgroup\color{red!60!black}TODO: #1\egroup}
+\newcommand{\modified}[1]{\bgroup\color{red!80!black}#1\egroup}
+
+\newcommand{\referee}[1]{Referee #1}
+
+\usepackage{parskip}
+
+\begin{document}
+
+Dear Dr.~Landi,
+
+Thank you very much for sending us the referee reports on our manuscript \enquote{Targeting Clause Type Distributions: a Picklock for Random Satisfiability Problems}, the attached revised version of which we would like to resubmit for publication in PRR.
+
+We would also like to thank the referees for their efforts in reviewing our manuscript as well as their constructive feedback, which helped us to improve the presentation of our results.
+We discuss \referee{1}'s concern regarding the fixed clause density and explain in more detail why this is justified for our paper.
+\referee{2} is positive towards publication of our manuscript in PRR, but 
+has some remaining technical concerns which we fully address in our point-by-point reply below.
+
+TODO: Do we need to say more here?
+
+We are convinced that the revised version of our manuscript is now ready for publication in PRR.
+
+Thank you for your time and consideration.
+
+Sincerely
+
+Joachim Schwardt\\
+Jan Carl Budich
+
+\thispagestyle{empty}
+\newpage
+\vfill
+In the following, the referee comments are typeset as normal text,
+\begin{reply}
+      while our replies are in green boxes.
+\end{reply}
+
+\section*{Reply to \referee{1} -- XS11169W Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{1}}
+The authors introduce a stochastic local search (SLS) algorithm, Target-SAT (Tsat), which guides the search toward a target point in the space of clause-type distributions.
+On planted (hidden-solution) instances generated at fixed CTD.
+The authors report a substantial increase in the tractable system sizes $N$, together with an analysis in terms of two distinct complexity barriers:
+a \enquote{barrier} far from the solution and a \enquote{final search} barrier in the vicinity of the solution.
+All central benchmarks are performed at a fixed clause density $\alpha = 5$, varying $N$.
+The conceptual framework is interesting and potentially useful.
+However, in its present form the paper adopts a methodology that, from the perspective of a statistical-mechanics reader, undermines both its interpretability and some of its conclusions.
+I therefore recommend a major revision.
+\begin{reply}
+    We thank \referee{1} for their synopsis and assessment of our work.
+    We respectfully disagree with the claim regarding the methodology and interpretability of a fixed $\alpha=5$ as we will discuss in our point-by-point replies below.
+\end{reply}
+
+The contribution is framed as a statistical-physics study of random satisfiability problems, and the abstract itself explicitly invokes the satisfiability phase transition and the critical line of hard instances.
+In that language, the natural control parameter is the clause density $\alpha$, not just the system size $N$.
+All of the relevant phenomenology — the SAT/UNSAT transition at $\alpha_c$, the clustering/condensation of the solution space, the freezing transition, and the onset of an extensive backbone — is a function of $\alpha$.
+It is through the dependence on $\alpha$ that a phase transition is located and characterized.
+Presenting the results at a single fixed $\alpha = 5$ while varying $N$ does not allow one to establish where the transitions lie, nor to connect the observed \enquote{hardness} to the phase structure of the problem.
+A scaling study in $N$ at a single point in $\alpha$ measures only the local computational complexity at that point; it cannot speak to statistical physicists.
+For the target community, a study of this kind must vary $\alpha$ and show how the quantities of interest (success probability, barrier sizes, characteristic times) evolve with $\alpha$, and in particular as $\alpha$ approaches $\alpha_c$ from above ($\alpha \rightarrow \alpha_c^+$).
+I think that the authors should redo the central experiments as a function of $\alpha$, not only $N$.
+The benchmarks in Figs. 2–7 should be repeated over a range of $\alpha$, with $\alpha$ decreasing from the right toward $\alpha_c$, explicitly showing the $N$-scaling at several values of $\alpha$.
+\begin{reply}
+    We thank \referee{1} for their concerns.
+    We agree that $\alpha$ is the main control parameter in the usual study of random \emph{uniform} SAT problems.
+    Increasing $\alpha$ toward the critical value $\alpha_c\approx 4.262$, one observes the mentioned transitions, until eventually all solutions vanish and the problems become unsatisfiable.
+    But we stress that this only becomes a sharp picture in the thermodynamic limit, and that there are substantial finite-size effects that lead to what we call \enquote{accidental solutions} even significantly above $\alpha_c$ (e.g. there are still many such solutions at $N\approx 100$ for $\alpha \approx 4.5$).
+    
+    The accidental solutions, i.e. the solutions to random uniform problems, are already quite well understood (and also under control via the impressive performance of Survey Propagation), so we focus on the planted solutions that are hidden in the exponentially large search space.
+    % This requires the absence of accidental solutions; as an analogy one may think of moving a neutrino-detector deep underground to get rid of background noise, since the hard to find neutrinos otherwise can not be studied.
+    This requires the absence of accidental solutions, which we implement by moving substantially beyond $\alpha_c$, allowing us to directly measure the dependence of algorithmic performance on the target clause-type distribution (CTD).
+    The resulting transition toward intractability, which is explicitly shown in the left panel of Fig.~2 for Walksat (but which qualitatively also exists for other stochastic local search solvers and also for complete solvers and even for SP, cf.~\autoref{fig:sp_correct_fixes}), is a function of the CTD of the hidden solution, i.e. a function of $r_1$ and $r_2$.
+    While $\alpha$ of course has some quantitative effects, the qualitative picture is independent of it, which is why we speak of \enquote{hard regions} depending on $r_1$ and $r_2$.
+\end{reply}
+
+The authors justify $\alpha = 5$ as a means of suppressing \enquote{accidental} solutions and then anchor the entire notion of \enquote{hard instances} to it.
+This is the most delicate point of the paper.
+The hard region of random 3-SAT is not a point in $\alpha$: it is a region, controlled by the proximity to $\alpha_c$ and by the structural transitions (clustering, freezing) that accumulate there.
+Introducing \enquote{hard instances at $\alpha = 5$} as if it were a canonical reference risks generating confusion in the community, because it suggests a localization of hardness that does not match the standard phenomenology, in which the hardest regime for search is typically found near $\alpha_c$.
+Moreover, the hardness at $\alpha = 5$ is confounded by two superimposed effects: 
+(i) these are planted instances, whose hardness is not that of the genuine random ensemble; and (ii) at $\alpha = 5$ some complete solvers actually benefit from the increased conflict rate.
+As a result, \enquote{hard at $\alpha = 5$} is neither a well-defined nor a transferable notion.
+The authors, therefore, must verify their claims over a range of $\alpha$, with $\alpha$ tending to $\alpha_c$ from the right, and show how the hardness (and the two barriers) behave along this axis.
+The idea of identifying hardness with the single point $\alpha = 5$ should be abandoned; instead, the hard region and its dependence on $\alpha$ should be characterized.
+\begin{reply}
+    We thank \referee{1} for these comments.
+    The crucial point is that regardless of $\alpha=5$ or $\alpha=4.7$, the value of $r_1$ and $r_2$ of the planted solution has a qualitative effect on the difficulty of the problem.
+    Empirically, finding solutions to the planted random problems can be \emph{much} harder than finding accidental solutions:
+    SP finds the latter even beyond $N\approx 10^5$, while $N=10^3$ for a target at the point $A$ on the critical line has until now been practically impossible for all known algorithms.
+    Similarly, we observe that there is a large region in the $r_1$-$r_2$ parameter space in which the problems are very difficult for established solvers, while there is also a region of very easy problems (cf.~Fig.~2), which is the sense in which we define \enquote{hard at fixed $\alpha$}.
+
+    We chose $\alpha=5$ because this significantly reduces the noise of accidental solutions at small system sizes, which is particularly relevant for the performance of Walksat around $N\approx 100\dots 200$.
+    As written in the manuscript, we are aware that $\alpha=5$ leads to a bigger conflict rate for complete solvers compared to say $\alpha=4.5$ or $\alpha=4.7$, giving e.g. \textsc{CaDiCaL} an advantage, but we deem the improved clarity of the results more important.
+    We again stress that the precise value is not important for the qualitative results, which remain the same if one chooses a different $\alpha$.
+\end{reply}
+
+The instances are generated with the hidden-solution construction.
+This is a planted ensemble, distinct from uniform random 3-SAT:
+by construction it always has a solution, and its statistical properties do not coincide with those of the genuine random ensemble, whose critical physics lives around $\alpha_c$.
+The manuscript must state this clearly from the outset and avoid any conflation of \enquote{random 3-SAT} with \enquote{planted instances at fixed CTD and $\alpha = 5$.}
+It would also be valuable to discuss the connection to the literature on q-coloring planted ensemble and on the relationship between the planted and random ensembles in the K-SAT.
+\begin{reply}
+    We thank \referee{1} for this comment and agree that the statistical properties do not coincide.
+    The accidental solutions of the planted instances are governed by the physics of $\alpha$ and $\alpha_c$, so the planted ensemble has structural similarities to the random ensemble, but we agree that the two ensembles should not be conflated.
+    This is another motivation for choosing a relatively large value of $\alpha=5$, as it should make it clearer that we are not discussing the usual random uniform 3-SAT problems (which do not have any solutions at $\alpha=5$ with high probability).
+    We also thank \referee{1} for suggesting the discussion of the planted $q$-coloring ensemble, but we believe that this would distract the reader from the focus of this work.
+\end{reply}
+
+The comparison with SP (Appendix B, Fig. 7) is, as it stands, misleading, and must be corrected with an explicit statement in the main text.
+SP cannot converge for 3-SAT at $\alpha = 5$.
+As shown in detail by R. Marino [Learning from survey propagation: a neural network for MAX-E-3-SAT, Mach. Learn.: Sci.
+Technol. 2, 035032 (2021)], the SP equations lose the uniqueness of their fixed point at $\alpha_U \approx 4.36$ — i.e. already beyond the SAT/UNSAT threshold $\alpha_c \approx 4.267$ — and from there onward the SP iterations do not converge:
+the message-passing dynamics enters a non-convergent/chaotic regime.
+Consequently, at $\alpha = 5$ SP fails for convergence reasons that are known a priori, and not because of the CTD structure of the instances.
+This has two implications the authors must address:
+a) Presenting the failure of SP at $\alpha = 5$ as evidence in favor of their own method (or in support of the claim that \enquote{the lead returns to SLS algorithms}) is not a fair comparison: it places SP outside its domain of validity.
+This must be stated explicitly and unambiguously in the main text, not left implicit in an appendix.
+If the authors want a meaningful comparison with SP, it must be carried out in the regime where SP is defined and converges, i.e. at $\alpha < \alpha_U \approx 4.36$.
+Otherwise, every claim that uses the failure of SP at $\alpha = 5$ as a benchmark should be removed or qualified.
+b) SP works well when the underlying graph is tree-like.
+This implies that it works for $N$ large.
+At $N=1000$, it is possible that many of the instances are not tree-like and can cause problems to the convergence of the messages.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=\linewidth]{sp_n200_alpha5_response_correct_fixes.pdf}
+    \caption{At every $(r_1,r_2)$-pair, we create 10 random problem instances with $N=200$ and $\alpha=5$ with a planted solution corresponding to those coordinates.
+    We then run Survey Propagation (SP) with $200$ iterations, $10$ restarts and 1 variable fix per decimation run (tolerance $\epsilon=10^{-1}$).
+    Shown in the left panel is the total number of spins fixed by SP averaged over the 10 instances.
+    We then run a complete solver (\textsc{CaDiCaL} to be specific) to check whether the simplified problem is SAT or UNSAT; if the problem is UNSAT, then SP fixed some variables to a value that is incompatible with a solution.
+    In the right panel we show the number of correctly fixed spins, where \enquote{correct} means that fixing the spin is compatible with a solution to the problem.
+    Clearly, SP works quite well in the left part of the CTDS but not in the region that also proved difficult for Walksat (and the other algorithms studied in the manuscript).
+    The similarity between the two panels implies that when SP does manage to fix a spin, it is unlikely to fix it to a wrong value.
+    Note that in the blue regions, around $\approx$ 70 variable fixes, the resulting subproblem is trivial, i.e. SP has \enquote{solved} those problems even if many variables are still undecided.
+    This behavior is well known for the Survey Inspired Decimation (SID) algorithm.}
+    \label{fig:sp_correct_fixes}
+\end{figure}
+\begin{reply}
+    We thank \referee{1} for these comments.
+    The point of our comparison to SP in the appendix is merely to establish to the reader that this algorithm, which is famously powerful for random uniform 3-SAT below $\alpha_c$, is not able to solve the hard planted problems in the vicinity of the critical line.
+    One can discuss the reasons for the failure of SP, which certainly include the mentioned issues of deviations from a locally tree-like graph and convergence problems due to large $\alpha$, but this does not affect the statement that SP can not be used to solve these problems.
+    That said, we agree that the comparison in Fig.~7 would be pointless if SP did not work for the planted problems at $\alpha=5$ and (relatively) small $N$ at all -- but this is not the case:
+    
+    It is true that SP does not converge for random \emph{uniform} 3-SAT at $\alpha=5$, but given that one is deep in the UNSAT phase, this is only relevant to the MAX-3-SAT optimization problem discussed in the mentioned article of R.~Marino.
+    In our case, the problems are always satisfiable due to the planted solution, and it is a priori not obvious (and turns out to be incorrect) to assume that SP can not converge to the hidden zero-energy groundstate.
+    In fact, SP can converge for these problems, and when it does converge the spins fixed by the decimation procedure are mostly correct (cf.~\autoref{fig:sp_correct_fixes}).
+    SP appears to work reasonably well in a region of the CTDS that is similar to the region where Walksat works (cf.~Fig.~2 in the manuscript), which implies that it is indeed the CTD of the hidden solution that is primarily responsible for the failure of SP.
+
+    To mitigate misunderstanding in the appendix, we have qualified the statements regarding SP in the revised manuscript and included a condensed version of the above points.
+\end{reply}
+
+The request to vary $\alpha$ is established practice in this class of studies.
+The benchmark in [arXiv:2602.18419, Benchmarking Graph Neural Networks in Solving Hard Problems] presents solver performance as a function of $\alpha$ within a statistical-physics-inspired benchmarking framework.
+In this respect, the present manuscript is out of step with the community's methodological expectations and with the Journal topic.
+\begin{reply}
+    We agree that usually $\alpha$ is the relevant parameter, but as discussed previously this is not the case in our study.
+\end{reply}
+
+Minor / constructive points
+\begin{enumerate}
+\item Novelty relative to Docsat (PNAS 2025): state more sharply what Tsat adds conceptually over the authors' earlier Docsat, beyond generalizing from a 1D cut to the full CTDS.
+\begin{reply}
+    The introduction of the CTDS presents a major insight that was not present in the PNAS article.
+    While it is true that Docsat's performance can be mostly understood in terms of the CTDS, this is only with the power of hindsight and simultaneously highlights the relevance of this new idea.
+    Tsat now makes \emph{all} of the planted problems accessible, including the extended regions in the parameter space near the critical line that contain the hardest known problems.
+    Furthermore, the presented insights lead to the understanding of the localized barrier in CTDS responsible for the difficulty of said regions.
+\end{reply}
+\item Critical line $r_2 = \frac{3}{2} - 2r_1$: this is defined at fixed $\alpha$.
+How does the line shift/deform as $\alpha$ varies?
+A figure showing the critical line as a function of $\alpha$ would clarify this considerably.
+\begin{reply}
+    Note that the critical line is defined independent of $\alpha$, i.e. does not shift or deform as $\alpha$ is changed.
+    The only requirement is that $\alpha > \alpha_c$, as otherwise the presence of accidental solutions renders the problems just as (relatively) easy as instances whose planted solution does not lie on (or near) the critical line.
+\end{reply}
+\item Finite-size scaling: to support claims of \enquote{exponential} vs \enquote{linear} barriers, and any putative criticality, a more systematic scaling analysis is needed, combining $N$ and $\alpha$.
+\end{enumerate}
+\begin{reply}
+    We respectfully disagree that $\alpha$ should be considered for such an analysis in this case, because it is only important that $\alpha > \alpha_c$ as discussed previously.
+\end{reply}
+\newpage
+
+\section*{Reply to \referee{2} -- XS11169W Schwardt}
+\addcontentsline{toc}{section}{\protect\numberline{}\referee{2}}
+\textbf{Summary}:\\
+3-SAT is a paradigmatic problem in complexity theory: A number $N$ of boolean variables must be found such that $M$ constraints (clauses of length 3) must be simultaneously satisfied.
+The problem is NP-complete which makes this an interesting model system.
+Local search algorithms for 3-SAT evolve an instance in the space of all possible solutions by locally looking for directions that reduce the number of violations.
+The authors propose a novel idea to guide such an algorithm by exposing to it how many clauses in a target solutions are oversatisfied (i.e., the targets position in clause-type distribution space CTDS).
+They showcase that this information allows the algorithm to find solutions in regimes where previous solvers have been almost useless.
+The success is explained by studying the number of possible states at a fixed distance in CTDS: Between the initial guess and the final search is an exponentially large number of possible states which traps unguided algorithms, whereas the proposed algorithm \enquote{TSAT} is guided to quickly trespass this sea by approaching along the CTDS gradient.
+\begin{reply}
+    We thank \referee{2} for this clear synopsis of our work.
+\end{reply}
+
+\textbf{Opinion}:\\
+The findings are impressive and relevant and the manuscript is very well written.
+I am convinced that this is a valuable article and I recommend going towards publication at PRR.
+However, the \enquote{very well written} breaks down at a few points when it comes to technical detail and rigor.
+I therefore list a relatively large number of minor concerns below.
+In two cases the lack of technical rigor is especially problematic and I list these as major concerns.
+I additionally put three high-level questions to the authors.
+Lastly, I ask the authors to expose their source code both for the publication but also for the review as this could clarify some of the missing details.
+\begin{reply}
+    We thank \referee{2} for their positive assessment and insightful questions, and are particularly grateful for the corrections regarding technical details and rigor.
+    We believe that correcting these inaccuracies has substantially improved the manuscript.
+    We plan to publish the source code (instance generation, solver implementations and also scripts for the data and plot generation) along with the article, and have already created a (preliminary) repository for the review process at \url{https://github.com/JoachimSchwardt/TargetSAT}.
+\end{reply}
+
+\textbf{High-level questions}:\\
+\begin{enumerate}
+\item There is a finding that I am vaguely familiar with that Hopfield-based algorithms for finding solutions of discrete-variable NP problems perform better when using a continuous Hopfield net instead of a discrete one (see e.g. \url{https://doi.org/10.1016/j.ejor.2008.11.002}).
+It seems reasonable that the method here, which adds additional information, is related to this advantage; e.g., does a continuous (non-binarized) Hopfield network have accidental access to the target CTD?
+Maybe this is a hollow question but if the authors agree that these advantages are related it would be nice to have this embedded.
+\begin{reply}
+    We thank \referee{2} for this interesting question.
+    From our understanding of HNN's, the advantage of a continuous over a discrete net is due to a smoothing out of the energy landscape, which reduces the chance of getting stuck in a local minimum.
+    While a smoother landscape is intuitively beneficial, we believe that it does not aid in overcoming the barrier in CTDS:
+    Even at $\alpha=5$, there exists a vast local minimum of low-energy states that would be accidental solutions at lower $\alpha$, and just as e.g. Walksat we think that an HNN would naturally be attracted to this region.
+    It seems plausible that one could incorporate the information about the target CTD into an HNN in order to guide it toward the solution, similar to our modified Tsat heuristic, but we think that a continuous HNN does not have access to this information.
+    Since traversing the barrier appears to require a substantial increase in energy relative to the aforementioned local minimum, we believe that explicit guidance is needed, i.e. that one can generally not cross the barrier by accident.
+\end{reply}
+\item More generally, it would be interesting to state if there is a way to extract the (approximate) target position in CTD space from the clauses without requiring a full solution.
+\begin{reply}
+    We thank \referee{2} for this question.
+    The CTD is a property of a state (or assignment/configuration of variables) $\bm{x}$, and we believe that directly extracting the approximate CTD of the planted target state from the clauses is generally not possible, since a state with very low energy can still have a CTD that is very far away from the CTD of the planted solution.
+    However, we expect that Tsat does not really need the precise target information in the first place.
+    Near the critical line, i.e. in the hard region, the bottleneck is due to the barrier, which consists of states that are far away from the target state in CTDS.
+    Thus, it should be sufficient to place the target anywhere near this region (i.e. \enquote{behind} the barrier) to guide Tsat in the right direction.
+    % Once the barrier is passed, it may be more fruitful to use another algorithm anyway, since Tsat is not particularly powerful for the final search phase (since this is not the dominant cost, Tsat is perfectly sufficient though. This point would be more relevant if one found a much more efficient way of traversing the barrier)
+\end{reply}
+\item the authors comment on the $N^2$ advantage of giving out the position in CTDS -- to what extend does this account for the discrepancies depicted in Fig. 3 and Fig. 7?
+\end{enumerate}
+\begin{reply}
+    We thank for \referee{2} for this interesting question.
+    The suggested $N^2$ advantage is an upper bound, as Tsat would not really have to check every possible target (see also the discussion above).
+    This is especially true when focusing on the problems near the critical line, i.e. in the particularly hard region.
+    More importantly though, the exponential advantage is much more important as we illustrate with an example in the following.
+    
+    Actually running e.g. Walksat with an extra factor of $N^2$ in the number of flips and/or trials would be prohibitively expensive, but an extrapolation from the success probability of a single trial should be an adequate approximation, at least qualitatively.
+    On average, Walksat shows a scaling of $p(n)\approx p(200)(1+a_\text{Wsat})^{-(n-200)}$ with $a_\text{Wsat}\approx 0.03$ at the point $A$.
+    Assuming this holds also for larger $n$, one gets $p(1000)\approx 10^{-12}$.
+    The probability that a solution is found in $T$ trials is then $1-(1-p)^T\approx Tp$, which gives $\approx 10^{-6}$ for an extra $T=N^2=10^6$ trials.
+    This would still be worse than even Docsat's average $p(1000)\approx 5\cdot 10^{-6}$, and much worse than Tsat's $p(1000)\approx 0.01$.
+
+    However, we stress that the worst case performance for Walksat and Docsat is orders of magnitude worse than the average performance.
+    For these harder instances, which we expect to become more numerous due to the observed increase in difficulty for Tsat beyond $N\approx 500$, the extra factor of $N^2$ is then much less relevant (i.e. much more suppressed by the asymptotic exponential disadvantage).
+\end{reply}
+
+\textbf{Major points}:\\
+\begin{enumerate}
+\item Below Eq. (9): \enquote{$a_\text{ampl}$ is found to have a much bigger impact}.
+$a_\text{ampl}$ is a factor that should in the normalization $P_k=p_k/\sum(p)$ vanish.
+The authors observation is thus quite worrying and seems to point to a discrepancy between the stated and applied algorithm.
+\begin{reply}
+    We thank \referee{2} for this comment and note that $a_\mathrm{ampl}$ does not appear for $k=0$, which is why it does not drop out in the normalization.
+    However, this is an important point and we have made it much more explicit in the revised manuscript to avoid misunderstanding (see also further below).
+    The idea is that $a_\mathrm{ampl}=0$ corresponds to the usual SLS algorithms (e.g. Walksat), where the algorithm only considers unsatisfied clauses for the next flip.
+    A non-zero value of the parameter instead enables Tsat to select a variable from a clause that is already satisfied.
+\end{reply}
+\item Fig. 4: The authors should give the explicit expression for the curve: Their phrase \enquote{The plot shows a histogram of the number of states $x$} is weird if the number can be below 1.
+Thus, the authors should state how the curve is normalized; their quite late comment in the main text \enquote{roughly $\propto$ peak height $\times N$} is too unspecific and too late.
+\begin{reply}
+    We thank \referee{2} for these comments.
+    The curve is generated as follows:
+    Run Tsat from a random initial state (as usual) and record the value $\Delta_\text{CTDS} \in \mathbb{N}_0$ after every flip.
+    The curve is then a histogram over these integers (with the $x$-axis normalized by $\frac{1}{M}$; the theoretical maximum of $\Delta_\text{CTDS}$ is $2M$).
+    For example, a typical random initial state has $\frac{1}{M}\bm{m} =(\frac{1}{8},\frac{3}{8},\frac{3}{8},\frac{1}{8})$ which gives $\Delta_\text{CTDS}/M = \frac{1}{8} + (0.7-\frac{3}{8}) + (\frac{3}{8} - 0.1) + (0.2 - \frac{1}{8}) = 0.8$ for the point $A$.
+    The number of states can be below 1 because every bin of the histogram is averaged over the 100 instances and 100 trials each mentioned in the figure caption (so a minimal value of $10^{-4}$), which is why the values above 0.8 are so small (only few of the random initial states have these values, and Tsat almost never moves to larger $\Delta_\text{CTDS}$ at the start).
+    As another example, the barrier peak in Fig.~4 around $\Delta_\text{CTDS}/M\approx 0.5$ means that (on average), a Tsat run finds on the order of $10^6$ spin configurations (or \enquote{states}) that have exactly this value of $\Delta_\text{CTDS}$.
+    We have added a condensed version of these points in the revised manuscript and reformulated the figure caption to better explain the origin of the curve.
+\end{reply}
+\item Moreover, it is not clear how the number of states is computed (likely there is a simple combinatorial formula) and why there are no states at a distance above $\approx 0.85$.
+It is also unclear why random initial states are so far on the right -- it would be helpful if the authors could depict the expected distance of random states.
+But honestly, if random states are on the right of this curve then it is quite confusing that the number of state at that distance is so low.
+\begin{reply}
+    We thank \referee{2} for these questions.
+    Fig.~4 only records the states found by Tsat; there are indeed (many!) states with larger distances, but to find them one has to point Tsat in the opposite direction.
+    For example, the planted solution implies that there is at least 1 state $\bm{x}$ with $\bm{r}=(0,0.7,0.1,0.2)$ at the point $A$.
+    But by flipping every spin in this $\bm{x}$, one gets a state with $\bm{r}=(0.2,0.1,0.7,0)$, which even has a distance of $1.6$.
+
+    Note that although random states are of course very numerous, the histogram only tracks the states found by Tsat, which quickly moves away from the random initial states and toward smaller values of $\Delta_\text{CTDS}$.
+    If we instead were to enumerate all $2^N$ states and compute their $\Delta_\text{CTDS}$ to form a histogram, then we indeed expect the majority to be centered around the value of 0.8 computed above (this value assumes that the target is the point $A$, i.e. $\bm{t}/M=(0,0.7,0.1,0.2)$).
+\end{reply}
+\end{enumerate}
+
+\textbf{Minor points}:\\
+\begin{enumerate}
+\item p2, top right: $C_m=\dots$: The authors use $m$ as an integer index for $C_m$.
+But then they use the notation $m_i$, $i=1,2,3$ to denote indices, which is inconsistent with $m$ being integer.
+A more consistent notation would be to denote literals as $l_{m,i}$.
+\begin{reply}
+We agree that this notation is more consistent and adopted it.
+\end{reply}
+\item p2, last phrase of IIA: I do not understand this eigenvalue equation.
+$H$, as defined in Eq. (1), is a scalar function of the vector sigma and not a matrix.
+The authors should specify which matrix they mean here and discriminate this from $H$.
+\begin{reply}
+We thank \referee{2} for this comment.
+We implicitly assumed $H$ to be the matrix with entries $H_{\bm{\sigma},\bm{\sigma}'} = E(\bm{\sigma}) \delta_{\bm{\sigma},\bm{\sigma}'}$, where $\bm{\sigma}$ runs over all $2^N$ possible spin configurations.
+We added this because as quantum physicists we usually deal with such eigenvalue equations, but since the matrix is trivially diagonal here this does not add much of value.
+Thus, we decided to simply remove this sentence.
+\end{reply}
+\item Fig. 2: It would be useful if the authors could plot the critical line to avoid confusion with the line separating the top right edge.
+It would also be helpful to quickly comment that the top right white region is outside the domain and not hard to solve.
+\begin{reply}
+We thank \referee{2} for these remarks.
+We have added a comment regarding the top right white region and added the critical line in the first panel.
+\end{reply}
+\item Below Eq. (8) \enquote{the score is proportional to the magnitude of the changes} is not correct and does not make sense.
+Proportionality would mean $s_n/\Delta_k = \text{const}$ elementwise or $s_n/\|\Delta\|_1 = \text{const}$ or something like that, none of which is true.
+Also the next sentence seems odd: The distenance between an increment $\Delta$ and a target $d$ is weird intuitively.
+I do not understand why the authors do not simply type $|t_k - m_k(\text{after flipping }n)|$ or $|t_k - (m_k+\Delta_k)|$ which to me seems the much more intuitive reformulation, measureing the distance of the updated CTD to the target CTD.
+\begin{reply}
+We thank \referee{2} for the correction.
+We meant that the score takes the magnitude of $\Delta_k$ into account, but due to the offset it is indeed not directly proportional to it; we have corrected this in the revised manuscript.
+We also incorporated the suggested reformulation of the score, which is also more in line with the reformulated definition of $d_k$ (see point 6 below).
+\end{reply}
+\item Last paragraph before IIIB: The first use of tilde implies it means proportional here.
+But the second and third usage (in the same line) are not proportionalities, at least not in any obvious way.
+The statement $s\sim d\sim M$ should either be specified or rather despecified (away from proportional) if the authors merely want to state mononicity or linear relation.
+Moreover, the tilde symbol is quite overloaded with many relations it could imply (especially, in this stat phys field, asymptotic equivalence) and the $\propto$ symbol is the much more conventional choice.
+Also, $d_n$ seems to have an inconsistent index.
+\begin{reply}
+We thank \referee{2} for these corrections.
+We chose $\propto$ instead of $\sim$ in $P(x_n)\propto \text{e}^{-\beta s_n}$ in the revised manuscript.
+We also reworded the comment on the numerical stability and removed the (incorrect/misleading) mathematical notation.
+\end{reply}
+\item First paragraph in IIIB: Wouldn't it be overall slightly cleaner to swap the sign in the definition of $d$? Then $p_k\propto d_k$ in the first paragraph of IIIB, signs before Eq. (7) also vanish, and one only has to flip the order in the abs of Eq. (8).
+\begin{reply}
+We agree that this is cleaner and note that the sign is only to comply with the code (which uses this convention due to historic reasons).
+We have adopted the suggested, more natural sign convention in the revised manuscript.
+\end{reply}
+\item Before Eq. (9): the function in Eq. (9) is the logistic function.
+\enquote{sigmoid} refers to a broad class of functions and it is a common confusion to equate the two.
+\begin{reply}
+We thank \referee{2} for this correction and have adopted it.
+\end{reply}
+\item Eq. (9): The parameter $a_\text{ampl}$ seems obsolete and fully determined by normalization.
+\begin{reply}
+We thank \referee{2} for this comment.
+Note that Eq. (9) is only for $k = 1,2,3$, i.e. not for $k=0$, such that the amplification does not drop out by normalizing.
+For $a_\text{ampl}=0$ we recover the usual clause-selection mechanism, where $P_0=1$ and $P_1=P_2=P_3=0$ (i.e. only unsatisfied clauses are selected).
+We have clarified this in the revised manuscript.
+\end{reply}
+\item Above Algorithm 1: $P_k = \dots$: The index k is used both inside and outside the sum.
+The author should rename the index inside the sum.
+\begin{reply}
+We thank \referee{2} for this clarification and adopted it in the revised manuscript.
+\end{reply}
+\item page 6 top left: Maybe \enquote{there exists a second barrier} $\rightarrow$ \enquote{there exists a second, earlier, barrier} to avoid confusion about the order in time.
+\begin{reply}
+We thank \referee{2} for this clarification and adopted it in the revised manuscript.
+\end{reply}
+\item page 6 top left: \enquote{that strongly depends on the position in CTDS} the authors should clarify which position.
+Target position? Initial position?
+\begin{reply}
+We thank \referee{2} for this comment.
+We meant the (current) position of the stochastic local search, since the barrier appears to be strongly localized in CTDS.
+We have reformulated the sentence to make it clearer that the \enquote{strong dependence} is about the position in CTDS of the current state of the solver relative to the barrier.
+The point is that the barrier makes it difficult to enter the region of CTDS that contains the target (although this difficulty only appears to be exponential close to the critical line as discussed in Fig.~6).
+\end{reply}
+\item page 7, top right: \enquote{In the linear barrier regime, we note that we can abort the Tsat trials once the barrier is passed} it is not clear to me what the authors mean by \enquote{abort the TSAT trials} specifically.
+\begin{reply}
+A Tsat trial starts from some random initial spin configuration and performs an (in principle unlimited) number of spin flips until a solution is found.
+We meant that for the benchmark in question we added a secondary abort criterion, i.e. Tsat also stops if it is sufficiently close to the target location in the CTDS (and thus \enquote{has passed the barrier}).
+We have modified the text to clarify this point.
+\end{reply}
+\end{enumerate}
+
+\newpage
+\section*{List of changes}
+
+To address the points by the referees we applied the following changes to the manuscript (see also the attached version with changes highlighted in \modified{red} for details):
+\begin{itemize} 
+    \item We expanded the comparison to SP in the appendix (Fig.~7) to address the concerns raised by \referee{1}.
+    \item We clarified the origin of the curve in Fig.~4 and reformulated the relevant part of the caption.
+    \item We adopted the notation $l_{m,i}$ instead of $l_{m_i}$ for literals as suggested by \referee{2}.
+    \item We added a clarifying comment in the caption of Fig.~2 and explicitly plotted the critical line in the same figure.
+    \item We have adopted the more natural sign convention for the distance vector $\bm{d}$ suggested by \referee{2}.
+    \item We corrected the use of the term \enquote{sigmoid} and replaced it by \enquote{logistic function}.
+    \item We added a note concerning the parameter $a_\text{ampl}$ to make it clear that it does not cancel in the normalization.
+    \item We replaced the index $k$ by $k'$ to avoid confusion in the equation preceding Algorithm 1.
+    \item We clarified the order of time in the discussion of the barriers as suggested by \referee{2}.
+    \item We clarified that the \enquote{strong positional dependence} is about the relative distance of Tsat to the barrier.
+    \item We clarified how and why to abort Tsat once the barrier is passed in the analysis presented in Fig.~6.
+\end{itemize}
+
+\printbibliography
+
+% from sp import SPPar, CadicalPar, ALGORITHMS
+% cnf_seed = 0
+% nseeds = 10
+% cnf_template = CNF(n=200, alpha=5.0)
+% par = SPPar(restarts=10, sweeps=200, fixes=5, releases=4)
+% bpar = BasePar(cnf_template, cnf_seed, nseeds, algorithm=ALGORITHMS["sp"], par=par, num_threads=6)
+% rkgrid = RKGrid(num_1=16, num_2=21)
+% p = FullspacePars(bpar, rkgrid,)
+% tasks = get_fullspace_tasks(p)
+% print(p.get_argstr(), len(tasks))
+% # TODO perhaps make SP random seed depend on CNF or allow auto increments in solver?
+% print(f"running {len(tasks)} total tasks")
+% results = tlk.time(run_tasks_parallel, tasks, p.bpar.num_threads)
+% print(f"completed {len(results)} out of {len(tasks)} tasks")
+% dataset = Dataset(p)
+% for task, result in results:
+%     dataset.add_data(task, result)
+% simplify_data = dataset
+% bpar2 = BasePar(cnf_template, cnf_seed, nseeds, algorithm=ALGORITHMS["cadical"], par=CadicalPar(), num_threads=6)
+% pars2 = FullspacePars(bpar2, rkgrid)
+% tasks2 = tlk.time(get_fullspace_tasks, pars2)
+% if simplify_data is not None:
+%     for task in tasks2:
+%         nkval = from_type_k(task.cnf.type_k)
+%         res = simplify_data.data[tuple(nkval)][task.cnf.seed]
+%         task.cnf.simplify = res["x"]
+%         if task.cnf.simplify.is_free(0.95):
+%             task._skip = True
+% results2 = tlk.time(run_tasks_parallel, tasks2, p.bpar.num_threads)
+% dataset2 = Dataset(pars2)
+% for task, result in results2:
+%     dataset2.add_data(task, result)
+
+% data=dataset.data; pars=p
+% kwargs={}
+% fig, axis = plt.subplots(2,3, figsize=FIGSIZE_2COL)
+% cbarkwargs = kwargs.setdefault("cbar", {"fraction" : 0.08})
+% pkeys = kwargs.setdefault("pkeys", [("active_vars", lambda r: pars.bpar.cnf_template.n - r), "restarts", "peak_sweeps" ])
+% labels = kwargs.setdefault("labels", ["fixed", "restarts", "sweeps"])
+% idxs = kwargs.setdefault("idxs", np.arange(axis.size))
+% for i, pkey, label in zip(idxs, pkeys, labels):
+%     axs = axis.flat[i]
+%     if not label:
+%         break
+%     kwargs["pkey"] = pkey
+%     cbarkwargs["label"] = label
+%     plot_fullspace_data(axs, data, **kwargs)
+% mpl_special.embed_labels(fig, fig.axes)
+% print("created figure", f"fullspace_n{pars.bpar.cnf_template.n}_{pars.bpar.algorithm['alg']}_demo")
+% data = dataset2.data; pars=pars2
+% pkeys = ["decisions", ("result", lambda r: r == "SATISFIABLE"), ("result", lambda r: r == "UNSATISFIABLE")]
+% labels = ["decisions", "SAT", "UNSAT"]
+% idxs = kwargs.setdefault("idxs", np.arange(axis.size))
+% for i, pkey, label in zip(idxs, pkeys, labels):
+%     axs = axis.flat[i+3]
+%     if not label:
+%         break
+%     kwargs["pkey"] = pkey
+%     cbarkwargs["label"] = label
+%     plot_fullspace_data(axs, data, **kwargs)
+% mpl_special.embed_labels(fig, fig.axes)
+% print("created figure", f"fullspace_n{pars.bpar.cnf_template.n}_{pars.bpar.algorithm['alg']}_demo")
+
+% fixed=axis.flat[0].get_images()[0].get_array()
+% sat=axis.flat[4].get_images()[0].get_array()
+% correct=fixed * sat
+% fig, axs = plt.subplots(1,2)
+% axs[0].imshow(fixed, cmap="plasma_r", origin="lower", extent=pars.rkgrid.extent())
+% img = axs[1].imshow(correct, cmap="plasma_r", origin="lower", extent=pars.rkgrid.extent())
+% cbarkwargs["label"] = None
+% axs[1].set_yticks([])
+% axs[1].figure.colorbar(img, ax=axs[1], **cbarkwargs)
+% for i, text in zip([0,1], ["fixed spins", "correct fixes"]):
+%     axs[i].text(0.97, 0.98, text, transform=axs[i].transAxes, ha="right", va="top")
+%     axs[i].set(xlabel="$r_1$")
+% axs[0].set(ylabel="$r_2$")
+% mpl_special.embed_labels(fig, fig.axes)
+% save("sp_n200_alpha5_response_correct_fixes")
+
+\end{document}
