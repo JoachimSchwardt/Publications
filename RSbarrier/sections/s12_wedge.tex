@@ -1,0 +1,221 @@
+%==================================================================================================
+\section{The critical wedge}\label{sec:wedge}
+%==================================================================================================
+
+\subsection{What the wedge is}
+Run posterior BP \eqref{eq:BPclause} (with $\varphi_k=c_k$, i.e.\ with the true CTD) on a planted instance from small random
+initial fields. Two things can happen.
+\begin{itemize}
+\item The fields grow, BP flows to the planted fixed point (overlap $\approx0.93$--$0.96$ at $\alpha=4.27$), and decimation then
+produces a solution in the planted cluster. Each sweep costs $O(N)$, so the whole procedure is linear in $N$ times the number of
+sweeps.
+\item BP converges to a fixed point of small overlap, the \emph{liquid} fixed point, and stays there. A planted fixed point of
+much higher free entropy exists, but BP does not find it.
+\end{itemize}
+Which case occurs is decided by the existence of the liquid fixed point: if it exists, small initial fields are attracted to
+it; if not, nothing stops the flow. We call the region of the CTDS in which the posterior has a liquid fixed point the
+\emph{critical wedge}. On the zero-field line its apex is the KS point \eqref{eq:KSpoint}: for $r_3<r_3^\ast$ the zero-field
+fixed point is linearly unstable ($\kpost>1$) and BP escapes, for $r_3>r_3^\ast$ it is stable. Off the line the liquid is pushed
+towards $x^\ast$ by the linear term $g=3\alpha c_1^2$, and for large enough $\abs{c_1}$ it ceases to exist. The wedge is
+bounded by the spinodal of the liquid.
+
+In the language of \cref{sec:barrier}: inside the wedge the posterior potential $V$ has a liquid maximum and a saddle, with
+barrier \eqref{eq:Deltag}; at the boundary they merge; outside $V$ is monotone near $q=0$. This is why the wedge is a Landau
+question.
+
+\subsection{Leading order: a generalised Kesten--Stigum condition}
+Use the degree-four potential \eqref{eq:degree4} with the posterior coefficients \eqref{eq:annpost} to leading order,
+\begin{equation}
+ g=3\alpha c_1^2,\qquad A\simeq1-\kpost,\qquad B\simeq\alpha c_3^2 .
+\end{equation}
+The spinodal condition $A^2=12Bg$ of \eqref{eq:Deltag} reads $(1-\kpost)^2=36\alpha^2c_1^2c_3^2$, i.e.\ $1-\kpost=6\alpha\abs{c_1}c_3$.
+With $\kpost=6\alpha c_2^2$:
+\begin{equation}
+ \boxed{\;\text{liquid (BP fails)}\quad\Longleftrightarrow\quad 6\alpha\bigl(c_2^2+\abs{c_1}\,c_3\bigr)<1 .\;} \label{eq:wedgeLO}
+\end{equation}
+This is a generalised Kesten--Stigum condition: on the zero-field line it is $\kpost<1$, and off the line the parity channel
+($c_3$) and the single-variable channel ($c_1$) combine into an additional growth rate $6\alpha\abs{c_1}c_3$. The interpretation is
+the same as for KS: a perturbation of the overlap is amplified by the pair channel at rate $\kpost$ per generation, and, in the
+presence of a field $c_1$, by the parity channel, which converts the field into an extra linear push.
+
+\paragraph{Explicit half-width.} With $c_1=\frac23\delta$ and $c_3=4r_3-2\delta$, \eqref{eq:wedgeLO} becomes
+$1-\kpost(r_3)=4\alpha\abs\delta(4r_3-2\delta)$. Neglecting the $\delta$-dependence of $c_3$ gives the symmetric estimate
+\begin{equation}
+ \delta_w(r_3)\simeq\frac{1-\kpost(r_3)}{4\alpha c_3},\qquad c_3=4r_3 . \label{eq:deltaw}
+\end{equation}
+Keeping it makes the wedge asymmetric: for $\delta>0$ the parity channel is weaker ($c_3$ smaller) and the boundary lies further
+out; for $\delta<0$ it lies closer to the zero-field line. At $r_3=0.2$: \eqref{eq:deltaw} gives $\delta_w=0.065$, while the solution
+with $c_3(\delta)$ gives $+0.081$ and $-0.057$.
+
+\paragraph{Corrections at degree four.} The terms of total degree four in \eqref{eq:degree4}, $A_2c_1^2q^2$ and $B_1c_1q^3$, shift the
+boundary at relative order $c_1$. The full annealed potential (all orders in $q$ and $c_1$, \cref{sec:annealed}) gives boundaries
+within a few percent of \eqref{eq:wedgeLO} away from the apex (\cref{tab:wedge}): at $r_3=0.2$, $+0.085$ and $-0.058$.
+
+\subsection{Inside: the barrier}
+Inside the wedge the posterior barrier is, to the same order,
+\begin{equation}
+ \Delta_{\mathrm{post}}(r_3,\delta)\simeq\frac{\bigl[(1-\kpost)^2-36\alpha^2c_1^2c_3^2\bigr]^{3/2}}{54\,\alpha^2c_3^4} ,
+\end{equation}
+which equals $(1-\kpost)^3/54\alpha^2c_3^4$ on the zero-field line ($1.73\times10^{-3}$ at point A) and vanishes like
+$\varepsilon^{3/2}$ at the boundary. Two remarks put this number in context.
+\begin{itemize}
+\item The minimum RS barrier over class-1 \emph{liquids} at point A is $0.0051$, three times larger. If the posterior were a liquid
+it would beat every class-1 liquid by that factor. So at point A the posterior is not a liquid: its small-overlap state is
+clustered, as expected for the Bayes posterior in a hard phase (where reconstruction is possible). Its barrier is therefore not a
+bound for local Monte Carlo; it is the barrier that BP-like global iterations face.
+\item The wedge is a statement about posterior BP, a global algorithm. Inside it, BP needs a good initialisation; the class-1 and
+class-2 barriers then quantify the cost for local algorithms.
+\end{itemize}
+
+\subsection{Outside: the number of sweeps}\label{sec:sweeps}
+Outside the wedge but near its boundary, BP spends most of its time near the ghost of the vanished liquid. In a scalar
+description of the flow (justified near the apex in \cref{sec:apex}), the mean cavity field obeys
+\begin{equation}
+ \mu_{t+1}=g+\kpost\mu_t+\beta\mu_t^2 \label{eq:scalarflow}
+\end{equation}
+per sweep, with $\beta>0$ the effective cubic coupling. Its fixed points are the roots of $\beta\mu^2-(1-\kpost)\mu+g=0$; they
+exist iff $(1-\kpost)^2\ge4\beta g$. Outside, write
+\begin{equation}
+ \mu_{t+1}-\mu_t=\beta(\mu_t-\mu^\ast)^2+\varepsilon_F,\qquad \mu^\ast=\frac{1-\kpost}{2\beta},\qquad \varepsilon_F=g-\frac{(1-\kpost)^2}{4\beta}>0 .
+\end{equation}
+The passage through the bottleneck takes, in the continuum approximation $\dot\mu=\beta(\mu-\mu^\ast)^2+\varepsilon_F$,
+\begin{equation}
+ \boxed{\;t_{\mathrm{sweeps}}\simeq\int_{-\infty}^\infty\frac{\dd x}{\beta x^2+\varepsilon_F}=\frac\pi{\sqrt{\beta\,\varepsilon_F}}\;} \label{eq:sweeps}
+\end{equation}
+sweeps, which diverges like $\varepsilon_F^{-1/2}$ at the boundary. On the zero-field line below the KS point ($\kpost>1$, $g=0$) the
+bottleneck is instead the linear growth from the initial fields $\sigma_0$: $\mu_t\sim\sigma_0\kpost^t$, so
+$t_{\mathrm{sweeps}}\simeq\ln(1/\sigma_0)/\ln\kpost\approx\ln(1/\sigma_0)/(\kpost-1)$. (Damping by a factor $\frac12$ doubles these numbers.) The
+earlier planted-BP experiments failed exactly for this reason when BP was stopped by a convergence test before the growth became
+visible: the message change per sweep was below any reasonable tolerance.
+
+\begin{summarybox}[Algorithmic picture]
+Outside the wedge posterior BP runs in time $O(N\,t_{\mathrm{sweeps}})$ with $t_{\mathrm{sweeps}}$ from \eqref{eq:sweeps}, finite for every fixed
+CTD and diverging towards the boundary. Inside the wedge BP from a random start stays in the liquid; local algorithms face the
+barriers of \cref{sec:barrier,sec:critline,sec:cs}.
+\end{summarybox}
+
+\subsection{Near the apex: the soft spin-glass mode}\label{sec:apex}
+\paragraph{Why the Taylor series fails.} By \cref{prop:dpost} the quartic coefficient of the posterior diverges like
+$-(1+c_2)^2/4(1-\kpost)$ at the KS point. Near the apex the relevant overlaps are of order $q\sim1-\kpost$ (the saddle is at
+$q\approx(1-\kpost)/3B$), and $c_1\sim1-\kpost$ at the boundary. Then
+\begin{equation}
+ gq\sim Aq^2\sim Bq^3\sim(1-\kpost)^3,\qquad\text{but also}\qquad Dq^4\sim\frac{(1-\kpost)^4}{1-\kpost}=(1-\kpost)^3 ,
+\end{equation}
+and the higher coefficients diverge with higher powers of $1/(1-\kpost)$ in such a way that every order of the $q$-expansion
+contributes at the same order. The physical reason is the soft mode: for the posterior $\lSG=\kpost$, so at the apex the spin-glass
+susceptibility diverges together with the overlap susceptibility, and the SG bridges of \cref{sec:chi4sectors} (squared
+correlations across a link, summed over its length) generate the $1/(1-\kpost)$ factors. The truncated Landau theory
+\eqref{eq:wedgeLO} gets the scaling right but the coefficient wrong. The cure is to resum, which density evolution does
+automatically.
+
+\paragraph{Density evolution near the apex.} Near the apex all cavity fields are small, and the planted posterior obeys the
+Nishimori symmetry $P(-h)=e^{-2h}P(h)$ of the field distribution. Let $\mu$, $v$, $\kappa_3,\kappa_4$ be the mean, variance and higher
+cumulants of a cavity field. For a Gaussian, Nishimori symmetry forces $v=\mu$; at the order needed here, $v=\mu+\kappa_3/3$. Expand the
+posterior message (with $c_1\ne0$, $\tanh u=(c_1+c_2(t_j+t_k)+c_3t_jt_k)/(1+c_1(t_j+t_k)+c_2t_jt_k)$; at $c_1=0$, \eqref{eq:uexp}) and
+average \eqref{eq:DE} over the planted signs, keeping terms to order $\mu^2$ (and $c_1^2$, which is of the same order at the boundary):
+\begin{itemize}
+\item constant term: each clause sends $u_0=\artanh c_1$ with sign mean $c_1$, giving $g=3\alpha c_1\artanh c_1$;
+\item linear term: $\kpost\mu$ (the linear coefficient is $(c_2-c_1^2)/(1-c_1^2)=c_2+O(c_1^2)$);
+\item quadratic term $c_3y_jy_k$: $3\alpha c_3^2\mu^2$;
+\item cubic terms $\frac{c_2^3-c_2}3y^3$ and $(c_2^3-c_2^2)y_j^2y_k$: with $\E h^3=\kappa_3+3\mu v+\mu^3$ and $\E h^2\,\E h=(v+\mu^2)\mu$,
+they contribute $2\alpha c_2^2(c_2^2-1)(\kappa_3+3\mu^2)+6\alpha c_2^3(c_2-1)\mu^2$ at order $\mu^2$.
+\end{itemize}
+The third cumulant is fixed by its own compound-Poisson recursion at leading order,
+$\kappa_3=3\alpha c_2^4(2\kappa_3+12\mu^2)$, i.e.
+\begin{equation}
+ \kappa_3=\frac{6\kpost c_2^2\mu^2}{1-\kpost c_2^2}\quad(=\kappa_4\text{ at this order}).
+\end{equation}
+Collecting, the mean obeys \eqref{eq:scalarflow} with $g=3\alpha c_1\artanh c_1$ and
+\begin{equation}
+ \boxed{\;\beta=3\alpha\,\btil(\kpost),\qquad
+ \btil(\kappa)=c_3^2+2c_2^3(c_2-1)+2c_2^2(c_2^2-1)+\frac{4\kappa c_2^4(c_2^2-1)}{1-\kappa c_2^2}.\;} \label{eq:btilde}
+\end{equation}
+At $\kpost=1$ this simplifies to $\btil=c_3^2-2c_2^2(1+c_2)$, i.e.\ $\beta=3\alpha c_3^2-(1+c_2)$. The liquid exists iff
+\begin{equation}
+ \boxed{\;(1-\kpost)^2\ \ge\ 4\beta g=36\alpha^2\,\btil(\kpost)\;c_1\artanh c_1 .\;} \label{eq:wedgeDE}
+\end{equation}
+Compared with \eqref{eq:wedgeLO}, $c_3^2$ is replaced by the renormalised $\btil<c_3^2$: the soft mode \emph{weakens} the effective
+cubic coupling, so the liquid survives to larger $\abs{c_1}$ and the wedge is wider near the apex. \emph{Checks}
+(\texttt{Code/checks/de\_beta.py}): symbolic expansion of the message gives the coefficients used above; and the variance equation
+$v'=3\alpha\E u^2$, expanded to the same order, is consistent with $v=\mu+\kappa_3/3$ only if its $\mu^2$ coefficient at $\kpost=1$ equals
+$\beta$, which it does.
+
+\paragraph{Validation by population dynamics.} At $r_3=0.11$ ($\kpost=0.893$) plain population dynamics of the posterior
+(\texttt{Code/checks/pd\_wedge.py}: $P=10^5$, up to $800$ sweeps from small fields) was run at several $\delta>0$:
+\begin{center}\small
+\begin{tabular}{lp{5.6cm}p{6cm}}\toprule
+$\delta$ & population dynamics & prediction of \eqref{eq:scalarflow}--\eqref{eq:wedgeDE}\\\midrule
+$0.0130$ & liquid, $q\approx0.0105$ & liquid, $q=0.01045$\\
+$0.0175$ & liquid, $q\approx0.023$--$0.025$ & liquid, $q=0.0231$ (FP cubic and annealed: no liquid)\\
+$0.0192$ & metastable for $\approx550$ sweeps, then escape to $q\approx0.94$ & boundary at $0.0193$--$0.0195$\\
+$0.0202$ & escape after $\approx250$ sweeps & bottleneck $\pi/\sqrt{\beta\varepsilon_F}\approx229$\\
+$0.0212$ & escape after $\approx180$--$200$ sweeps & $\approx149$ plus transient\\
+$0.0230$ & fast escape & \\\bottomrule
+\end{tabular}
+\end{center}
+The population-dynamics boundary is $\delta\approx0.018$--$0.019$. The density-evolution criterion \eqref{eq:wedgeDE} gives
+$0.0193$--$0.0195$, while the leading-order condition \eqref{eq:wedgeLO} (with $c_3(\delta)$) gives $0.0154$ and the full annealed
+potential $0.0154$. The near-apex correction is thus confirmed: the soft mode widens the wedge by about $25\%$ at this $r_3$, and the
+sweep counts follow \eqref{eq:sweeps}. These are small internal checks; a systematic scan (finite-$P$ extrapolation, several $r_3$,
+both signs of $\delta$) is part of the production runs.
+
+\subsection{The wedge}
+\begin{table}[t]\centering\small
+\begin{tabular}{ccccccc}\toprule
+ & \multicolumn{3}{c}{$\delta>0$ boundary} & \multicolumn{3}{c}{$\delta<0$ boundary}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$r_3$ & LO \eqref{eq:wedgeLO} & DE \eqref{eq:wedgeDE} & annealed & LO & DE & annealed\\\midrule
+$0.1084$ & $0.0124$ & $0.0157$ & $0.0125$ & $-0.0112$ & $-0.0130$ & $-0.0113$\\
+$0.1149$ & $0.0240$ & $0.0302$ & $0.0242$ & $-0.0198$ & $-0.0220$ & $-0.0201$\\
+$0.1214$ & $0.0347$ & $0.0432$ & $0.0352$ & $-0.0268$ & $-0.0290$ & $-0.0273$\\
+$0.1400$ & $0.0596$ & $0.0701$ & $0.0613$ & $-0.0409$ & $-0.0426$ & $-0.0420$\\
+$0.1700$ & $0.0797$ & $0.0844$ & $0.0830$ & $-0.0528$ & $-0.0536$ & $-0.0541$\\
+$0.2000$ & $0.0814$ & $0.0825$ & $0.0850$ & $-0.0568$ & $-0.0570$ & $-0.0580$\\
+$0.2300$ & $0.0746$ & $0.0746$ & $0.0775$ & $-0.0557$ & $-0.0557$ & $-0.0567$\\
+$0.2450$ & $0.0695$ & $0.0695$ & $0.0720$ & $-0.0538$ & $-0.0538$ & $-0.0546$\\\bottomrule
+\end{tabular}
+\caption{Boundaries $\delta_\pm(r_3)$ of the critical wedge at $\alpha=4.27$ from the leading-order condition (LO, with $c_3=4r_3-2\delta$), the
+near-apex density-evolution criterion (DE, uses $g=3\alpha c_1\artanh c_1$), and the spinodal of the full annealed potential. Near the
+apex DE is the correct one (validated at $r_3=0.11$); away from it the three agree to a few percent, and the residual differences are
+corrections beyond each approximation. Data: \texttt{data/wedge\_r3delta.dat}.}\label{tab:wedge}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=0.45\textwidth,xmin=0.095,xmax=0.25,ymin=-0.07,ymax=0.095,
+ xlabel={$r_3$},ylabel={$\delta$},legend pos=outer north east,legend style={font=\footnotesize},tick label style={font=\footnotesize},
+ yticklabel style={/pgf/number format/fixed}]
+ \addplot[blue!70!black,thick] table[x=r3,y=cubic_p]{data/wedge_r3delta.dat}; \addlegendentry{LO \eqref{eq:wedgeLO}}
+ \addplot[red!70!black,thick] table[x=r3,y=de_p]{data/wedge_r3delta.dat}; \addlegendentry{DE \eqref{eq:wedgeDE}}
+ \addplot[black,dashed] table[x=r3,y=ann_p]{data/wedge_r3delta.dat}; \addlegendentry{annealed}
+ \addplot[blue!70!black,thick,forget plot] table[x=r3,y=cubic_m]{data/wedge_r3delta.dat};
+ \addplot[red!70!black,thick,forget plot] table[x=r3,y=de_m]{data/wedge_r3delta.dat};
+ \addplot[black,dashed,forget plot] table[x=r3,y=ann_m]{data/wedge_r3delta.dat};
+ \addplot[gray,thin,forget plot] coordinates {(0.095,0) (0.25,0)};
+ \addplot[only marks,mark=square*,mark size=1.6pt] coordinates {(0.1018,0)};
+ \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0.2,0)};
+ \node[font=\footnotesize,anchor=south] at (axis cs:0.2,0.002) {A};
+ \node[font=\footnotesize,anchor=north] at (axis cs:0.1018,-0.003) {KS};
+ \addplot[only marks,mark=x,mark size=2.5pt,thick] coordinates {(0.11,0.0185)};
+ \node[font=\scriptsize,anchor=west] at (axis cs:0.111,0.0185) {PD};
+ \node[font=\small] at (axis cs:0.19,0.02) {liquid: BP fails};
+ \node[font=\small] at (axis cs:0.125,0.085) {BP succeeds};
+ \node[font=\small] at (axis cs:0.15,-0.06) {BP succeeds};
+\end{axis}
+\end{tikzpicture}
+\caption{The critical wedge in the coordinates $(r_3,\delta)$ at $\alpha=4.27$. Inside, the posterior has a liquid fixed point and BP from
+a random start fails; outside, BP converges to the planted state in $O(N)$ time with the sweep count \eqref{eq:sweeps}. The cross marks
+the boundary found by population dynamics at $r_3=0.11$.}\label{fig:wedge}
+\end{figure}
+
+\paragraph{Summary.} The critical wedge is the region \eqref{eq:wedgeDE}; to leading order \eqref{eq:wedgeLO}. Its apex is the KS point,
+its half-width grows linearly in $r_3-r_3^\ast$ near the apex (since $1-\kpost\propto r_3-r_3^\ast$), reaches about $0.08$ ($\delta>0$) and
+$0.057$ ($\delta<0$) around $r_3\approx0.2$, and shrinks slowly towards $r_3=\frac14$, where the pair channel vanishes. Beyond
+$r_3=\frac14$ ($c_2>0$, possible only for $\delta>2r_3-\frac12$) we have not analysed the wedge.
+
+\begin{statusbox}[Open points for the wedge]
+(i) The DE criterion is derived at small fields; away from the apex all three criteria are approximations, and the residual
+differences (up to $4\%$ at $r_3=0.2$) should be settled by population dynamics. (ii) Finite-$N$ effects: near the boundary the bottleneck
+\eqref{eq:sweeps} competes with finite-size fluctuations of the instance; the threshold for a given $N$ is shifted. (iii) The wedge is a
+property of \emph{posterior} BP; whether other polynomial algorithms (e.g.\ BP on a modified measure, or with loop corrections) can
+enter it is a separate question.
+\end{statusbox}

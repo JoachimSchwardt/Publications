@@ -1,0 +1,129 @@
+%==================================================================================================
+\section{The planted ensemble as a reweighted null ensemble}\label{sec:com}
+%==================================================================================================
+
+\subsection{Change of measure}
+If two ensembles have probabilities $P_{\mathrm{pl}}(F)$ and $P_0(F)>0$, then for every function $X$ of the instance
+\begin{equation}
+ \Epl[X]=\sum_FP_{\mathrm{pl}}(F)\,X(F)=\sum_FP_0(F)\,\frac{P_{\mathrm{pl}}(F)}{P_0(F)}\,X(F)=\Enu[\Lambda X],\qquad
+ \Lambda=\frac{P_{\mathrm{pl}}}{P_0} .
+\end{equation}
+$\Lambda$ is the \emph{likelihood ratio} (in importance sampling: the weight that turns null samples into planted ones),
+and $\Enu\Lambda=1$. The graph law is the same in both ensembles and cancels, so $\Lambda$ only involves the signs.
+
+\paragraph{Locality.} The quantities we need are thermal correlation functions of a few variables. In a liquid
+(\cref{sec:liquid}) correlations decay with distance, so such a quantity is determined, to any given accuracy, by the
+instance within a finite radius $R$ of the variables involved. Let $B$ be the set of clauses within that radius. Given the
+graph, the types of the clauses in $B$ are drawn without replacement from the fixed counts $Mr_t$; for $\abs B\ll M$ this
+is the same as drawing them independently with probabilities $r_t$, up to corrections $O(\abs B/M)$. So on $B$ the sign
+triples are independent with law $P$ in the planted ensemble and with law $\frac18$ in the null ensemble:
+\begin{equation}
+ \Lambda=\prod_{b\in B}L(s_b),\qquad L(s)=8P(s)=1+c_1e_1(s)+c_2e_2(s)+c_3e_3(s) . \label{eq:LR}
+\end{equation}
+$L$ is the likelihood ratio of a single clause. We apply \eqref{eq:LR} to the truncated quantity and then let
+$R\to\infty$. Multiplying out,
+\begin{equation}
+ \Epl[X]=\Enu[X]+\sum_{b\in B}\Enu\bigl[X\,(L(s_b)-1)\bigr]+\sum_{b<b'}\Enu\bigl[X\,(L(s_b)-1)(L(s_{b'})-1)\bigr]+\dots :
+\end{equation}
+the planted average is the null average plus the correlations of $X$ with the signal $c_1e_1+c_2e_2+c_3e_3$ of one clause,
+of two clauses, and so on. This is the precise sense of \enquote{planted $=$ null $+$ signal}. The $c_k$ are not small
+($c_3=0.8$ at point A), so this is not a perturbative expansion. It is useful because the gauge symmetry kills almost all
+of its terms.
+
+\subsection{Walsh expansion of the likelihood ratio}
+Since $e_k=\sum_{\abs e=k}s^e$, each factor of \eqref{eq:LR} is
+\begin{equation}
+ L(s_b)=\sum_{e\subseteq\partial b}c_{\abs e}\,s_b^e ,
+\end{equation}
+a sum over the eight subsets $e$ of the clause's variables. Multiplying out the product over $b\in B$:
+\begin{equation}
+ \boxed{\;\Lambda=\sum_Ec_E\,s^E,\qquad E=(e_b)_{b\in B},\quad e_b\subseteq\partial b,\qquad
+ c_E=\prod_{b\in B}c_{\abs{e_b}},\qquad s^E=\prod_{b\in B}s_b^{e_b} .\;} \label{eq:fourier}
+\end{equation}
+
+\begin{definition}[choice, odd set]
+A \emph{choice} $E$ picks, in every clause $b\in B$, a subset $e_b\subseteq\partial b$ of its variables (possibly empty).
+Its \emph{odd set} is
+\[
+ \partial E=\mathop{\symdiff}_{b\in B}e_b ,
+\]
+the set of variables that are picked by an odd number of the $e_b$.
+\end{definition}
+Two facts about the monomials $s^E$ are used throughout.
+\begin{itemize}
+\item \emph{Orthonormality under the null law:} $\Enu[s^Es^{E'}]=\delta_{EE'}$. Each sign occurs in $s^Es^{E'}$ either
+squared ($=1$) or once; a single uniform independent sign averages to zero, so the product averages to $1$ iff the two
+choices coincide.
+\item \emph{Charge:} $\charge s^E=\partial E$, by \eqref{eq:chargeproduct}.
+\end{itemize}
+
+\subsection{Projection on a charge sector}
+Group the terms of \eqref{eq:fourier} by their odd set,
+\begin{equation}
+ \Lambda=\sum_A\Lambda_A,\qquad \Lambda_A=\sum_{E:\,\partial E=A}c_E\,s^E .
+\end{equation}
+For $X$ of charge $A$, the product $Xs^E$ has charge $A\symdiff\partial E$, which is empty iff $\partial E=A$. By
+\cref{lem:neutral} only those terms survive.
+
+\begin{proposition}[projection formula]\label{prop:projection}
+For every $X$ with a charge,
+\begin{equation}
+ \boxed{\;\Epl[X]=\Enu\bigl[X\,\Lambda_{\charge X}\bigr],\qquad
+ \omega_A:=\Enu\bigl[\Lambda_A^2\bigr]=\sum_{E:\,\partial E=A}c_E^2 .\;} \label{eq:projection}
+\end{equation}
+\end{proposition}
+The norm $\omega_A$ follows from orthonormality. Geometrically: with the inner product $(X,Y)=\Enu[XY]$ on functions of
+the instance, the planted average of $X$ is the inner product of $X$ with the component of the likelihood ratio in $X$'s
+charge sector. The weight $\omega_A$ depends only on the channel (the $c_k$) and on the graph, not on the measure. This
+separation into a \emph{signal side} ($\Lambda_A$) and a \emph{measure side} ($X$ on null instances) is the backbone of
+the class-2 theory.
+
+\subsection{First examples}
+\begin{example}[one clause]
+Let $X=J_b=s_b^1s_b^2s_b^3$, charge $\partial b$. The only choice with odd set $\partial b$ that uses clause $b$ alone is
+$e_b=\partial b$, with coefficient $c_3$. So $\Epl J_b=c_3\,\Enu[J_b^2]=c_3$, as it must be by definition of $c_3$.
+Similarly $\Epl s_b^i=c_1$ and $\Epl\sigma_b^{ij}=c_2$.
+\end{example}
+
+\begin{example}[two clauses sharing a variable]\label{ex:twoclauses}
+Let clauses $a=\{i,j,l\}$ and $b=\{j,k,n\}$ share the variable $j$, on a tree, and let $X=\cavg{x_ix_k}$ with charge
+$\{i,k\}$. The choices with $e_a\symdiff e_b=\{i,k\}$ are:
+\begin{itemize}
+\item $(e_a,e_b)=(\{i,j\},\{j,k\})$: $j$ is picked twice and cancels; coefficient $c_2^2$, monomial
+$\sigma_a^{ij}\sigma_b^{jk}$;
+\item $(e_a,e_b)=(\{i\},\{k\})$: two singletons; coefficient $c_1^2$, monomial $s_a^is_b^k$.
+\end{itemize}
+Any choice containing $l$ or $n$ would leave that variable uncancelled; $(\{i,j\},\{k\})$ leaves $j$; $(\{i,j,l\},\dots)$
+leaves $l$. Hence
+\[
+ \Epl\cavg{x_ix_k}=c_2^2\,\Enu\bigl[\sigma_a^{ij}\sigma_b^{jk}\cavg{x_ix_k}\bigr]+c_1^2\,\Enu\bigl[s_a^is_b^k\cavg{x_ix_k}\bigr].
+\]
+On the zero-field line only the first term remains: a \emph{path} of two pair terms from $i$ to $k$. Off the line, a
+second term appears in which each end of the correlation is \enquote{capped} by its own single-variable signal.
+\end{example}
+
+\begin{example}[a neutral quantity with a nontrivial choice]\label{ex:neutralloop}
+Consider clauses $\{1,2,4\}$, $\{2,3,5\}$, $\{3,4,6\}$, which form a short loop through the variables $2,3,4$. The choice
+$E=(\{2\},\{2,3\},\{3\})$ has $\partial E=\emptyset$ and coefficient $c_1^2c_2$. It vanishes on the zero-field line. The
+choice $E=(\{2,4\},\{2,3\},\{3,4\})$ also has $\partial E=\emptyset$ and coefficient $c_2^3$: three pair terms around the
+loop. On a tree no such closed structure exists, and on the zero-field line only the empty choice contributes to the
+neutral sector. Short loops are rare ($O(1/N)$ per variable for fixed length), so their total effect on the
+quantities below is a factor $1+O(\kpost^\ell/2\ell)$ summed over loop lengths $\ell$, i.e.\ about one percent at point A;
+we neglect loops throughout. (Loops can be exploited by global algorithms; this is a different story, see
+\cref{sec:summary}.)
+\end{example}
+
+\begin{example}[a single variable]
+Let $X=m_i$, charge $\{i\}$. A choice with odd set $\{i\}$ needs an odd number of picks of $i$ and an even number of
+every other variable. On the zero-field line every nonempty $e_b$ has two or three elements, and we will show in
+\cref{sec:catalog} that every connected piece of such a choice has at least two odd vertices on a tree. Hence
+$\Lambda_{\{i\}}=0$ and $\Epl m_i=0$: \emph{on the zero-field line every polarity-blind liquid has zero mean overlap with
+the planted solution.} Off the line, the singleton $e_b=\{i\}$ in any clause $b\ni i$ contributes $c_1$, and a chain of
+pair terms ending in a singleton contributes $c_1c_2^L$ (a \enquote{field line}, \cref{sec:shapes}).
+\end{example}
+
+\begin{statusbox}[Assumptions behind the projection formula]
+(i) Liquidity, so that correlation functions are local and \eqref{eq:LR} applies to them; (ii) a locally tree-like
+graph, so that loops can be neglected; (iii) independence of the sign triples on finite sets of clauses, which is exact
+up to $O(\abs B/M)$. Nothing about $f$ beyond polarity blindness is used.
+\end{statusbox}

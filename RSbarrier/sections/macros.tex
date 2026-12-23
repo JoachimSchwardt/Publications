@@ -1,0 +1,81 @@
+% ---------------------------------------------------------------------------------------------
+% macros.tex -- notation shared by all sections
+% ---------------------------------------------------------------------------------------------
+\let\subsectionautorefname\sectionautorefname
+\let\subsubsectionautorefname\sectionautorefname
+
+% delimiters
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\kla{(}{)}
+\DeclarePairedDelimiter\klb{[}{]}
+\DeclarePairedDelimiter\klc{\{}{\}}
+
+% ensembles and averages
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Epl}{\E_{\mathrm{pl}}}
+\newcommand{\Enu}{\E_{0}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\cavg}[1]{\langle #1\rangle_{\mathrm c}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\charge}{ch}
+\newcommand{\symdiff}{\mathbin{\triangle}}
+
+% physics quantities
+\newcommand{\qp}{q_{\mathrm{para}}}
+\newcommand{\qs}{q_{\mathrm s}}
+\newcommand{\qsp}{q_{\mathrm{sp}}}
+\newcommand{\keff}{\kappa_{\mathrm{eff}}}
+\newcommand{\kpost}{\kappa_{\mathrm{post}}}
+\newcommand{\lSG}{\lambda_{\mathrm{SG}}}
+\newcommand{\chiSG}{\chi_{\mathrm{SG}}}
+\newcommand{\td}{t_{\mathrm d}}
+\newcommand{\Sb}[1]{\overline{S_{#1}}}
+\newcommand{\rr}{\bm r}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\btil}{\tilde b}
+\newcommand{\tsat}{\textsc{Tsat}}
+\newcommand{\walksat}{\textsc{WalkSAT}}
+\newcommand{\Dann}{\Delta_{\mathrm{ann}}}
+
+% theorem-like environments
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{example}[proposition]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{example}{Example}{Examples}
+\crefname{remark}{Remark}{Remarks}
+\crefname{definition}{Definition}{Definitions}
+
+% boxes
+\newtcolorbox{summarybox}[1][]{colback=blue!3!white,colframe=blue!40!black,boxrule=0.5pt,arc=2pt,
+  left=4pt,right=4pt,top=3pt,bottom=3pt,fonttitle=\bfseries,title=#1}
+\newtcolorbox{statusbox}[1][]{colback=orange!4!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=4pt,right=4pt,top=3pt,bottom=3pt,fonttitle=\bfseries,title=#1}
+
+% ---------------------------------------------------------------------------------------------
+% TikZ styles for signal shapes
+%   charge (external point)    : filled black dot
+%   internal variable          : open circle
+%   signal vertex c_k          : small square with the label k (k legs)
+%   signal line (chain of c_2) : thick line, optional length label
+%   measure-only segment       : dashed line
+% ---------------------------------------------------------------------------------------------
+\tikzset{
+  chg/.style={circle,fill=black,draw=black,inner sep=0pt,minimum size=5.5pt},
+  var/.style={circle,fill=white,draw=black,inner sep=0pt,minimum size=5.5pt},
+  sv/.style={rectangle,draw=black,fill=black!12,inner sep=0pt,minimum size=9pt,font=\scriptsize},
+  sline/.style={line width=1.4pt},
+  mline/.style={dashed,line width=0.8pt},
+  lbl/.style={font=\scriptsize,inner sep=1pt},
+  every picture/.append style={baseline=(current bounding box.center)}
+}

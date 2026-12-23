@@ -1,0 +1,269 @@
+%==================================================================================================
+\section{The Landau expansion}\label{sec:landau}
+%==================================================================================================
+\Cref{eq:Vpp} expresses the curvature of $V$ at any overlap $q$ through the overlap susceptibility of the tilted measure
+at the conjugate field $h(q)$. Differentiating it repeatedly gives every Taylor coefficient of $V$, at every point, as a
+rational function of the derivatives of $\Phi$. This section carries this out to sixth order, interprets the result,
+and applies it at two expansion points: the typical overlap $\qp$ (where the field vanishes) and $q=0$ (natural off the
+zero-field line, where $\qp\ne0$ and the potential has a linear term).
+
+\subsection{Repeated differentiation}
+Write $\Phi_n=\Phi^{(n)}(h)$ for the derivatives at the field $h=h(q)$ conjugate to $q$, so $\Phi_n=\chi_n(h(q))$. The
+chain rule with $\dd h/\dd q=1/\Phi_2$ (\cref{eq:Vpp}) reads
+\begin{equation}
+ \frac{\dd}{\dd q}=\frac1{\Phi_2}\,\frac{\dd}{\dd h},\qquad \frac{\dd\Phi_n}{\dd q}=\frac{\Phi_{n+1}}{\Phi_2} .
+\end{equation}
+\paragraph{Third derivative.} Starting from $V''=-\Phi_2^{-1}$,
+\begin{equation}
+ V'''=\frac1{\Phi_2}\frac{\dd}{\dd h}\bigl(-\Phi_2^{-1}\bigr)=\frac1{\Phi_2}\cdot\frac{\Phi_3}{\Phi_2^2}=\frac{\Phi_3}{\Phi_2^3}.
+\end{equation}
+\paragraph{Fourth derivative.}
+\begin{equation}
+ V''''=\frac1{\Phi_2}\frac{\dd}{\dd h}\Bigl(\Phi_3\Phi_2^{-3}\Bigr)=\frac1{\Phi_2}\Bigl(\frac{\Phi_4}{\Phi_2^3}-\frac{3\Phi_3^2}{\Phi_2^4}\Bigr)
+ =\frac{\Phi_2\Phi_4-3\Phi_3^2}{\Phi_2^5}.
+\end{equation}
+\paragraph{Fifth derivative.} Differentiate numerator and denominator of $V''''$:
+$\frac{\dd}{\dd h}(\Phi_2\Phi_4-3\Phi_3^2)=\Phi_3\Phi_4+\Phi_2\Phi_5-6\Phi_3\Phi_4=\Phi_2\Phi_5-5\Phi_3\Phi_4$ and
+$\frac{\dd}{\dd h}\Phi_2^{-5}=-5\Phi_3\Phi_2^{-6}$, so
+\begin{equation}
+ V^{(5)}=\frac1{\Phi_2}\Bigl[\frac{\Phi_2\Phi_5-5\Phi_3\Phi_4}{\Phi_2^5}-\frac{5\Phi_3(\Phi_2\Phi_4-3\Phi_3^2)}{\Phi_2^6}\Bigr]
+ =\frac{\Phi_2^2\Phi_5-10\Phi_2\Phi_3\Phi_4+15\Phi_3^3}{\Phi_2^7}.
+\end{equation}
+\paragraph{Sixth derivative.} The same step once more gives
+\begin{equation}
+ V^{(6)}=\frac{\Phi_2^3\Phi_6-15\Phi_2^2\Phi_3\Phi_5-10\Phi_2^2\Phi_4^2+105\Phi_2\Phi_3^2\Phi_4-105\Phi_3^4}{\Phi_2^9}.
+\end{equation}
+
+\begin{proposition}[Landau coefficients]\label{prop:landau}
+At every overlap $q$ in the domain of the liquid branch, with $\Phi_n=\chi_n(h(q))$ and $h(q)=-V'(q)$,
+\begin{align}
+ V''&=-\frac1{\Phi_2},\qquad V'''=\frac{\Phi_3}{\Phi_2^3},\qquad V''''=\frac{\Phi_2\Phi_4-3\Phi_3^2}{\Phi_2^5},\notag\\
+ V^{(5)}&=\frac{\Phi_2^2\Phi_5-10\Phi_2\Phi_3\Phi_4+15\Phi_3^3}{\Phi_2^7},\label{eq:Vn}\\
+ V^{(6)}&=\frac{\Phi_2^3\Phi_6-15\Phi_2^2\Phi_3\Phi_5-10\Phi_2^2\Phi_4^2+105\Phi_2\Phi_3^2\Phi_4-105\Phi_3^4}{\Phi_2^9}.\notag
+\end{align}
+\end{proposition}
+The coefficients $1;\,1;\,1,3;\,1,10,15;\,1,15,10,105,105$ are those of the Lagrange inversion of a power series
+(\cref{app:lagrange}); they count trees, as explained in \cref{sec:1PI}. \emph{Check} (script \texttt{lagrange.py}
+in \texttt{Code/checks}): inverting $q-\qp=\Phi'(h)-\Phi'(0)$ as a power series in $q-\qp$ and integrating
+$V'=-h$ reproduces \eqref{eq:Vn} at $h=0$ term by term up to sixth order.
+
+\subsection{Expansion around the typical overlap}
+At $q=\qp$ the field vanishes and $\Phi_n=\chi_n$. With $\delta q=q-\qp$ we write
+\begin{equation}
+ V(\qp+\delta q)=-\frac a2\,\delta q^2+b\,\delta q^3+d\,\delta q^4+e_5\,\delta q^5+e_6\,\delta q^6+O(\delta q^7), \label{eq:Vexp}
+\end{equation}
+so that $a=-V''$, $b=V'''/6$, $d=V''''/24$, $e_5=V^{(5)}/120$, $e_6=V^{(6)}/720$:
+\begin{equation}
+ \boxed{\;a=\frac1{\chi_2},\qquad b=\frac{\chi_3}{6\chi_2^3},\qquad
+ d=\frac1{24}\Bigl(\frac{\chi_4}{\chi_2^4}-\frac{3\chi_3^2}{\chi_2^5}\Bigr),\;} \label{eq:quartic4}
+\end{equation}
+\begin{equation}
+ e_5=\frac{\chi_2^2\chi_5-10\chi_2\chi_3\chi_4+15\chi_3^3}{120\,\chi_2^7},\qquad
+ e_6=\frac{\chi_2^3\chi_6-15\chi_2^2\chi_3\chi_5-10\chi_2^2\chi_4^2+105\chi_2\chi_3^2\chi_4-105\chi_3^4}{720\,\chi_2^9}.
+\end{equation}
+We call $a$ the \emph{bowl} and $b$ the \emph{tilt}. In the cubic truncation the saddle is at $V'=0$, i.e.\
+$\delta\qs=a/3b$, and
+\begin{equation}
+ \boxed{\;\qs-\qp=\frac{a}{3b}=\frac{2\chi_2^2}{\chi_3},\qquad \Delta_3=-V(\qs)=\frac{a^3}{54\,b^2}=\frac23\,\frac{\chi_2^3}{\chi_3^2}\;}
+ \label{eq:master}
+\end{equation}
+(with $V(\qs)=-\frac a2\frac{a^2}{9b^2}+b\frac{a^3}{27b^3}=\frac{a^3}{b^2}(-\frac1{18}+\frac1{27})=-\frac{a^3}{54b^2}$).
+\emph{Convention:} our $b$ includes the factor $\alpha$; the class-1 notes write $V\simeq-\frac a2q^2+\alpha bq^3$ and the
+first notes $V\simeq-\frac a2q^2+\frac b6q^3+\frac d{24}q^4$.
+
+\begin{example}[no statistic]
+With the values of \cref{ex:f0}: $a=1$, $b=0$, $d=\frac1{24}(-2)=-\frac1{12}$, $e_5=0$,
+$e_6=\frac1{720}(16-10\cdot4)=-\frac1{30}$. This is the expansion of the shell entropy in \cref{ex:f0V}.
+\end{example}
+
+\begin{example}[cubic truncation at point A]
+For the Bayes posterior at point A, $\chi_2=1/(1-\kpost)=1.1285$ and $\chi_3=6\alpha c_3^2/(1-\kpost)^3=23.57$
+(\cref{sec:posterior4}). Then $a=0.886$, $b=\alpha c_3^2=2.733$, $\qs=0.108$ and $\Delta_3=1.73\times10^{-3}$, the values in
+\cref{tab:class1}.
+\end{example}
+
+\subsection{Diagrammatic interpretation}\label{sec:1PI}
+Write $\Gamma_n=V^{(n)}(\qp)$ for $n\ge3$ and $G=\chi_2=-1/\Gamma_2$. Solving \eqref{eq:Vn} for the cumulants,
+\begin{equation}
+ \chi_3=\Gamma_3G^3,\qquad \chi_4=\Gamma_4G^4+3\Gamma_3^2G^5,\qquad
+ \chi_5=\Gamma_5G^5+10\Gamma_3\Gamma_4G^6+15\Gamma_3^3G^7 .
+\end{equation}
+These are the familiar relations between connected correlation functions and one-particle-irreducible (1PI) vertices of
+a field theory, here for a single \enquote{field} $q$ at zero momentum. $\chi_n$ is the sum of all tree diagrams with $n$
+external legs, built from vertices $\Gamma_k$ joined by propagators $G$, each external leg carrying a factor $G$
+(\cref{fig:1PI}). Conversely $V^{(n)}$ is $\chi_n$ with the external legs removed (amputated) and the reducible trees
+subtracted. The numbers $3$, $10$, $15$ count the trees: three ways to split four legs into two pairs, ten ways to choose
+which two of five legs share a cubic vertex next to a quartic one, fifteen trees with three cubic vertices and five
+labelled leaves.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=0.85]
+ % chi4 = Gamma4 + 3 channels
+ \node at (-1.2,0) {$\chi_4\ =$};
+ \begin{scope}[shift={(0.4,0)}]
+  \draw[thick] (-0.6,0.6)--(0.6,-0.6) (-0.6,-0.6)--(0.6,0.6);
+  \node[sv,minimum size=12pt] at (0,0) {$\Gamma_4$};
+ \end{scope}
+ \node at (1.6,0) {$+\ 3\ \times$};
+ \begin{scope}[shift={(3.4,0)}]
+  \draw[thick] (-1.1,0.6)--(-0.5,0)--(-1.1,-0.6) (-0.5,0)--(0.5,0) (1.1,0.6)--(0.5,0)--(1.1,-0.6);
+  \node[sv,minimum size=12pt] at (-0.5,0) {$\Gamma_3$};
+  \node[sv,minimum size=12pt] at (0.5,0) {$\Gamma_3$};
+  \node[lbl,above] at (0,0.05) {$G$};
+ \end{scope}
+ \node[align=left,font=\footnotesize] at (8.2,0) {each external leg: $G=\chi_2$\\ internal line: $G$};
+\end{tikzpicture}
+\caption{Tree expansion of the fourth overlap cumulant into 1PI vertices: $\chi_4=\Gamma_4G^4+3\Gamma_3^2G^5$. The quartic
+Landau coefficient is the 1PI part, $\Gamma_4=24d$.}\label{fig:1PI}
+\end{figure}
+
+Two consequences run through the rest of the note.
+\begin{itemize}
+\item The quantities that set the barrier are amputated vertices, not raw cumulants. At third order this is why the leg
+factors $(1-\keff)^{-3}$ cancel between $\chi_3$ and $\chi_2^3$ and the tilt becomes a \emph{local} quantity
+(\cref{sec:critline}). At fourth order the reducible part $3\chi_3^2/\chi_2$ is subtracted; for the posterior we will see
+that the largest shape class of $\chi_4$ (two parity clauses joined by a chain) is \emph{exactly} reducible.
+\item A coupling of the measure acts on the barrier at order $n$ only if it changes a 1PI vertex of that order. The
+parity-star coupling changes $\Gamma_4$ and is invisible at cubic order (\cref{sec:critline}).
+\end{itemize}
+
+\subsection{Expansion around an arbitrary point; the general CTD}\label{sec:generalCTD}
+\Cref{prop:landau} holds at every $q$, not only at $\qp$. This matters off the zero-field line. There $\qp\ne0$, and near
+the boundary of the critical wedge the liquid maximum of $V$ merges with the saddle (a spinodal), so that $a=-V''(\qp)\to0$
+and the expansion around $\qp$ degenerates. A uniform description uses a fixed expansion point, and the natural one is
+$q=0$.
+
+\paragraph{Expansion at $q=0$.} Let $h_0=h(0)$ be the field that holds the overlap at zero, $\Phi'(h_0)=0$, and write
+$\bar\Phi_n=\Phi^{(n)}(h_0)$: the susceptibilities of the measure tilted to zero mean overlap. Then
+\begin{equation}
+ \boxed{\begin{gathered}V(q)=V(0)+g\,q-\frac A2\,q^2+B\,q^3+D\,q^4+O(q^5),\\
+ g=-h_0,\qquad A=\frac1{\bar\Phi_2},\qquad B=\frac{\bar\Phi_3}{6\bar\Phi_2^3},\qquad
+ D=\frac{\bar\Phi_2\bar\Phi_4-3\bar\Phi_3^2}{24\,\bar\Phi_2^5}\end{gathered}} \label{eq:VgABD}
+\end{equation}
+On the zero-field line $h_0=0$ and $(g,A,B,D)=(0,a,b,d)$. Off it, $g>0$ is the force that pulls the overlap towards
+$x^\ast$ at $q=0$; we will see that $g=O(c_1^2)$.
+
+\paragraph{From $(g,A,B,D)$ back to $(\qp,a,b,d)$.} The typical overlap solves $V'(\qp)=0$,
+\begin{equation}
+ g-A\qp+3B\qp^2+4D\qp^3=0\quad\Longrightarrow\quad \qp=\frac gA+\frac{3Bg^2}{A^3}+O(g^3), \label{eq:qpara_g}
+\end{equation}
+and re-expanding $V$ around $\qp$,
+\begin{equation}
+ a=A-6B\qp-12D\qp^2,\qquad b=B+4D\qp,\qquad d=D .
+\end{equation}
+The liquid exists as long as \eqref{eq:qpara_g} has a root with $a>0$; at the spinodal the root disappears and $a=0$
+(\cref{sec:barrier}).
+
+\paragraph{Total-degree counting.} Near the zero-field line, and in particular near the apex of the wedge, the natural
+small quantities are $q$, $c_1$ and $1-\kpost$. For the posterior-like measures considered below the coefficients scale as
+\begin{equation}
+ g=O(c_1^2),\qquad A=1-\kpost+O(c_1^2),\qquad B=B_0+O(c_1),\qquad D=D_0+O(c_1).
+\end{equation}
+Assigning degree one to both $q$ and $c_1$ and truncating $V$ at total degree four keeps
+\begin{equation}
+ V\simeq\underbrace{g_2c_1^2\,q}_{\deg3}-\frac12\Bigl(\underbrace{1-\kpost}_{\deg2}+\underbrace{A_2c_1^2}_{\deg4}\Bigr)q^2
+ +\Bigl(\underbrace{B_0}_{\deg3}+\underbrace{B_1c_1}_{\deg4}\Bigr)q^3+\underbrace{D_0\,q^4}_{\deg4}. \label{eq:degree4}
+\end{equation}
+This is the minimal consistent fourth-order theory for the whole CTDS near the zero-field line. Its coefficients for the
+annealed approximation are given below; the exact posterior values on the zero-field line are in
+\cref{sec:posterior4}. An important warning: near the apex, $D_0$ itself diverges like $1/(1-\kpost)$ for the posterior
+(\cref{sec:posterior4}), so that at the relevant scale $q\sim1-\kpost$ all orders of the $q$-expansion become comparable.
+The Taylor series then has to be resummed, which we do by density evolution in \cref{sec:apex}.
+
+\subsection{The annealed potential for every clause-weight measure and every CTD}\label{sec:annealed}
+The simplest evaluation of $V$ replaces $\Epl\ln Z_F(q)$ by $\ln\Epl Z_F(q)$. For a class-1 measure it is fully
+explicit and shows how the measure and the CTD enter.
+
+\paragraph{Walsh ratios of the measure.} Write the clause weight as a function of the literal values,
+$W(\tau)=W_{k(\tau)}$, and expand it like the sign law,
+\begin{equation}
+ W(\tau)=\frac{\hat W_0}8\Bigl[1+\varphi_1e_1(\tau)+\varphi_2e_2(\tau)+\varphi_3e_3(\tau)\Bigr],\qquad
+ \hat W_0=\sum_\tau W(\tau),\quad \varphi_k=\frac{\hat W_{\{1..k\}}}{\hat W_0}, \label{eq:Walsh}
+\end{equation}
+explicitly
+\begin{equation}
+ \hat W_0\varphi_1=-W_0-W_1+W_2+W_3,\quad \hat W_0\varphi_2=W_0-W_1-W_2+W_3,\quad \hat W_0\varphi_3=-W_0+3W_1-3W_2+W_3,
+\end{equation}
+with $\hat W_0=W_0+3W_1+3W_2+W_3$. The \emph{Walsh ratios} $\varphi_k$ are where the measure enters. For the Bayes posterior
+$W\propto P$, so $\varphi_k=c_k$.
+
+\paragraph{Derivation.} Fix an assignment $x$ with overlap $q$. A clause picks its variables uniformly, so its three
+$x_l$ are (for large $N$) independent with mean $q$ and independent of its signs. For a clause of type $t$,
+\begin{equation}
+ \E\bigl[e_k(\tau)\,\big|\,t\bigr]=\sum_{\abs S=k}\E[s^S\,|\,t]\,\E[x^S]=S_k(t)\,q^k,\qquad\text{so}\qquad
+ \E[W\,|\,t]=\frac{\hat W_0}8\Bigl[1+\sum_{k=1}^3\varphi_kS_k(t)q^k\Bigr].
+\end{equation}
+The type counts $Mr_t$ are fixed and the clauses are independent given their types, so
+$\Epl\prod_aW=\prod_t(\E[W|t])^{Mr_t}$. With $e^{NH((1+q)/2)}$ assignments in the shell,
+\begin{equation}
+ V_{\mathrm{ann}}(q)=H\Bigl(\frac{1+q}2\Bigr)-\ln2+\alpha\sum_tr_t\ln\Bigl(1+\sum_{k=1}^3\varphi_kS_k(t)\,q^k\Bigr)-V_0, \label{eq:Vann}
+\end{equation}
+with $V_0$ chosen such that $V_{\mathrm{ann}}(\qp)=0$.
+
+\paragraph{Expansion.} Write $y_t=\varphi_1S_1q+\varphi_2S_2q^2+\varphi_3S_3q^3$ and expand
+$\ln(1+y)=y-\frac12y^2+\frac13y^3-\frac14y^4$ and $H(\frac{1+q}2)-\ln2=-\frac12q^2-\frac1{12}q^4$. Collecting powers of $q$,
+the type averages that appear are moments of the sign polynomials, which \eqref{eq:ealgebra} reduces to the $c_k$:
+\begin{center}
+\begin{tabular}{lll}\toprule
+moment & reduction & value\\\midrule
+$\E S_1$ & $\E e_1$ & $3c_1$\\
+$\E S_1^2$ & $3+2\E e_2$ & $3+6c_2$\\
+$\E S_2$, $\E S_3$ & & $3c_2$, $c_3$\\
+$\E S_1S_2$ & $2\E e_1+3\E e_3$ & $6c_1+3c_3$\\
+$\E S_1^3$ & $7\E e_1+6\E e_3$ & $21c_1+6c_3$\\
+$\E S_2^2$ & $3+2\E e_2$ & $3+6c_2$\\
+$\E S_1S_3$ & $\E e_2$ & $3c_2$\\
+$\E S_1^2S_2$ & $3\E e_2+2\E e_2^2$ & $6+21c_2$\\
+$\E S_1^4$ & $\E(3+2e_2)^2$ & $21+60c_2$\\\bottomrule
+\end{tabular}
+\end{center}
+Order by order:
+\begin{align}
+ q^1:&\quad \alpha\varphi_1\E S_1=3\alpha c_1\varphi_1,\\
+ q^2:&\quad -\tfrac12+\alpha\bigl[\varphi_2\E S_2-\tfrac12\varphi_1^2\E S_1^2\bigr]=-\tfrac12+\alpha\bigl[3c_2\varphi_2-\tfrac12(3+6c_2)\varphi_1^2\bigr],\\
+ q^3:&\quad \alpha\bigl[\varphi_3\E S_3-\varphi_1\varphi_2\E S_1S_2+\tfrac13\varphi_1^3\E S_1^3\bigr],\\
+ q^4:&\quad -\tfrac1{12}+\alpha\bigl[-\tfrac12\varphi_2^2\E S_2^2-\varphi_1\varphi_3\E S_1S_3+\varphi_1^2\varphi_2\E S_1^2S_2-\tfrac14\varphi_1^4\E S_1^4\bigr].
+\end{align}
+(At $q^4$: $-\frac12y^2$ contributes $\varphi_2^2S_2^2+2\varphi_1\varphi_3S_1S_3$, $\frac13y^3$ contributes $3\varphi_1^2\varphi_2S_1^2S_2$, and
+$-\frac14y^4$ contributes $\varphi_1^4S_1^4$.) Inserting the moments:
+
+\begin{proposition}[annealed coefficients, general CTD]\label{prop:annealed}
+For a clause-weight measure with Walsh ratios $\varphi_k$ and a CTD with sign moments $c_k$ (on the constraint surface
+\eqref{eq:satconstraint}), the annealed potential around $q=0$ has the coefficients \eqref{eq:VgABD}
+\begin{align}
+ g&=3\alpha c_1\varphi_1,\notag\\
+ A&=1-6\alpha c_2\varphi_2+3\alpha\varphi_1^2(1+2c_2),\notag\\
+ B&=\alpha\Bigl[c_3\bigl(\varphi_3-3\varphi_1\varphi_2+2\varphi_1^3\bigr)+c_1\varphi_1\bigl(7\varphi_1^2-6\varphi_2\bigr)\Bigr],\label{eq:annABD}\\
+ D&=-\frac1{12}-\frac{3\alpha}2\varphi_2^2(1+2c_2)-3\alpha c_2\varphi_1\varphi_3+3\alpha\varphi_1^2\varphi_2(2+7c_2)-\frac{3\alpha}4\varphi_1^4(7+20c_2).\notag
+\end{align}
+\end{proposition}
+\emph{Check} (\texttt{Code/checks/annealed.py}): a direct series expansion of \eqref{eq:Vann}, with $r_t$ expressed through
+the $c_k$ by \eqref{eq:rofc}, reproduces \eqref{eq:annABD}; the raw differences vanish exactly on the constraint surface.
+
+\paragraph{The posterior.} With $\varphi_k=c_k$:
+\begin{align}
+ g_{\mathrm{post}}&=3\alpha c_1^2,\qquad A_{\mathrm{post}}=1-\kpost+3\alpha c_1^2(1+2c_2),\notag\\
+ B_{\mathrm{post}}&=\alpha\bigl(c_3^2-3c_1c_2c_3+2c_1^3c_3+7c_1^4-6c_1^2c_2\bigr),\label{eq:annpost}\\
+ D_{\mathrm{post}}^{\mathrm{ann}}&=-\frac1{12}-\frac{\kpost}4(1+2c_2)-3\alpha c_1c_2c_3+3\alpha c_1^2c_2(2+7c_2)-\frac{3\alpha}4c_1^4(7+20c_2).\notag
+\end{align}
+At fixed $q$ these are invariant under $(c_1,c_3)\to(-c_1,-c_3)$. The physical reflection $\delta\to-\delta$ maps
+$c_1\to-c_1$ but $c_3=4r_3-2\delta\to4r_3+2\delta$, so the potential, and the wedge, are \emph{not} symmetric in $\delta$:
+for $\delta<0$ the parity channel is stronger, the tilt larger, and the liquid disappears earlier.
+
+\paragraph{Zero-field line.} For $c_1=0$, \eqref{eq:annABD} reduces to the class-1 formulas
+\begin{equation}
+ a_{\mathrm{ann}}=1+3\alpha\varphi_1^2-6\alpha c_2\bigl(\varphi_2-\varphi_1^2\bigr),\qquad
+ b_{\mathrm{ann}}=\alpha c_3\bigl(\varphi_3-3\varphi_1\varphi_2+2\varphi_1^3\bigr), \label{eq:annzf}
+\end{equation}
+(using $1+2c_2$ times $3\alpha\varphi_1^2$ minus $6\alpha c_2\varphi_2$). The combinations in brackets are the connected cumulants of the
+literal values under the single-clause measure $W(\tau)/\hat W_0$, which has $\E_W\tau^i=\varphi_1$,
+$\E_W\tau^i\tau^j=\varphi_2$, $\E_W\tau^1\tau^2\tau^3=\varphi_3$:
+\begin{equation}
+ \kappa_2^{(1)}=\varphi_2-\varphi_1^2,\qquad \kappa_3^{(1)}=\varphi_3-3\varphi_1\varphi_2+2\varphi_1^3 .
+\end{equation}
+So $a_{\mathrm{ann}}=1+3\alpha\varphi_1^2-6\alpha c_2\kappa_2^{(1)}$ and $b_{\mathrm{ann}}=\alpha c_3\kappa_3^{(1)}$: \emph{the annealed
+Landau coefficients are signal weights times single-clause cumulants.} In the language of \cref{sec:shapes} the annealed
+theory keeps only shapes whose junctions are single clauses at zero cavity field; the quenched theory dresses them by
+cavity fields and adds multi-clause junctions. For the posterior on the zero-field line the dressing happens to vanish at
+second and third order ($a=1-\kpost$, $b=\alpha c_3^2$ exactly), and the first genuinely quenched effect is a fourth-order
+spin-glass bridge (\cref{sec:posterior4}).

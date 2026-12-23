@@ -1,0 +1,94 @@
+\documentclass[english, parskip=half, 11pt, a4paper]{scrartcl}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage[left=2.2cm, right=2.2cm, top=2.2cm, bottom=2.8cm, footskip=1.4cm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,multirow,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.pathmorphing,decorations.markings,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,breaklinks]{hyperref}
+\usepackage[english,capitalise,nameinlink]{cleveref}
+
+\newcommand*{\Title}{The replica-symmetric barrier for local algorithms on planted 3-SAT:\\ an extended working note}
+\newcommand*{\Author}{Joachim Schwardt}
+\hypersetup{pdfauthor={\Author},pdftitle={RS barrier: extended working note}}
+
+\input{sections/macros}
+
+\subject{Working note (verbose version, not a paper draft)}
+\title{\Title}
+\author{\Author}
+\date{Version of 23 December 2026}
+
+\begin{document}
+
+\begin{titlepage}
+\maketitle
+\begin{abstract}\noindent
+This note collects, in one coherent and deliberately verbose text, everything we currently know about the
+replica-symmetric (RS) barrier that local algorithms face on planted random 3-SAT. The barrier is the depth
+$\Delta=-V(q_{\mathrm{s}})$ of the Franz--Parisi overlap potential $V(q)$ of a Gibbs measure $p_f\propto e^f$ between its
+liquid and the planted solution; any process that changes the overlap quasi-continuously and is in quasi-equilibrium
+with a liquid $p_f$ needs a time $e^{N\Delta}$ to cross it. We (i) set up the planted ensemble, the gauge symmetry of
+polarity-blind measures and the resulting gauge charges; (ii) derive the exact relation between the Taylor (Landau)
+coefficients of $V$ and the overlap cumulants $\chi_n$ of the planted liquid, to all orders and explicitly to fourth
+order, for the whole space of clause-type distributions (CTDS), i.e.\ including a linear term off the zero-field line;
+(iii) show how the planted signal enters every $\chi_n$ through \emph{signal shapes}: hyperforests of clause
+\enquote{vertices} with weights $c_1,c_2,c_3$ (the Walsh coefficients of the clause-sign law), and classify them;
+(iv) work out a fully explicit fourth-order example, the Bayes posterior on the zero-field line, where the shape sum
+reproduces an exact closed form for $\chi_4$; (v) compute the \emph{critical wedge}, the region in which posterior
+belief propagation fails, to leading order everywhere and correctly near its apex, where a soft spin-glass mode
+invalidates the naive cubic Landau theory; (vi) list the simplifications on the zero-field line; (vii) prove the
+Kesten--Stigum-type bowl bound $a\ge1-\sqrt{\kappa_{\mathrm{post}}\lambda_{\mathrm{SG}}}$ for every polarity-blind liquid by
+Cauchy--Schwarz, and extend the argument shape by shape; and (viii) discuss the role of the spin-glass parameter
+$\lambda_{\mathrm{SG}}$. All numerics beyond simple internal checks are deferred to production runs.
+\end{abstract}
+\vspace{1em}
+\tableofcontents
+\end{titlepage}
+
+\input{sections/s01_intro}
+
+\part{Setting}\label{part:setting}
+\input{sections/s02_ensemble}
+\input{sections/s03_measures}
+\input{sections/s04_change_of_measure}
+
+\part{Landau theory of the overlap potential}\label{part:landau}
+\input{sections/s05_potential}
+\input{sections/s06_landau}
+\input{sections/s07_barrier}
+
+\part{Class-2 theory of the susceptibilities}\label{part:class2}
+\input{sections/s08_shapes_intro}
+\input{sections/s09_measure_side}
+\input{sections/s10_catalog}
+\input{sections/s11_evaluation}
+
+\part{The critical wedge and the zero-field line}\label{part:wedge}
+\input{sections/s12_wedge}
+\input{sections/s13_critical_line}
+
+\part{Bounds}\label{part:bounds}
+\input{sections/s14_cauchy_schwarz}
+\input{sections/s15_spin_glass}
+
+\input{sections/s16_summary}
+
+\appendix
+\input{sections/a_appendices}
+
+\bibliographystyle{unsrt}
+\bibliography{bibliography,rs_barrier_refs}
+
+\end{document}

@@ -1,0 +1,136 @@
+%==================================================================================================
+\section{The measure side: cavity fields, transfers and vertices}\label{sec:measureside}
+%==================================================================================================
+The projection formula separates every planted average into a signal weight $c_E$ and a null expectation
+$\Enu[X\,s^E]$. This section describes the tools for the second factor: belief propagation on the tree, the transfer of
+perturbations along paths, the local vertex functions where paths branch, and, for the Bayes posterior, an exact
+broadcast description.
+
+\subsection{Belief propagation for clause-weight measures}
+For a class-1 measure BP passes cavity fields along the edges of the factor graph. In \emph{literal units}, let
+$y_v=s_e^vh_{v\to e}$ be the cavity field on the literal value $\tau_e^v$ entering clause $e$, and $u_{e\to w}$ the field
+that clause $e$ sends to $\tau_e^w$; the physical field on $x_w$ is then $s_e^wu_{e\to w}$. With $t_v=\tanh y_v$ and the
+Walsh ratios $\varphi_k$ of the clause weight \eqref{eq:Walsh}, the clause update is
+\begin{equation}
+ \tanh u_{e\to i}=\frac{\varphi_1+\varphi_2(t_j+t_k)+\varphi_3t_jt_k}{1+\varphi_1(t_j+t_k)+\varphi_2t_jt_k},\qquad\partial e=\{i,j,k\}. \label{eq:BPclause}
+\end{equation}
+\emph{Derivation:} the message to $\tau_i$ is $\propto\sum_{\tau_j,\tau_k}W(\tau)\,(1+t_j\tau_j)(1+t_k\tau_k)$; inserting
+$W\propto1+\varphi_1e_1+\varphi_2e_2+\varphi_3e_3$ and summing gives $4[1+\varphi_1(\tau_i+t_j+t_k)+\varphi_2(\tau_it_j+\tau_it_k+t_jt_k)+\varphi_3\tau_it_jt_k]$,
+and $\tanh u=(Z_+-Z_-)/(Z_++Z_-)$. The variable update is
+\begin{equation}
+ h_{i\to a}=h+\sum_{b\in\partial i\setminus a}s_b^iu_{b\to i},\qquad H_i=h+\sum_{b\in\partial i}s_b^iu_{b\to i},\qquad m_i=\tanh H_i ,
+\end{equation}
+with the optional source $h$. Under $G_v$ both $s_e^v$ and $h_{v\to e}$ flip, so the literal fields $y_v$ and the messages
+$u$ are \emph{neutral}. This is the BP form of polarity blindness. For class-2 measures messages are functions of a larger edge
+state (\cref{sec:critline}), and all formulas below hold with matrices in place of scalars.
+
+\paragraph{Replica symmetry and population dynamics.} On the random graph, the RS assumption is that the incoming
+cavity fields at a node are independent. The distribution of a cavity field then satisfies the distributional
+(density-evolution) equation
+\begin{equation}
+ h\overset{d}=h_{\mathrm{src}}+\sum_{b=1}^{d}s_b\,u\bigl(s_b'h_b',\,s_b''h_b''\bigr),\qquad d\sim\mathrm{Poisson}(3\alpha), \label{eq:DE}
+\end{equation}
+with independent copies $h_b',h_b''$ on the right and the signs $(s_b,s_b',s_b'')$ of a random planted clause seen from a
+random edge (type $t$ with probability $r_t$, own sign $+$ with probability $t/3$). It is solved by population dynamics: a
+population of $P$ fields is resampled with the right-hand side until stationary. The liquid is the fixed point reached from
+small fields.
+
+\subsection{Transfers along paths}
+A field perturbation at $i$ propagates along the path $i=v_0,e_1,v_1,\dots,e_L,v_L=j$: an extra field $\epsilon$ on $x_i$
+changes $h_{v_0\to e_1}$ by $\epsilon$, which changes the field sent to $v_1$ by the factor
+\begin{equation}
+ T_e=\frac{\partial(s_e^wu_{e\to w})}{\partial h_{v\to e}}=\sigma_e^{vw}\,\frac{\partial u_{e\to w}}{\partial y_v}\qquad(\text{step }v\to w\text{ through }e),
+\end{equation}
+and so on to $j$, where $m_j$ changes by $(1-m_j^2)$ times the change of $H_j$. Since $\cavg{x_ix_j}=\partial m_j/\partial H_i^{\mathrm{ext}}$
+(fluctuation--response),
+\begin{equation}
+ \boxed{\;\cavg{x_ix_j}=(1-m_j^2)\prod_{e\in\mathrm{path}(i,j)}T_e\;} \label{eq:pathcorr}
+\end{equation}
+exactly on a tree. $T_e$ has charge $\{v,w\}$ and $\sigma_eT_e=\partial u/\partial y$ is neutral. Inserting into
+\eqref{eq:chi2shapes},
+\begin{equation}
+ \chi_2=(1-Q_0)+\sum_{L\ge1}(6\alpha c_2)^L\,\Enu\Bigl[(1-m_L^2)\prod_{e=1}^L\sigma_eT_e\Bigr]. \label{eq:chi2T}
+\end{equation}
+
+\begin{definition}[pair transfer and spin-glass parameter]
+The \emph{sign-aligned pair transfer} and the \emph{spin-glass parameter} are the growth rates
+\begin{equation}
+ \keff=\lim_{L\to\infty}\Bigl[(6\alpha c_2)^L\,\Enu\prod_{e\le L}\sigma_eT_e\Bigr]^{1/L},\qquad
+ \lSG=\lim_{L\to\infty}\Bigl[(6\alpha)^L\,\Enu\prod_{e\le L}T_e^2\Bigr]^{1/L}.
+\end{equation}
+\end{definition}
+If the transfers along a path are weakly correlated with each other and with the end factor, the expectations factorise:
+\begin{equation}
+ \keff\simeq6\alpha c_2\,\hat C_2,\quad \hat C_2=\Enu[\sigma_eT_e]=\Enu\Bigl[\frac{\partial u}{\partial y}\Bigr],\qquad
+ \lSG\simeq6\alpha\,\Enu\Bigl[\Bigl(\frac{\partial u}{\partial y}\Bigr)^2\Bigr],\qquad \chi_2\simeq\frac{1-Q_0}{1-\keff}. \label{eq:onestep}
+\end{equation}
+At zero cavity fields \eqref{eq:BPclause} gives $\partial u/\partial y=(\varphi_2-\varphi_1^2)/(1-\varphi_1^2)=\kappa_2^{(1)}/(1-\varphi_1^2)$.
+
+\subsection{Vertices}
+Where the lines of a shape branch, the measure side involves a local nonlinear response. For the spider, the three legs end
+on the cavity fields entering the triple clause $b_0$, and the relevant local quantity is the connected three-point function
+of the three literal values under the \emph{clause-local} measure $\propto W(\tau)\prod_{l\in\partial b_0}e^{y_l\tau^l}$,
+\begin{equation}
+ \kappa_3^{\mathrm{loc}}(b_0)=\langle\tau^1\tau^2\tau^3\rangle_{\mathrm{c,loc}},\qquad \hat C_3'=\Enu\,\kappa_3^{\mathrm{loc}} .
+\end{equation}
+It is neutral. At leading order (a single nonlinear vertex),
+\begin{equation}
+ \cavg{x_ix_jx_k}\simeq J_{b_0}\,\kappa_3^{\mathrm{loc}}(b_0)\prod_{\mathrm{legs}}\prod_{e\in\mathrm{leg}}T_e . \label{eq:spidermeasure}
+\end{equation}
+\emph{Status:} \eqref{eq:spidermeasure} neglects the curvature of the transfers along the legs and of $\tanh$ at the end points.
+These corrections vanish at zero cavity fields (e.g.\ for the posterior on the zero-field line, where \eqref{eq:spidermeasure}
+is exact) and are small for weakly polarised liquids ($Q_0\approx0.01$ for the class-1 optimum, where the one-step decomposition
+agrees with the full RS values to $10^{-3}$, \cref{tab:class1}). At fourth order, vertices of three kinds appear: two triples
+joined by a line, a variable where four lines meet (whose local vertex at zero field is the single-spin cumulant $\kappa_4(x_v)=-2$), and
+genuinely two-clause vertices such as the parity--parity correlation of two clauses sharing a variable, which the parity-star
+coupling acts on (\cref{sec:critline}).
+
+\subsection{Susceptibility propagation and jets}
+In practice the $\chi_n$ are computed exactly within RS by carrying field derivatives through population dynamics
+(\cref{app:jets}): every population member stores the jet $(h,\partial_hh,\partial_h^2h,\partial_h^3h)$ of its cavity
+field, all updates are done in Taylor arithmetic, and $\chi_{n+1}=\E[\partial_h^nm]$. This needs no finite differences and
+no shape sums; the shape decomposition is used to \emph{understand} the result and to bound it.
+
+\subsection{The posterior on the zero-field line: an exact broadcast}\label{sec:broadcast}
+For the posterior, $W\propto P$, so $\varphi_k=c_k$. On the zero-field line ($c_1=0$), \eqref{eq:BPclause} with $t_j=t_k=0$
+gives $u=\artanh c_1=0$: the zero-field state $h\equiv u\equiv0$ is an exact BP fixed point \emph{on every instance}. (For
+other measures it is not; e.g.\ for the uniform measure on solutions the relevant paramagnet is a nontrivial random-field
+solution.) The tree measure at this fixed point is a \emph{broadcast process}: given the value of a variable $u$, the two other
+variables $w,z$ of each child clause are drawn from the clause weight with zero cavity fields from below,
+\begin{equation}
+ \Pr(\tau_w,\tau_z\,|\,\tau_u)=\tfrac14\bigl[1+c_2(\tau_u\tau_w+\tau_u\tau_z+\tau_w\tau_z)+c_3\tau_u\tau_w\tau_z\bigr].
+\end{equation}
+Summing over $\tau_w,\tau_z$ gives the conditional moments $\E[\tau_w|\tau_u]=c_2\tau_u$ and $\E[\tau_w\tau_z|\tau_u]=c_2+c_3\tau_u$;
+in physical variables ($x=s\tau$),
+\begin{equation}
+ \boxed{\;\E[x_w\,|\,x_u]=c_2\,\sigma^{uw}\,x_u,\qquad \E[x_wx_z\,|\,x_u]=c_2\,\sigma^{wz}+c_3\,J\,x_u .\;} \label{eq:broadcast}
+\end{equation}
+Every correlation function of the posterior on the tree follows from \eqref{eq:broadcast} by conditioning along the tree.
+
+\begin{example}[two- and three-point functions]
+For a path, iterating the first rule gives $\avg{x_ix_j}=\prod_e(c_2\sigma_e)$. For three distinct variables of one clause,
+$\avg{x_ux_wx_z}=\E[x_u\E[x_wx_z|x_u]]=c_2\sigma^{wz}\E x_u+c_3J\E x_u^2=c_3J$ (since $\E x_u=0$). With legs, each leg
+contributes its path factor. These reproduce Examples 1 and 2 of \cref{sec:shapes}.
+\end{example}
+
+\begin{example}[a four-point function on the tree]\label{ex:fourpoint}
+Let $i,j,k,l$ be four distinct variables whose connecting subtree has the topology \enquote{$ij|kl$}: the paths from $i$ and
+$j$ join at a node $P$, those from $k$ and $l$ at a node $Q\ne P$, and $P,Q$ are joined by a path. Ignore the $c_3$ part of
+\eqref{eq:broadcast} for the moment (it is treated in \cref{sec:posterior4}). Then the posterior is a tree Ising model with
+bond correlations $c_2\sigma_e$, and in a zero-field tree Ising model the bond variables are independent: $\avg{x_ix_jx_kx_l}$
+is the product of bond correlations over the symmetric difference of the paths $i$--$j$ and $k$--$l$, which is $C_{ij}C_{kl}$
+with $C_{uv}=\avg{x_ux_v}$. The other pairings give $C_{ik}C_{jl}=C_{ij}C_{kl}C_{PQ}^2=C_{il}C_{jk}$. Hence
+\begin{equation}
+ \cavg{x_ix_jx_kx_l}=C_{ij}C_{kl}-C_{ij}C_{kl}-2C_{ij}C_{kl}C_{PQ}^2=-2\,C_{ij}\,C_{kl}\,C_{PQ}^2 . \label{eq:fourpointIsing}
+\end{equation}
+The connected four-point function is the product of the two \enquote{outer} correlations and the \emph{square} of the
+correlation across the bridge $PQ$. The square is neutral: it is a spin-glass quantity. This is how $\lSG$ enters the fourth
+order (\cref{sec:lsg}). When $P$ or $Q$ lies inside a clause (the two paths leave the clause through different variables)
+an extra factor $c_2$ appears for each such clause junction.
+\end{example}
+
+\paragraph{Nishimori property.} For the posterior, the planted assignment is statistically equivalent to a sample from the
+measure. Hence planted means and thermal averages of products coincide in law; in particular the sign-aligned transfer
+equals the squared one: $\keff=\lSG=\kpost$. Equivalently, the measure's correlations point \emph{exactly} along the signal
+direction: $\cavg{x_ix_j}=\Lambda_{\{i,j\}}$ on the tree. This is why the posterior saturates the Cauchy--Schwarz bound of
+\cref{sec:cs}.

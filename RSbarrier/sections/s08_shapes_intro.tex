@@ -1,0 +1,172 @@
+%==================================================================================================
+\section{Signal shapes: intuition and first examples}\label{sec:shapes}
+%==================================================================================================
+We now combine the cumulant formula \eqref{eq:chin} for $\chi_n$ with the projection formula \eqref{eq:projection}. Every
+term $\Epl\cavg{x_{i_1}\cdots x_{i_n}}$ has a charge (the indices occurring an odd number of times), and its planted
+average is the null average of the term times the component of the likelihood ratio in that charge sector. The
+components are sums over choices $E$, and a choice is a small picture drawn on the factor graph. This section develops
+the pictures through examples; the systematic classification and the proofs follow in \cref{sec:catalog}.
+
+\subsection{The diagram dictionary}
+A choice $E$ with odd set $A$ picks, in each clause $b$, a subset $e_b$. Drop the clauses with $e_b=\emptyset$. What remains
+is a collection of hyperedges of size $1$, $2$ or $3$ on the variables, and on a tree it is a forest. We draw it with the
+following conventions (\cref{fig:dictionary}):
+\begin{itemize}
+\item a \textbf{charge} (a variable in $A$) is a filled dot;
+\item an \textbf{internal variable} (picked an even number of times) is an open circle, drawn only where lines meet;
+\item a clause with $\abs{e_b}=2$ is a step along a \textbf{line}; a line of $L$ such clauses is a thick line labelled $L$ and
+carries the weight $c_2^L$; its sign monomial is the product of the pair signs $\sigma$ along it;
+\item a clause with $\abs{e_b}=3$ is a \textbf{triple vertex}, a square labelled $3$ with three lines attached; weight $c_3$,
+sign monomial $J_b$;
+\item a clause with $\abs{e_b}=1$ is a \textbf{cap}, a square labelled $1$ at the end of a line; weight $c_1$, sign monomial
+$s_b^v$.
+\end{itemize}
+The \emph{signal weight} of a shape is
+\begin{equation}
+ c_E=c_1^{\#\text{caps}}\;c_2^{\#\text{line clauses}}\;c_3^{\#\text{triple vertices}},
+\end{equation}
+and the \emph{odd-set condition} says: the charges are exactly the variables of odd degree. A line passing through a
+variable gives it degree $2$, a line ending at it degree $1$.
+
+\begin{figure}[t]\centering
+\begin{tabular}{ccccc}
+\begin{tikzpicture}
+ \node[chg] (a) at (0,0) {}; \node[chg] (b) at (2,0) {};
+ \draw[sline] (a)--node[lbl,above]{$L$}(b);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[sv] (t) at (0,0) {3};
+ \node[chg] (a) at (-1.2,0.7) {}; \node[chg] (b) at (1.2,0.7) {}; \node[chg] (c) at (0,-1.2) {};
+ \draw[sline] (t)--node[lbl,above]{$L_1$}(a); \draw[sline] (t)--node[lbl,above]{$L_2$}(b); \draw[sline] (t)--node[lbl,right]{$L_3$}(c);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[sv] (a) at (0,0) {1}; \node[chg] (b) at (2,0) {};
+ \draw[sline] (a)--node[lbl,above]{$L$}(b);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[sv] (a) at (0,0) {1}; \node[sv] (b) at (2,0) {1};
+ \draw[sline] (a)--node[lbl,above]{$L$}(b);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[sv] (t) at (0,0) {3};
+ \node[sv] (a) at (-1.2,0.7) {1}; \node[sv] (b) at (1.2,0.7) {1}; \node[chg] (c) at (0,-1.2) {};
+ \draw[sline] (t)--(a); \draw[sline] (t)--(b); \draw[sline] (t)--node[lbl,right]{$L$}(c);
+\end{tikzpicture}
+\\[2pt]
+\small pair path & \small spider & \small field line & \small closed capped line & \small Y-cap\\
+\small $c_2^L$, $\abs A=2$ & \small $c_3c_2^{L_1+L_2+L_3}$, $\abs A=3$ & \small $c_1c_2^L$, $\abs A=1$ & \small $c_1^2c_2^L$, $\abs A=0$ &
+\small $c_1^2c_3c_2^{\sum L}$, $\abs A=1$
+\end{tabular}
+\caption{The five basic signal shapes. Filled dots: charges; squares: single clauses with $\abs{e_b}=1$ (cap) or $3$ (triple
+vertex); thick lines: chains of clauses with $\abs{e_b}=2$, each contributing $c_2$. The first two survive on the zero-field
+line; the last three need $c_1\ne0$.}\label{fig:dictionary}
+\end{figure}
+
+\subsection{Example 1: the pair path and \texorpdfstring{$\chi_2$}{chi2}}
+Take $X_{ij}=\cavg{x_ix_j}$ with $d(i,j)=L$ on a tree, at $c_1=0$. Its charge is $\{i,j\}$, so we need choices whose odd set is
+$\{i,j\}$, built from pairs and triples. The simplest is the line of pair terms along the unique path from $i$ to $j$:
+in each clause $e$ of the path pick the two path variables $u,w$. Every internal path variable is picked twice (by the clause
+before and the clause after it) and cancels; $i$ and $j$ are picked once. Its weight is $c_2^L$ and its monomial is
+$\prod_{e\in\mathrm{path}}\sigma_e$, with $\sigma_e=s_e^us_e^w$. Could anything else contribute? Leaving the path requires picking
+a variable off the path, which then needs a second pick to cancel, which requires another clause, and so on: on a tree such
+a branch never closes. Using a triple somewhere on the path picks the third variable of that clause, which has to be cancelled
+by a branch that never closes either. So (proved in \cref{sec:catalog})
+\begin{equation}
+ \Lambda_{\{i,j\}}=c_2^L\prod_{e\in\mathrm{path}(i,j)}\sigma_e,\qquad \Epl X_{ij}=c_2^L\,\Enu\Bigl[X_{ij}\prod_e\sigma_e\Bigr]. \label{eq:pairpath}
+\end{equation}
+Summing over $j$ with $(6\alpha)^L$ variables at distance $L$,
+\begin{equation}
+ \chi_2=\E(1-m_i^2)+\sum_{L\ge1}(6\alpha c_2)^L\,\Enu\Bigl[X_{ij}\prod_{e\le L}\sigma_e\Bigr]_{d(i,j)=L}, \label{eq:chi2shapes}
+\end{equation}
+where the expectation is over a uniformly chosen path of length $L$. The measure side, $\Enu[X_{ij}\prod\sigma_e]$, is the
+\emph{sign-aligned} correlation of the measure along the path: the correlation projected on the direction in which the planted
+signal points.
+
+\begin{example}[posterior]
+For the posterior on the zero-field line the zero-field state $m_i=0$ is an exact BP fixed point (\cref{sec:measureside}).
+A field on $\tau_e^u$ entering a clause with weight $\propto P$ changes the message to $\tau_e^w$ by the clause's pair correlation
+$c_2$; converting literal to physical fields at both ends gives the sign $\sigma_e$. So $X_{ij}=\prod_e(c_2\sigma_e)$ and
+$\Enu[X_{ij}\prod\sigma_e]=c_2^L$. Hence
+\[
+ \chi_2=1+\sum_{L\ge1}(6\alpha c_2^2)^L=\frac1{1-\kpost},\qquad a=1-\kpost .
+\]
+The bowl closes ($a\to0$) at the Kesten--Stigum point.
+\end{example}
+
+\subsection{Example 2: the spider and \texorpdfstring{$\chi_3$}{chi3}}
+In $\chi_3$, terms with a repeated index, $\cavg{x_ix_ix_k}$, have charge $\{k\}$; at $c_1=0$ no choice has a single odd
+vertex (Example in \cref{sec:com}), so they vanish. For distinct $i,j,k$ we need odd set $\{i,j,k\}$. Three line ends could
+meet at a variable, but then that variable would have degree $3$ and be odd itself. They can instead meet at a clause $b_0$
+whose \emph{three} variables are picked, $e_{b_0}=\partial b_0$: the triple vertex. From the three variables of $b_0$, lines
+(\enquote{legs}) of lengths $L_1,L_2,L_3\ge0$ run to $i,j,k$. This is the \emph{spider}, with weight $c_3c_2^{L_1+L_2+L_3}$ and
+monomial $J_{b_0}\prod_{\mathrm{legs}}\sigma_e$. If the three paths from $i,j,k$ meet at a variable instead of a clause, there is no
+spider and the planted average vanishes.
+
+\begin{example}[posterior]
+At zero cavity fields the connected three-point function of the literal values of a posterior clause is
+$\kappa_3=\varphi_3-3\varphi_1\varphi_2+2\varphi_1^3=c_3$. Along each leg the response factor is $c_2\sigma$ per clause as before,
+and converting the three literal values to physical spins gives $J_{b_0}$. So the measure side of the spider is
+$c_3\,c_2^{L_1+L_2+L_3}$ and the shape contributes $c_3^2(c_2^2)^{\sum L}$. Per variable there are $6\alpha$ ordered triples of
+distinct variables in one clause ($3!$ orderings of each of the $\alpha N$ clauses, divided by $N$), and each leg of length $L$
+comes with $(6\alpha)^L$ continuations:
+\[
+ \chi_3=6\alpha c_3^2\Bigl(\sum_{L\ge0}\kpost^L\Bigr)^3=\frac{6\alpha c_3^2}{(1-\kpost)^3},\qquad
+ b=\frac{\chi_3}{6\chi_2^3}=\alpha c_3^2 .
+\]
+The leg factors cancel: the tilt is a local, single-clause quantity.
+\end{example}
+
+\subsection{Example 3: the field line and \texorpdfstring{$\qp$}{qpara}}
+Off the zero-field line, singletons are allowed. Take $X=m_i$ with charge $\{i\}$. A cap in a clause $b\ni i$,
+$e_b=\{i\}$, has odd set $\{i\}$: weight $c_1$. More generally a cap at distance $L$, connected to $i$ by a line, is a
+\emph{field line} with weight $c_1c_2^L$: the single-variable signal of a clause far away, transported to $i$ by the pair
+channel.
+
+\begin{example}[posterior, leading order in $c_1$]
+At small $c_1$ each posterior clause sends a literal message $u\simeq\artanh\varphi_1\simeq c_1$ at zero cavity fields, so
+$m_i\simeq\sum_{b\ni i}s_b^i\,c_1+\dots$, and the response of $m_i$ to the message of a clause at distance $L$ is $c_2^L$ times
+the signs along the path. The shape with a cap in clause $b$ at the end of a line of length $L$ gives
+$c_1c_2^L\cdot c_1c_2^L$, and there are $3\alpha(6\alpha)^L$ such clauses per variable. Hence
+\[
+ \qp=\Epl m_i\simeq3\alpha c_1^2\sum_{L\ge0}\kpost^L=\frac{3\alpha c_1^2}{1-\kpost}=\frac gA,
+\]
+in agreement with \eqref{eq:qpara_g} and \eqref{eq:annpost}. (Population dynamics at $r_3=0.2$, $\delta=0.03$ gives
+$\qp=0.00605$ against the leading-order value $0.00578$.)
+\end{example}
+
+\subsection{Example 4: closed capped lines and neutral quantities}
+A line with a cap at each end has an empty odd set: it is a neutral shape with weight $c_1^2c_2^L$. Hence on the zero-field
+line neutral quantities have the same mean in the planted and the null ensemble (only the empty choice contributes on a tree),
+while off it they differ at order $c_1^2$. Examples of neutral quantities are $Q_0=\E m_i^2$, the spin-glass susceptibility,
+the clause-type statistics of the measure, and the reconstruction order parameter. On the zero-field line, therefore,
+\emph{no local, direction-free statistic of a polarity-blind liquid can distinguish a planted instance from a random one}
+(quiet planting at the level of local statistics), and the clustering transition of $p_f$ lies at the same couplings in both
+ensembles.
+
+\subsection{What enters which susceptibility}
+Collecting the examples, and anticipating \cref{sec:catalog}, the shapes that carry the planted signal into the first four
+susceptibilities on the zero-field line are:
+\begin{center}
+\begin{tabular}{lllp{5.6cm}}\toprule
+cumulant & index pattern & charge & shapes\\\midrule
+$\chi_1=\qp$ & $i$ & $\{i\}$ & none: $\qp=0$\\
+$\chi_2$ & $ii$ / $ij$ & $\emptyset$ / $\{i,j\}$ & empty / pair path\\
+$\chi_3$ & $iii$, $iij$ / $ijk$ & $\{i\}$, $\{j\}$ / $\{i,j,k\}$ & none / spider\\
+$\chi_4$ & $iiii$, $iijj$ & $\emptyset$ & empty\\
+ & $iiij$, $iijk$ & $\{i,j\}$, $\{j,k\}$ & pair path\\
+ & $ijkl$ & $\{i,j,k,l\}$ & (a) two pair paths, (b) four lines at a variable, (c) two triples joined by a line\\\bottomrule
+\end{tabular}
+\end{center}
+Off the zero-field line every entry acquires additional shapes with caps, each cap costing a factor $c_1$
+(\cref{sec:catalog}).
+
+\begin{summarybox}[Intuition]
+The planted signal reaches a correlation function only along lines of the pair channel ($c_2$ per clause), branching only
+at parity vertices ($c_3$) or at variables, and starting only at caps ($c_1$). Everything about the measure is in the null
+expectation of the correlation function times the sign monomial of the shape: how well the measure's correlations are
+aligned with the signal, and how strong they are.
+\end{summarybox}

@@ -1,0 +1,129 @@
+%==================================================================================================
+\section{The spin-glass parameter}\label{sec:lsg}
+%==================================================================================================
+
+\subsection{Overview}
+The spin-glass parameter $\lSG$ is the growth rate of squared correlations with distance. It plays four roles in this note:
+\begin{enumerate}
+\item it is the \emph{ceiling} of the Cauchy--Schwarz bound on every chain of every shape (step 5 of \cref{sec:cs});
+\item $\lSG<1$ is the \emph{local stability} of the RS liquid; $\lSG=1$ is the continuous spin-glass instability;
+\item it enters the fourth order \emph{directly}, through the spin-glass susceptibility in the (iijj) sector and through the squared
+bridges of shapes (a) and (b), and produces the singular part of $d$ as $\lSG\to1$;
+\item for the posterior $\lSG=\kpost$, so at the apex of the wedge the spin-glass mode is soft together with the overlap mode, which
+is why the naive Landau theory fails there (\cref{sec:apex}).
+\end{enumerate}
+It does \emph{not} signal clustering: it is smooth across the dynamical glass transition, where the reconstruction order parameter
+jumps. This is why it cannot bound the junctions of shapes.
+
+\subsection{Definition}
+\begin{definition}[spin-glass susceptibility and parameter]
+For a typical variable $i$ let
+\begin{equation}
+ S_L=\E\sum_{j:\,d(i,j)=L}\cavg{x_ix_j}^2,\qquad \chiSG=\sum_{L\ge0}S_L=\frac1N\sum_{i,j}\E\cavg{x_ix_j}^2,\qquad
+ \lSG=\lim_{L\to\infty}S_L^{1/L}.
+\end{equation}
+\end{definition}
+$S_L$ is neutral, hence the same in the planted and the null ensemble (C0) on the zero-field line, and differs at $O(c_1^2)$ off it.
+With \eqref{eq:pathcorr}, $S_L=(6\alpha)^L\,\Enu[(1-m_L^2)^2\prod_{e\le L}T_e^2]$, so
+\begin{equation}
+ \lSG=\lim_{L\to\infty}\Bigl[(6\alpha)^L\,\Enu\prod_{e\le L}T_e^2\Bigr]^{1/L}\simeq6\alpha\,\Enu\Bigl[\Bigl(\frac{\partial u}{\partial y}\Bigr)^2\Bigr]
+\end{equation}
+(the last form for weakly correlated transfers).
+
+\subsection{Intuition}
+Correlations $\cavg{x_ix_j}$ have random signs (they carry the charge $\{i,j\}$); summed over the $(6\alpha)^L$ variables at distance $L$ they
+can cancel. Their squares cannot. $S_L$ therefore measures how much total influence a variable has on the shell at distance $L$,
+irrespective of direction. Think of a perturbation of the field at $i$, with a random sign, spreading down the tree: each step through a
+clause multiplies it by a transfer $T_e$, and the number of branches multiplies by $6\alpha$ per step. The mean square of the perturbation
+summed over the shell grows like $\lSG^L$. If $\lSG<1$ the perturbation dies out, and the liquid is stable against small random
+perturbations of its messages; if $\lSG>1$ it grows and the RS fixed point is unstable (the analogue of the de Almeida--Thouless line).
+In the language of shapes, the planted signal can only use the part of this influence that is aligned with $\prod\sigma_e$, which is why
+the bowl is bounded by the geometric mean $\sqrt{\kpost\lSG}$ of the signal's growth rate and the measure's.
+
+\subsection{Examples}
+\begin{example}[no statistic]
+For $f=0$ all correlations between distinct variables vanish: $S_L=0$ for $L\ge1$, $\lSG=0$, $\chiSG=1$.
+\end{example}
+\begin{example}[posterior]
+On the zero-field line $\cavg{x_ix_j}=\prod_e(c_2\sigma_e)$ (\cref{sec:broadcast}), so $\cavg{x_ix_j}^2=c_2^{2L}$, $S_L=\kpost^L$ exactly,
+$\lSG=\kpost$ and $\chiSG=1/(1-\kpost)$. The spin-glass susceptibility diverges at the KS point together with $\chi_2$. This coincidence
+(Nishimori) is the soft mode of \cref{sec:apex}.
+\end{example}
+\begin{example}[weakly coupled class 1]
+At zero cavity fields $\partial u/\partial y=\kappa_2^{(1)}/(1-\varphi_1^2)$, so $\lSG\simeq6\alpha(\kappa_2^{(1)})^2/(1-\varphi_1^2)^2$. For the
+moderate measure of the class-1 notes this gives $\lSG\approx0.15$, close to the RS value $0.151$. A clause weight with a strong
+not-all-equal component (large $\abs{\kappa_2^{(1)}}$) raises $\lSG$, whatever its sign.
+\end{example}
+\begin{example}[along a ray]
+\Cref{tab:ray} follows the class-1 optimal ray $\bm\mu=(-t,0,-0.4t,-0.2)$. $\lSG$ rises smoothly from $0.08$ to a maximum of $0.28$
+around $t\approx2.2$ and decreases again, while the reconstruction order parameter $D$ jumps from $0$ at $t=1.97$ to $0.70$ at
+$t=2.03$. At the jump $\lSG$ changes by less than $0.003$.
+\end{example}
+
+\input{tables/table_ray.tex}
+
+\subsection{Rigorous details and assumptions}
+\paragraph{Existence of the limit.} On the Galton--Watson tree, $S_L$ is the expected sum over the generation-$L$ descendants of a product of
+$L$ transfer factors (and an end factor). If the transfers along a path were independent, $S_L$ would be exactly multiplicative and
+$\lSG=6\alpha\E[(\partial u/\partial y)^2]$. Correlations between successive transfers (through the cavity fields they share) make $S_L$ the
+leading eigenvalue problem of a linear operator acting on functions of the cavity field (the linearised density evolution for
+random-sign perturbations), and $\lSG$ is its spectral radius. Its computation by propagating random-sign tangent vectors through
+population dynamics is standard.
+
+\paragraph{The shell assumption.} Step 5 of \cref{sec:cs} uses $S_L\le\lSG^L$ for every $L\ge1$, not only asymptotically. This holds with
+equality for the posterior. For factorised transfers, $S_L\simeq(1-Q_0)^2\lSG^L\le\lSG^L$. In general the spectral-radius definition only
+gives $S_L\le C_\epsilon(\lSG+\epsilon)^L$ for every $\epsilon>0$; the constant $C_\epsilon$ could exceed one if short paths carry atypically
+strong squared transfers. Then the bound \eqref{eq:bowlbound} holds with the first few shells treated explicitly.
+\begin{statusbox}[To be checked]
+The shell bound $S_L\le\lSG^L$ has not been verified shell by shell for the class-1 and class-2 measures. It can be measured directly
+by propagating squared responses through population dynamics; this is part of the production runs.
+\end{statusbox}
+
+\paragraph{Smoothness across $\td$.} $\lSG$ is computed on the RS liquid fixed point. That fixed point and its free entropy are analytic
+through the dynamical transition $\td$ (the RS solution does not know about clustering below the condensation point), so $\lSG$ is a smooth
+function of the couplings. What jumps at $\td$ is the reconstruction order parameter, a point-to-set (non-linear) quantity. That $\lSG$ stays
+below one while $D$ jumps is exactly what makes the transition discontinuous (random first-order transition): a continuous transition would
+show $\lSG\to1$ with $D$ growing from zero.
+
+\subsection{\texorpdfstring{$\lSG$}{lambda SG} in the fourth order}
+\paragraph{(iijj).} At zero magnetisation $\cavg{x_ix_ix_jx_j}=-2\cavg{x_ix_j}^2$, so the (iijj) sector of $\chi_4$ is $-6(\chiSG-1)$ for any
+measure with $m_i=0$ (and a similar expression with local corrections otherwise). The spin-glass susceptibility appears in $\chi_4$ without
+any signal factor: it is a neutral sector.
+
+\paragraph{Bridges.} In the H-shaped four-point functions the bridge between the two pairs enters squared (\cref{ex:fourpoint}):
+$-2C_{ij}C_{kl}C_{PQ}^2$. Summing over the bridge length $m$ gives $\sum_m\lSG^m\sim1/(1-\lSG)$. For the posterior this is the origin of
+the term $-\kpost^2(1+c_2)^2/4(1-\kpost)$ in $d$. For other measures the same structure suggests
+\begin{equation}
+ d\simeq d_{\mathrm{reg}}-\frac{C}{1-\lSG}\qquad(\lSG\to1),
+\end{equation}
+with a measure-dependent $C>0$ set by the aligned pair correlations at the two ends of the bridge. The pair-path data are compatible with
+this ($d=-0.31,-0.60,-2.66$ at $\lSG=0.55,0.73,0.93$, \cref{tab:step4}), but we have not derived $C$ in general.
+
+\paragraph{Consequence for optimisation.} Raising $\lSG$ is the only way to flatten the bowl (\cref{prop:bowl}), but near $\lSG\to1$ the
+quartic coefficient becomes large and negative and raises the barrier again. So the optimal measure sits at an intermediate $\lSG$, set by a
+trade-off between the second and the fourth order. In the pair-path family the optimum is at $\lSG\approx0.5$.
+
+\subsection{What limits the junctions: clustering}
+The chains of every shape are controlled by $\kpost$ and $\lSG$. The junctions are local null-ensemble correlation functions: the connected
+parity correlation $\hat C_3'$ of a clause (third order, sets the tilt), the direct parity--parity correlation of two clauses sharing a
+variable (fourth order, the star vertex), the four-point function at a variable junction. No linear stability bounds them. What limits them
+in practice is clustering: in every family computed so far, the liquid ends (the reconstruction order parameter jumps from zero) at a parity
+correlation $\hat C_3'\simeq0.40$--$0.44$, whether that correlation is produced by clause weights or by star couplings, and at
+$\lSG\approx0.25$--$0.3\ll1$ for $\gamma_W=0$.
+
+\paragraph{Reconstruction.} Clustering is detected by tree reconstruction at Parisi parameter $m=1$ \cite{rsb.MezardMontanari_2006}:
+broadcast a configuration from the root of a deep tree using the liquid measure, keep only the leaves at depth $\ell$, and ask whether the
+root can be guessed better than from its marginal as $\ell\to\infty$. With $T_\pm$ the root magnetisation reconstructed from leaves broadcast
+from a root $\pm$, the order parameter is $D=\lim_\ell\frac12\E[T_+-T_-]$. It is related to the overlap $q_1$ of two configurations in the same
+cluster (and $q_0$ of two independent ones) by $q_1-q_0=\frac12\E[(1-m^2)(T_+-T_-)]$, with $m$ the free-boundary root magnetisation. $D=0$ is a liquid, $D>0$ a dynamical glass. Montanari and Semerjian
+\cite{rsb.MontanariSemerjian_2006} showed that the relaxation time of local dynamics grows at least like the point-to-set correlation length,
+which diverges at the reconstruction threshold; this is the bridge from the static $D$ to the failure of local dynamics.
+
+\paragraph{Three routes to $\mathcal L$.} The set $\mathcal L$ of junction strengths compatible with a liquid could be supplied
+\begin{enumerate}
+\item \emph{empirically}, by mapping the clustering surface in the space of junction strengths with the cavity and reconstruction codes for
+several families; the near-constant $\hat C_3'$ at clustering suggests it may be nearly universal for the cubic vertex;
+\item \emph{semi-analytically}, by bounding reconstruction in terms of junction strengths, e.g.\ by comparison with a broadcast process
+whose reconstruction threshold is known;
+\item \emph{analytically}, by a theorem relating clustering to local vertex strengths; we do not know of one.
+\end{enumerate}

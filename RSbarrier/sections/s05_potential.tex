@@ -1,0 +1,161 @@
+%==================================================================================================
+\section{Overlap potential, free entropy and susceptibilities}\label{sec:potential}
+%==================================================================================================
+This section defines the two central objects of the Landau theory, the overlap potential $V(q)$ and the free entropy
+$\Phi(h)$ with a field on the overlap, and establishes the exact dictionary between them.
+
+\subsection{The overlap potential}
+For a given instance let
+\begin{equation}
+ Z_F(q)=\sum_{x:\,q(x)=q}e^{f(x)}
+\end{equation}
+be the weight of the \emph{overlap shell} $q$ ($Nq$ takes the $N+1$ values $-N,-N+2,\dots,N$). The \emph{overlap potential}
+is
+\begin{equation}
+ \boxed{\;V(q)=\lim_{N\to\infty}\frac1N\,\Epl\bigl[\ln Z_F(q)-\ln Z_F\bigr]\;} \label{eq:Vdef}
+\end{equation}
+so that $e^{NV(q)}$ is, to leading exponential order, the probability under $p_f$ that an assignment has overlap $q$ with
+$x^\ast$. This is the Franz--Parisi potential \cite{rsb.FranzParisi_1995} with the planted solution as the reference
+configuration. Its properties:
+\begin{itemize}
+\item $V\le0$, with $V(\qp)=0$ at the typical overlap $\qp$ of the measure (the overlap carried by almost all of its
+weight);
+\item between $\qp$ and $q=1$, $V$ typically first decreases and then increases again; its minimum $\qs$ is the saddle
+(bottleneck) between the typical states of $p_f$ and the planted solution;
+\item the barrier $\Delta=V(\qp)-V(\qs)=-V(\qs)$ (nats per variable) is the subject of \cref{sec:barrier}.
+\end{itemize}
+The average in \eqref{eq:Vdef} is \emph{quenched} ($\E\ln$), not annealed ($\ln\E$); the annealed version is a useful
+approximation that we compute in \cref{sec:annealed}.
+
+\subsection{The free entropy with a source}
+Add a uniform field $h$ on the planted overlap and define
+\begin{equation}
+ \boxed{\;Z_F(h)=\sum_x\exp\Bigl(f(x)+h\sum_ix_i\Bigr),\qquad \Phi(h)=\lim_{N\to\infty}\frac1N\,\Epl\ln Z_F(h) .\;} \label{eq:Phi}
+\end{equation}
+For $h>0$ the field favours $x^\ast$. Let $\avg\cdot_h$ be the thermal average of the tilted measure $\propto e^{f+hNq}$.
+
+\paragraph{Derivatives are cumulants.} For one instance, $\ln Z_F(h+t)-\ln Z_F(h)=\ln\avg{e^{tNq}}_h$ is the cumulant
+generating function of $Nq=\sum_ix_i$ under the tilted measure. Hence each $h$-derivative of $\ln Z_F$ produces the next
+cumulant of $Nq$:
+\begin{equation}
+ \partial_h\ln Z_F=N\avg q_h,\qquad \partial_h^2\ln Z_F=N^2\Var_hq,\qquad \partial_h^3\ln Z_F=N^3\kappa_{3,h}(q),\qquad\dots
+\end{equation}
+Dividing by $N$ and averaging over instances,
+\begin{equation}
+ \boxed{\;\chi_n(h):=\Phi^{(n)}(h)=\Epl\bigl[N^{n-1}\kappa_{n,h}(q)\bigr]
+ =\frac1N\sum_{i_1,\dots,i_n}\Epl\langle x_{i_1}\cdots x_{i_n}\rangle_{\mathrm c,h} ,\;} \label{eq:chin}
+\end{equation}
+where the last form uses multilinearity of joint cumulants, $\kappa_n(\sum_ix_i)=\sum_{i_1\dots i_n}\cavg{x_{i_1}\cdots x_{i_n}}$.
+We write $\chi_n=\chi_n(0)$ and $\chi_1=\qp$. Explicitly,
+\begin{align}
+ \chi_1&=\Epl\avg q=\qp,\\
+ \chi_2&=\Epl\bigl[N\Var q\bigr]=\frac1N\sum_{i,j}\Epl\cavg{x_ix_j},\\
+ \chi_3&=\Epl\bigl[N^2\kappa_3(q)\bigr]=\frac1N\sum_{i,j,k}\Epl\cavg{x_ix_jx_k},\\
+ \chi_4&=\Epl\bigl[N^3\kappa_4(q)\bigr]=\frac1N\sum_{i,j,k,l}\Epl\cavg{x_ix_jx_kx_l}.
+\end{align}
+These are \emph{thermal} cumulants of the overlap within one instance, averaged over instances; they are not fluctuations
+across instances. $\chi_2$ is the susceptibility of the overlap, $\chi_3$ its first nonlinear susceptibility, and so on.
+In a liquid all $\chi_n$ are $O(1)$: the sums over $n$-tuples are dominated by tuples within finite distance of each
+other.
+
+\begin{example}[no statistic]\label{ex:f0}
+For $f=0$, $Z_F(h)=(2\cosh h)^N$ and $\Phi(h)=\ln2\cosh h$. With $t=\tanh h$,
+\begin{equation}
+ \Phi'=t,\quad \Phi''=1-t^2,\quad \Phi'''=-2t(1-t^2),\quad \Phi''''=-2(1-t^2)(1-3t^2),
+\end{equation}
+and at $h=0$: $\chi_1=0$, $\chi_2=1$, $\chi_3=0$, $\chi_4=-2$, $\chi_5=0$, $\chi_6=16$. Only the diagonal terms
+$i_1=\dots=i_n$ contribute, because distinct independent spins have vanishing joint cumulants; $\chi_4=-2$ is the fourth
+cumulant of a single unbiased $\pm1$ variable ($\E x^4-3(\E x^2)^2=1-3$).
+\end{example}
+
+\subsection{The Legendre relation}\label{sec:legendre}
+Split the sum in \eqref{eq:Phi} by shells,
+\begin{equation}
+ Z_F(h)=\sum_qe^{Nhq}Z_F(q)\qquad(N+1\text{ terms}).
+\end{equation}
+A sum of $N+1$ nonnegative terms lies between its largest term and $N+1$ times its largest term, so
+\begin{equation}
+ \max_q\bigl[hq+\tfrac1N\ln Z_F(q)\bigr]\le\tfrac1N\ln Z_F(h)\le\max_q\bigl[hq+\tfrac1N\ln Z_F(q)\bigr]+\tfrac{\ln(N+1)}N .
+\end{equation}
+Assuming that $\frac1N\ln Z_F(q)$ concentrates around its mean (self-averaging, true in the RS liquid), averaging over
+instances and subtracting the same relation at $h=0$ gives the Legendre--Fenchel relation
+\begin{equation}
+ \boxed{\;\Phi(h)-\Phi(0)=\max_q\bigl[hq+V(q)\bigr] .\;} \label{eq:legendre}
+\end{equation}
+
+\paragraph{The explicit dictionary.} Let $q(h)$ be the maximiser in \eqref{eq:legendre}. Stationarity gives
+\begin{equation}
+ V'\bigl(q(h)\bigr)=-h , \label{eq:stat}
+\end{equation}
+and the envelope theorem (differentiate $\Phi(h)-\Phi(0)=hq(h)+V(q(h))$ and use \eqref{eq:stat}) gives
+\begin{equation}
+ \Phi'(h)=q(h). \label{eq:envelope}
+\end{equation}
+So the two functions
+\begin{equation}
+ q\ \longmapsto\ h(q)=-V'(q)\qquad\text{and}\qquad h\ \longmapsto\ q(h)=\Phi'(h)
+\end{equation}
+are inverse to each other. Differentiating $\Phi'(h(q))=q$ with respect to $q$ gives $\Phi''(h)\,h'(q)=1$, and with
+$h'(q)=-V''(q)$,
+\begin{equation}
+ \boxed{\;\frac{\dd h}{\dd q}=-V''(q)=\frac1{\Phi''(h(q))},\qquad\text{i.e.}\qquad V''(q)=-\frac1{\chi_2\bigl(h(q)\bigr)} .\;}
+ \label{eq:Vpp}
+\end{equation}
+At the typical overlap, $h(\qp)=0$, so $V''(\qp)=-1/\chi_2$: \emph{the curvature of the overlap potential at its maximum is
+the inverse overlap susceptibility.} All higher derivatives follow by differentiating \eqref{eq:Vpp} with the chain rule
+$\frac{\dd}{\dd q}=\frac1{\Phi''(h)}\frac{\dd}{\dd h}$ (\cref{sec:landau}). Integrating \eqref{eq:stat},
+\begin{equation}
+ V(q)=-\int_{\qp}^qh(q')\,\dd q'=\Phi\bigl(h(q)\bigr)-\Phi(0)-h(q)\,q . \label{eq:Vint}
+\end{equation}
+
+\begin{example}[no statistic, continued]\label{ex:f0V}
+For $f=0$, $q(h)=\tanh h$, so $h(q)=\artanh q$ and
+\[
+ V(q)=-\int_0^q\artanh q'\,\dd q'=H\Bigl(\frac{1+q}2\Bigr)-\ln2=-\frac{q^2}2-\frac{q^4}{12}-\frac{q^6}{30}-\dots,
+\]
+with $H(p)=-p\ln p-(1-p)\ln(1-p)$: the entropy of the overlap shell, as it must be. Check of \eqref{eq:Vpp}:
+$V''=-1/(1-q^2)=-1/\Phi''(\artanh q)$.
+\end{example}
+
+\subsection{Beyond concavity: Fourier inversion}\label{sec:fourier}
+The maximum in \eqref{eq:legendre} only reaches the \emph{concave} part of $V$. In the barrier region $V$ is convex
+($V''>0$ near $\qs$), and no real $h$ has a maximiser there. The relations \eqref{eq:stat}--\eqref{eq:Vint} nevertheless
+hold on the whole range, by an exact inversion. Since $Nq$ changes in steps of $2$,
+\begin{equation}
+ Z_F(q)=\frac1\pi\int_{-\pi/2}^{\pi/2}e^{-\mathrm i\theta Nq}\,Z_F(\mathrm i\theta)\,\dd\theta ,
+\end{equation}
+because $\int_{-\pi/2}^{\pi/2}e^{\mathrm i\theta N(q'-q)}\dd\theta=\pi\,\delta_{qq'}$ for $N(q'-q)\in2\mathbb Z$. For large $N$ the
+integral is dominated by a saddle point. Deforming the contour through the real point $h(q)$ with $\Phi'(h)=q$ gives
+$\frac1N\ln Z_F(q)=\frac1N\ln Z_F(h)-hq+o(1)$, i.e.\ \eqref{eq:Vint} with $h(q)$ the real solution of $\Phi'(h)=q$. The
+solution may lie on a branch where $\Phi''<0$: on the analytic continuation of the liquid's free entropy beyond its
+spinodal (\cref{app:fourier}). The Taylor expansion of \cref{sec:landau} is an expansion of these analytic
+functions and does not care which branch is thermodynamically stable.
+
+\paragraph{The fixed-overlap method.} This is what the fixed-overlap population dynamics of the class-1 notes computes:
+it fixes $q$ and treats $h$ as a Lagrange multiplier. In every sweep one computes the cavity sums $H_0$ of all population
+members, solves $\avg{\tanh(H_0+h)}=q$ for $h$ (Newton iteration), and uses $H_0+h$ as the new fields; the average of $h$
+over the last sweeps gives $h(q)$, and $V$ follows from \eqref{eq:Vint}. It reaches the convex region because $q$, not
+$h$, is held fixed.
+
+\subsection{What the susceptibilities mean}
+For independent unbiased spins $\chi_2=1$, $\chi_3=0$, $V=-q^2/2+O(q^4)$: the bowl is pure entropy. The bowl is
+shallower than the entropy ($\chi_2>1$) exactly when the measure has positive planted-mean pair correlations, i.e.\ when
+the overlap with $x^\ast$ fluctuates more than for coin flips. The cubic term is the skewness of the overlap distribution
+towards $x^\ast$. In this language the barrier is a large-deviation extrapolation: it is where the higher cumulants
+overtake the Gaussian part of the overlap distribution. Since all $\chi_n$ are equilibrium averages \emph{inside} the
+liquid, they can be computed (or sampled) without ever crossing the barrier.
+
+\subsection{Liquids}\label{sec:liquid}
+A \emph{liquid} is a measure for which the replica-symmetric (RS) cavity description is correct: belief propagation (BP)
+on the locally tree-like graph, started from small fields, converges to a fixed point whose distribution over instances
+is described by population dynamics, correlations decay with distance, and $p_f$ is not split into exponentially many
+clusters. Operationally:
+\begin{enumerate}
+\item the spin-glass parameter $\lSG$ (growth rate of squared correlations, \cref{sec:lsg}) is below one, so the RS
+fixed point is locally stable;
+\item the reconstruction order parameter $D$ vanishes (no clustering, \cref{sec:lsg});
+\item for the planted ensemble, the RS fixed point reached from small fields is the one with small overlap, and it is
+distinct from the planted fixed point at $q\approx1$.
+\end{enumerate}
+Condition 3 is where the critical wedge comes from (\cref{sec:wedge}): outside the wedge the posterior has \emph{no}
+liquid fixed point of small overlap, and BP flows to the planted state.

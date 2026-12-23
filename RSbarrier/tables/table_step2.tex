@@ -1,0 +1,18 @@
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}\toprule
+measure & estimator & $\chi_2$ & $\chi_3$ & $\Delta$\\\midrule
+$0.90\,\td$ & MC: joint fit of $\avg q(h^0)$ and $\chi_2(h^0)$ & 1.234\,[1.175, 1.286] & 16.6\,[11.8, 21.5] & 0.0046\,[0.0031, 0.0079]\\
+ & MC: fit of $\avg q(h^0)$ only & 1.252\,[1.126, 1.394] & 19.2\,[7.4, 37.4] & 0.0035\,[0.0013, 0.0174]\\
+ & MC: cumulants at $h^0=0$ (5 inst.) & 1.249\,[1.179, 1.318] & 15.2\,[11.8, 18.5] & 0.0056\\
+ & RS: same joint fit & 1.175 & 13.7 & 0.0057\\
+ & RS: $\chi$'s at $h^0=0$ & 1.173 & 13.7 & 0.0057\\
+ & RS: fixed-overlap barrier & -- & -- & 0.0059\\
+\midrule
+moderate & MC: joint fit of $\avg q(h^0)$ and $\chi_2(h^0)$ & 1.195\,[1.173, 1.216] & 15.8\,[13.9, 17.7] & 0.0046\,[0.0038, 0.0056]\\
+ & MC: fit of $\avg q(h^0)$ only & 1.181\,[1.125, 1.237] & 13.9\,[8.8, 19.8] & 0.0057\,[0.0032, 0.0121]\\
+ & MC: cumulants at $h^0=0$ (5 inst.) & 1.139\,[1.094, 1.184] & 11.3\,[10.1, 12.6] & 0.0077\\
+ & RS: same joint fit & 1.147 & 12.9 & 0.0060\\
+ & RS: $\chi$'s at $h^0=0$ & 1.147 & 12.9 & 0.0060\\
+ & RS: fixed-overlap barrier & -- & -- & 0.0061\\
+\bottomrule\end{tabular}
+\caption{Step 2: $\chi_2$, $\chi_3$ and $\Delta=\frac23\chi_2^3/\chi_3^2$ from Metropolis at $N=800$ (25 instances; brackets: 16--84\% bootstrap range over instances, or $\pm$ one standard error for the cumulants) and from RS. Fits use $h^0\in[-0.15,-0.04]$ and $h=aq-3bq^2+cq^3$. Data: \texttt{class2\_step2\_chi.csv}.}\label{tab:step2}\end{table}

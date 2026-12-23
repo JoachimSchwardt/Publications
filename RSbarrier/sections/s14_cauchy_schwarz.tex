@@ -1,0 +1,142 @@
+%==================================================================================================
+\section{The Cauchy--Schwarz bound}\label{sec:cs}
+%==================================================================================================
+The separation of every planted average into a signal component $\Lambda_A$ and a measure-side function invites the
+Cauchy--Schwarz inequality: the planted average cannot exceed the norm of the signal times the norm of the measure's
+correlations. At second order this gives a sharp, measure-independent bound on the bowl. This section proves it, shows that
+the posterior saturates it, and extends the argument shape by shape.
+
+\subsection{The bowl bound}
+\begin{proposition}[bowl bound]\label{prop:bowl}
+Let $c_1=0$ and let $p_f$ be polarity-blind and a liquid whose shell spin-glass susceptibilities obey $S_L\le\lSG^L$
+(\cref{sec:lsg}) with $\lSG<1$. Then $\qp=0$ and
+\begin{equation}
+ \frac1a=\chi_2\ \le\ 1-Q_0+\frac r{1-r},\qquad r=\sqrt{\kpost\lSG},\qquad \kpost=6\alpha c_2^2, \label{eq:bowlbound}
+\end{equation}
+so in particular $a\ge1-r>1-\sqrt{\kpost}$. At point A, $\kpost=0.1139$ and $a>0.663$.
+\end{proposition}
+The proof has five steps, each of which we have already met.
+
+\paragraph{Step 1: the bowl is the inverse overlap susceptibility.} $a=1/\chi_2$ by \eqref{eq:Vpp}. Bounding $a$ from below is the
+same as bounding the overlap susceptibility from above. No cubic or higher term of $V$ is used.
+
+\paragraph{Step 2: gauge charges.} $X_{ij}=\cavg{x_ix_j}$ has charge $\{i,j\}$ for $i\ne j$, and $X_{ii}=1-m_i^2$ is neutral
+(\cref{ex:charges}).
+
+\paragraph{Step 3: change of measure.} By \cref{prop:projection,prop:rules}, $\Epl X_{ij}=\Enu[X_{ij}\Lambda_{ij}]$ with
+$\Lambda_{ij}=c_2^L\prod_{e\in\mathrm{path}}\sigma_e$ for $d(i,j)=L$. Splitting the sum over $j$ by distance (for a typical $i$),
+\begin{equation}
+ \chi_2=1-Q_0+\sum_{L\ge1}\Enu\Bigl[\sum_{j:\,d(i,j)=L}X_{ij}\Lambda_{ij}\Bigr], \label{eq:shells}
+\end{equation}
+where we used that the set of $j$ at distance $L$ is a property of the graph, which has the same law in both ensembles.
+
+\paragraph{Step 4: Cauchy--Schwarz.} Apply $\abs{\Enu\sum_jY_jZ_j}\le(\Enu\sum_jY_j^2)^{1/2}(\Enu\sum_jZ_j^2)^{1/2}$ to the instance
+average and the shell sum together (an inner product on pairs (instance, $j$)):
+\begin{equation}
+ \Bigl|\Enu\!\!\sum_{j:\,d(i,j)=L}\!\!X_{ij}\Lambda_{ij}\Bigr|\le\sqrt{S_L}\,\sqrt{\Enu\!\!\sum_{j:\,d(i,j)=L}\!\!\Lambda_{ij}^2},
+ \qquad S_L:=\Enu\!\!\sum_{j:\,d(i,j)=L}\!\!X_{ij}^2 . \label{eq:CS}
+\end{equation}
+The second factor is pure counting: $\Lambda_{ij}^2=c_2^{2L}$ and there are on average $(6\alpha)^L$ variables at distance $L$, so it
+is $\kpost^{L/2}$. Hence
+\begin{equation}
+ \chi_2\le1-Q_0+\sum_{L\ge1}\sqrt{\kpost^L\,S_L} . \label{eq:step4}
+\end{equation}
+
+\paragraph{Step 5: liquids have a bounded spin-glass susceptibility.} $S_L$ is the contribution of the shell $L$ to
+$\chiSG=\frac1N\sum_{ij}\E\cavg{x_ix_j}^2=\sum_LS_L$; since $X_{ij}^2$ is neutral, it is the same in both ensembles. With
+$S_L\le\lSG^L$, \eqref{eq:step4} is a geometric series in $r=\sqrt{\kpost\lSG}$, $\chi_2\le1-Q_0+r/(1-r)$. Dropping $Q_0\ge0$
+gives $\chi_2\le1/(1-r)$, so $a\ge1-r$, and $\lSG<1$ gives $a>1-\sqrt{\kpost}$. If finitely many short shells violate
+$S_L\le\lSG^L$, the bound holds with those terms kept explicitly. \hfill$\square$
+
+\paragraph{When is the bound sharp?} Equality in \eqref{eq:CS} requires $X_{ij}\propto\Lambda_{ij}$ with a fixed constant: the
+measure's pair correlations must point exactly along the signal direction $\prod\sigma_e$. Any part of $X_{ij}$ orthogonal to it costs
+spin-glass susceptibility $S_L$ without adding to $\chi_2$. The bound is a statement about the \emph{alignment} and the \emph{size} of
+pair correlations: planted pair correlations are the projection of the measure's correlations on the signal direction (step 3), their
+size is limited by the spin-glass susceptibility (step 4), and a liquid has a bounded spin-glass susceptibility (step 5).
+
+\subsection{The frontier and the posterior}
+\Cref{eq:bowlbound} is a family of bounds, one for each value of $\lSG$: the \emph{frontier} $a_{\min}(\lSG)=1-\sqrt{\kpost\lSG}$ (for
+$Q_0=0$). The universal value $1-\sqrt{\kpost}$ is its end point $\lSG\to1$, which no liquid reaches. The posterior lies \emph{on} the
+frontier at its own $\lSG$: on the tree at zero fields $X_{ij}=\prod_e(c_2\sigma_e)=\Lambda_{ij}$ (\cref{sec:broadcast}), so
+Cauchy--Schwarz is an equality, $S_L=\kpost^L$, $\lSG=\kpost$, and $\chi_2=1/(1-\kpost)$, $a=1-\kpost=0.886$. This is the Nishimori
+property. At point A the posterior is far below the KS threshold; its bowl is steep \emph{because} its $\lSG=0.114$ is small. A
+measure can do better only by having a larger $\lSG$, and the most it can gain is set by \eqref{eq:bowlbound}. Optimised measures move
+along (or just above) the frontier towards larger $\lSG$: the class-1 optimum sits at $\lSG=0.275$ and $a=0.851$, $0.02$ above the frontier
+value $0.830$; the pair-path coupling pushes it to $\lSG=0.93$, $a=0.737$.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lccccc}\toprule
+measure & $Q_0$ & $\lSG$ & $r=\sqrt{\kpost\lSG}$ & bound \eqref{eq:bowlbound} & RS value of $a$\\\midrule
+Bayes posterior & 0.0000 & 0.114 & 0.114 & 0.886 & 0.886\\
+weak & 0.0428 & 0.139 & 0.126 & 0.908 & 0.942\\
+moderate & 0.0010 & 0.151 & 0.131 & 0.870 & 0.872\\
+$0.90\,\td$ & 0.0110 & 0.267 & 0.174 & 0.833 & 0.852\\
+$0.97\,\td$ & 0.0106 & 0.275 & 0.177 & 0.830 & 0.851\\
+$\beta=0.4$ proxy (glass) & 0.0398 & 0.341 & 0.197 & 0.829 & 0.913\\
+RS-min (glass) & 0.0012 & 0.203 & 0.152 & 0.849 & 0.854\\\bottomrule
+\end{tabular}
+\caption{Bound \eqref{eq:bowlbound} against the RS bowl $a=1/\chi_2$ for class-1 measures (values from the class-2 note; $\lSG$ is the
+one-step cavity estimate). The posterior lies on the frontier; the measures near the class-1 optimum reach it to within $0.02$.}
+\label{tab:check}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\textwidth,height=0.42\textwidth,xmin=0,xmax=1,ymin=0.62,ymax=1.0,xlabel={$\lSG$},ylabel={bowl $a$},
+ legend pos=north east,legend style={font=\footnotesize},tick label style={font=\footnotesize}]
+ \addplot[red!70!black,thick,domain=0:1,samples=60] {1-sqrt(0.11387*x)}; \addlegendentry{frontier $1-\sqrt{\kpost\lSG}$}
+ \addplot[only marks,mark=*,mark size=1.5pt] coordinates {(0.114,0.886) (0.151,0.872) (0.267,0.852) (0.275,0.851) (0.203,0.854)};
+ \addlegendentry{class 1 (RS)}
+ \addplot[only marks,mark=triangle*,mark size=2pt,blue!70!black] coordinates {(0.40,0.823) (0.55,0.794) (0.73,0.763) (0.93,0.735)};
+ \addlegendentry{pair-path coupling}
+ \node[font=\scriptsize,anchor=west] at (axis cs:0.12,0.893) {posterior};
+\end{axis}
+\end{tikzpicture}
+\caption{Bowl against spin-glass parameter at point A. The frontier \eqref{eq:bowlbound} (with $Q_0=0$) and the RS values of class-1
+measures (\cref{tab:check}) and of the pair-path family at $0.97\,t_b$ (\cref{tab:step4}). The posterior lies on the frontier.}
+\label{fig:frontier}
+\end{figure}
+
+\subsection{What was and was not used}
+\textbf{Used:} the ensemble (locally tree-like graph, locally independent signs with law \eqref{eq:Ps}, $c_1=0$); polarity blindness;
+liquidity, i.e.\ decay of correlations and the shell bound with $\lSG<1$. \textbf{Not used:} belief propagation, transfers, any
+factorisation of path correlations, the cubic Landau expansion, reconstruction. A non-local but polarity-blind $f$ (e.g.\ a function of
+the global number of satisfied clauses) is covered as long as its measure is a liquid. On the full random graph, $\Lambda_{ij}$ also
+contains the path combined with closed even structures; their weight is a factor $1+O(10^{-2})$ at point A.
+
+\paragraph{Off the zero-field line.} With $c_1\ne0$, $\Lambda_{ij}$ also contains the two-field-line shape (two caps), and
+$\Lambda_{\{i\}}$ the field lines. The same argument applies with the corresponding counting factors: the pair sector gets an extra
+signal norm $\omega\ni(3\alpha c_1^2)^2\kpost^{L+L'}$, and $\qp$ is bounded by $\sqrt{3\alpha c_1^2}$ times a geometric factor in $r$ and the
+square root of a field-response susceptibility. We do not need these bounds below.
+
+\subsection{Cauchy--Schwarz per shape, at every order}
+For any class $\mathcal C$ of index tuples that share a charge size and a shape (e.g.\ all spiders with given leg lengths),
+\eqref{eq:CS} generalises verbatim:
+\begin{equation}
+ \Bigl|\sum_{\mathcal C}\Epl X\Bigr|\le\sqrt{\Enu\sum_{\mathcal C}X^2}\ \sqrt{\Enu\sum_{\mathcal C}\Lambda_A^2} . \label{eq:CSgen}
+\end{equation}
+The first factor is an $n$-point spin-glass susceptibility of that shape, the second a pure counting of signal weights. For a spider
+with legs $L_1,L_2,L_3$ the second factor is $(6\alpha c_3^2)^{1/2}\kpost^{(L_1+L_2+L_3)/2}$.
+
+On a tree every shape decomposes into \emph{chains} (lines: legs, and internal links such as $L_0$ in the double spider) and
+\emph{junctions} (triples, caps, variable junctions). If the $n$-point spin-glass susceptibility of a shape grows like $\lSG^L$ along
+each chain (true on a tree when the chains are weakly correlated), Cauchy--Schwarz bounds each chain of length $L$ by
+$(\kpost\lSG)^{L/2}$, and summing over $L$ gives geometric factors $1/(1-r)$. These are the leg factors that amputation removes
+(\cref{sec:1PI}) and the internal propagators that remain inside 1PI shapes. \emph{Chains are controlled at every order by the same
+two numbers $\kpost$ and $\lSG$.}
+
+\paragraph{Example: the tilt.} For the spider sector, \eqref{eq:CSgen} with amputated legs gives
+\begin{equation}
+ \abs b\lesssim\alpha\abs{c_3}\,\Bigl(\frac{\Enu\,(\kappa_3^{\mathrm{loc}})^2}{(1-Q_0)^6}\Bigr)^{1/2}\times(\text{leg factors}\to1\text{ after amputation}),
+\end{equation}
+i.e.\ the tilt is bounded by the signal $\alpha c_3$ times the root-mean-square parity correlation of a clause. The trivial bound
+$\abs{\kappa_3^{\mathrm{loc}}}\le1$ is useless ($b\le3.4$ against $1.51$ at the class-1 optimum): unlike chains, \emph{junctions} are not
+controlled by any linear stability parameter. What limits them is discussed in \cref{sec:lsg}.
+
+\paragraph{The barrier programme.} An order-$K$ lower bound on the barrier would take the form
+\begin{equation}
+ \Delta_K^{\min}=\min\Bigl\{-V_K(\qs)\ :\ a\text{ obeys \eqref{eq:bowlbound}},\ \text{chains obey \eqref{eq:CSgen}},\ (\text{junction strengths})\in\mathcal L\Bigr\},
+\end{equation}
+with $\mathcal L$ the set of junction strengths compatible with a liquid. The quadratic order is settled; every higher order is reduced to
+a finite list of junction types (one at third order, a few at fourth) with computable signal weights and chain factors. Only $\mathcal L$ is
+missing.

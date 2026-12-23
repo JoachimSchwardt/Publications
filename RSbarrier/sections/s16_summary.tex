@@ -1,0 +1,56 @@
+%==================================================================================================
+\section{Summary, open problems and the plan for production runs}\label{sec:summary}
+%==================================================================================================
+
+\subsection{Summary}
+\begin{enumerate}
+\item The planted ensemble enters through three Walsh coefficients $c_1,c_2,c_3$ of the clause-sign law, constrained by
+$c_3=1-3c_1+3c_2$. For polarity-blind measures the gauge symmetry projects every planted average on one charge sector of the likelihood
+ratio, which is a sum over signal shapes with weights $c_1^{\#\mathrm{caps}}c_2^{\#\mathrm{line\ clauses}}c_3^{\#\mathrm{triples}}$.
+\item The Landau coefficients of the overlap potential are rational functions of the overlap cumulants at the conjugate field, explicitly
+to sixth order (\cref{prop:landau}); they are the 1PI vertices of the overlap. Around $q=0$ the potential is $gq-\frac A2q^2+Bq^3+Dq^4$ with
+$g=O(c_1^2)$; the annealed coefficients are explicit for every clause-weight measure and CTD (\cref{prop:annealed}).
+\item The counting lemma $\abs O=2+n_3-n_1+s$ classifies all shapes; to total order four they are listed in \cref{tab:catalog}.
+\item For the posterior on the zero-field line, $a=1-\kpost$, $b=\alpha c_3^2$ exactly, and $d$ is given in closed form by
+\eqref{eq:dpost}. The parity sector of $\chi_4$ is exactly reducible; the first non-annealed effect is a spin-glass bridge with a
+$1/(1-\kpost)$ singularity.
+\item The critical wedge (posterior BP fails) is $6\alpha(c_2^2+\abs{c_1}c_3)<1$ to leading order and \eqref{eq:wedgeDE} near the apex, where
+the soft spin-glass mode renormalises $c_3^2\to\btil$; population dynamics confirms the correction. Outside the wedge BP needs
+$\pi/\sqrt{\beta\varepsilon_F}$ sweeps.
+\item Every polarity-blind liquid on the zero-field line has $a\ge1-\sqrt{\kpost\lSG}$; the posterior lies on this frontier. Chains of every
+shape obey the same Cauchy--Schwarz bound; junctions are limited by clustering, not by $\lSG$.
+\end{enumerate}
+
+\subsection{Open problems}
+\begin{enumerate}
+\item \textbf{Junction bounds.} A characterisation of the set $\mathcal L$ of junction strengths compatible with a liquid is the missing piece
+for an order-by-order lower bound on the barrier (\cref{sec:cs,sec:lsg}).
+\item \textbf{General CTD beyond the annealed level.} The quenched $(g,A,B,D)$ off the zero-field line are known only for the posterior near
+the apex (via density evolution). A jet population dynamics at $h_0\ne0$ (tilted to zero overlap) gives them for any measure.
+\item \textbf{Resummation near the apex.} The density-evolution criterion resums the singular Landau series at leading order. A systematic
+expansion in $1-\kpost$ (and its matching to the Landau theory away from the apex) is open, as is the general structure
+$d\simeq d_{\mathrm{reg}}-C/(1-\lSG)$.
+\item \textbf{Total-cumulance identity.} Independent check of $S=N\Var_F(N\Var q)$ and of the relation between the annealed free entropy and
+the joint cumulants (\cref{sec:evaluation}).
+\item \textbf{Shell bound.} Shell-by-shell verification of $S_L\le\lSG^L$.
+\item \textbf{Loops and global algorithms.} Short loops carry the weight $\kpost^\ell/2\ell$; global algorithms that accumulate loop witnesses
+(e.g.\ warm-starting posterior BP from an eigenvector of a matrix of trapping sets) can exploit them, at an exponential cost whose exponent we
+have not computed.
+\item \textbf{Clustered measures.} For measures beyond the clustering point the relevant barrier is between clusters; whether it is larger
+than the liquid barrier at the edge, as assumed, is not established.
+\item \textbf{The wedge for $c_2>0$} ($r_3>\frac14$) has not been analysed.
+\end{enumerate}
+
+\subsection{Production runs (HPC)}
+The checks in this note are deliberately small. The production data should include:
+\begin{itemize}
+\item jet population dynamics ($\chi_2,\dots,\chi_5$) for the posterior and the class-1/class-2 families on a grid in the CTDS, including
+$h_0\ne0$ off the zero-field line, with population-size extrapolation;
+\item fixed-overlap RS potentials for the same measures, to measure the truncation error of the Landau series order by order;
+\item the wedge boundary from posterior population dynamics on a fine grid in $(r_3,\delta)$, both signs of $\delta$, with sweep counts compared
+to \eqref{eq:sweeps};
+\item reconstruction scans to locate the clustering surface in the space of junction strengths;
+\item shell-resolved spin-glass susceptibilities $S_L$;
+\item first-passage times of \tsat{} and Metropolis on planted instances across the wedge, to compare with the RS barriers and the BP sweep
+counts.
+\end{itemize}

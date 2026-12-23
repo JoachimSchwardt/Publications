@@ -1,0 +1,199 @@
+%==================================================================================================
+\section{Evaluating the shapes; the exact fourth order of the posterior}\label{sec:evaluation}
+%==================================================================================================
+This section evaluates the shape sums. We first note how the annealed approximation fits into the shape language, and then
+carry out a complete fourth-order computation for the Bayes posterior on the zero-field line, where everything can be done
+in closed form. The posterior is the one measure for which signal and measure are perfectly aligned, so it is the natural
+benchmark, and it already displays the two phenomena that matter later: an exactly reducible parity sector and a singular
+spin-glass bridge.
+
+\subsection{Annealed theory as single-clause junctions}
+\Cref{sec:annealed} showed that the annealed coefficients are signal weights times cumulants of the literal values under the
+single-clause measure $W(\tau)/\hat W_0$. In the shape language this is the statement that the annealed theory evaluates
+every junction (cap, triple, variable junction) as an isolated clause with \emph{zero cavity fields}, and every line as a
+product of the bare transfers $\kappa_2^{(1)}$. The quenched theory differs in two ways: junctions and transfers are evaluated at
+the actual cavity fields (\enquote{dressing}), and junctions that involve several clauses connected through the measure
+(e.g.\ two triples interacting through a shared variable) appear as genuinely new 1PI vertices. For the posterior on the
+zero-field line all cavity fields vanish, so the dressing is trivial, and the only quenched effect is of the second kind.
+
+\subsection{Jets of the posterior at the zero-field fixed point}\label{sec:posterior4}
+Consider the posterior on the zero-field line and add the source $h$. At $h=0$ all cavity fields vanish
+(\cref{sec:broadcast}). Let $h',h'',h'''$ denote the derivatives of a cavity field with respect to the source at $h=0$, and
+$y=sh$ the literal field of a child. The posterior clause message \eqref{eq:BPclause} with $\varphi_k=c_k$, $c_1=0$, expanded
+to third order in the literal fields (\texttt{Code/checks/de\_beta.py}; re-checked symbolically for this note), is
+\begin{equation}
+ u(y_j,y_k)=c_2(y_j+y_k)+c_3y_jy_k+\frac{c_2^3-c_2}3(y_j^3+y_k^3)+(c_2^3-c_2^2)(y_j^2y_k+y_jy_k^2)+O(y^4). \label{eq:uexp}
+\end{equation}
+Differentiating $h=h_{\mathrm{src}}+\sum_bs_b^iu_b$ at $y=0$:
+\begin{align}
+ h'&=1+\sum_bs^i\,c_2\,(y_j'+y_k'),\notag\\
+ h''&=\sum_bs^i\bigl[c_2(y_j''+y_k'')+2c_3y_j'y_k'\bigr],\label{eq:jets}\\
+ h'''&=\sum_bs^i\bigl[c_2(y_j'''+y_k''')+3c_3(y_j''y_k'+y_j'y_k'')+2(c_2^3-c_2)(y_j'^3+y_k'^3)+6(c_2^3-c_2^2)(y_j'^2y_k'+y_j'y_k'^2)\bigr],\notag
+\end{align}
+with $y'=s^jh_j'$ etc.\ for the child's own sign. The children's jets are independent copies, independent of the signs of the
+clause; the sign products have planted means $\E s^is^j=c_2$, $\E s^is^js^k=c_3$, and $(s^j)^3=s^j$.
+
+\paragraph{First moments.} With $3\alpha$ clauses per variable on average and two children per clause,
+\begin{align}
+ \mu_1:=\E h'&=1+3\alpha\cdot2c_2\cdot c_2\,\mu_1=1+\kpost\mu_1\quad\Rightarrow\quad \mu_1=\frac1{1-\kpost},\\
+ \E h''&=3\alpha\bigl[2c_2^2\,\E h''+2c_3^2\mu_1^2\bigr]\quad\Rightarrow\quad \E h''=\frac{6\alpha c_3^2}{(1-\kpost)^3}.
+\end{align}
+Since $m=\tanh h$ gives $m'=h'$, $m''=h''$ and $m'''=h'''-2h'^3$ at $h=0$, we get $\chi_2=\mu_1$ and $\chi_3=\E h''$,
+reproducing the shape computation of \cref{sec:shapes}.
+
+\paragraph{Higher moments of $h'$.} $h'=1+Y$ with $Y=\sum_{b=1}^dX_b$ a compound Poisson sum ($d\sim\mathrm{Poisson}(3\alpha)$) of
+$X_b=c_2s^i(s^jh_j'+s^kh_k')$. For a compound Poisson sum, $\E Y=\lambda\E X$, $\E Y^2=\lambda\E X^2+(\lambda\E X)^2$,
+$\E Y^3=\lambda\E X^3+3\lambda^2\E X\,\E X^2+(\lambda\E X)^3$ with $\lambda=3\alpha$, and
+\begin{align}
+ \lambda\E X&=\kpost\mu_1,\qquad \lambda\E X^2=\kpost\bigl(\mu_2+c_2\mu_1^2\bigr),\qquad \lambda\E X^3=\kpost c_2^2\bigl(\mu_3+3\mu_2\mu_1\bigr),
+\end{align}
+where $\mu_n=\E h'^n$ (the cross term $2s^js^kh_j'h_k'$ in $X^2$ has mean $2c_2\mu_1^2$; in $X^3$ the terms $s^ih_j'^3s^j$ and
+$3s^is^kh_j'^2h_k'$ have sign means $c_2$). Solving $\mu_2=\E(1+Y)^2$ and $\mu_3=\E(1+Y)^3$:
+\begin{equation}
+ \mu_2=\frac{1+\kpost c_2}{(1-\kpost)^3},\qquad \mu_3=\frac{3\mu_2\mu_1(1+\kpost c_2^2)-2\mu_1^3}{1-\kpost c_2^2}. \label{eq:mus}
+\end{equation}
+
+\paragraph{Third derivative.} Taking the planted mean of $h'''$ in \eqref{eq:jets} term by term (the linear term reproduces
+$\kpost\E h'''$),
+\begin{equation}
+ (1-\kpost)\,\E h'''=3\alpha\Bigl[6c_3^2\chi_3\mu_1+4c_2^2(c_2^2-1)\mu_3+12c_2^3(c_2-1)\mu_2\mu_1\Bigr],
+\end{equation}
+and
+\begin{equation}
+ \boxed{\;\chi_4=\frac{3\alpha}{1-\kpost}\Bigl[4c_2^2(c_2^2-1)\mu_3+12c_2^3(c_2-1)\mu_2\mu_1+6c_3^2\chi_3\mu_1\Bigr]-2\mu_3 .\;} \label{eq:chi4post}
+\end{equation}
+
+\paragraph{The parity part is exactly reducible.} The only $c_3$-dependence of \eqref{eq:chi4post} is
+$\frac{3\alpha}{1-\kpost}6c_3^2\chi_3\mu_1=\frac{108\alpha^2c_3^4}{(1-\kpost)^5}$, and this equals
+$3\chi_3^2/\chi_2=3\cdot\frac{36\alpha^2c_3^4}{(1-\kpost)^6}(1-\kpost)$. So the $c_3^4$ part of $\chi_4$, which comes entirely from the
+double spider (shape (c)), is \emph{exactly} the reducible tree $3\chi_3^2/\chi_2$ of \cref{fig:1PI}: for the posterior, two
+parity vertices interact only through the propagator. The quartic Landau coefficient is therefore independent of $c_3$.
+
+\begin{proposition}[exact quartic coefficient of the posterior]\label{prop:dpost}
+On the zero-field line, within RS on the tree,
+\begin{equation}
+ \boxed{\;a=1-\kpost,\qquad b=\alpha c_3^2,\qquad
+ d=-\frac1{12}-\frac{\kpost}4(1+2c_2)-\frac{\kpost^2(1+c_2)^2}{4(1-\kpost)} .\;} \label{eq:dpost}
+\end{equation}
+\end{proposition}
+The first two terms of $d$ are the annealed value \eqref{eq:annpost} at $c_1=0$, $d_{\mathrm{ann}}=-\frac1{12}-\frac{\kpost}4(1+2c_2)$.
+The last term is new: it is negative, it diverges at the KS point, and
+\begin{equation}
+ \lim_{\kpost\to1}(1-\kpost)\,d=-\frac{(1+c_2)^2}4 .
+\end{equation}
+\emph{Check} (\texttt{Code/checks/posterior\_exact.py}): symbolic simplification of
+$\frac1{24}(\chi_4/\chi_2^4-3\chi_3^2/\chi_2^5)$ with \eqref{eq:mus}--\eqref{eq:chi4post} gives \eqref{eq:dpost}.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{ccccccccc}\toprule
+$r_3$ & $\kpost$ & $\chi_2$ & $\chi_3$ & $\chi_4$ & $d$ & $d_{\mathrm{ann}}$ & $\Delta_3$ & $\Delta_4$\\\midrule
+$0.250$ & $0$ & $1$ & $25.62$ & $1967.2$ & $-0.0833$ & $-0.0833$ & $1.016\times10^{-3}$ & $1.019\times10^{-3}$\\
+$0.200$ & $0.1139$ & $1.1285$ & $23.565$ & $1471.9$ & $-0.1112$ & $-0.1080$ & $1.725\times10^{-3}$ & $1.741\times10^{-3}$\\
+$0.150$ & $0.4555$ & $1.8364$ & $57.12$ & $5265$ & $-0.2384$ & $-0.1668$ & $1.265\times10^{-3}$ & $1.314\times10^{-3}$\\
+$0.120$ & $0.7697$ & $4.343$ & $483.5$ & $1.559\times10^5$ & $-0.649$ & $-0.209$ & $2.34\times10^{-4}$ & $2.62\times10^{-4}$\\
+$0.110$ & $0.8927$ & $9.321$ & $4017$ & $4.93\times10^6$ & $-1.452$ & $-0.223$ & $3.35\times10^{-5}$ & $3.99\times10^{-5}$\\
+$0.105$ & $0.9576$ & $23.60$ & $5.94\times10^4$ & $4.20\times10^8$ & $-3.750$ & $-0.230$ & $2.49\times10^{-6}$ & $3.11\times10^{-6}$\\\bottomrule
+\end{tabular}
+\caption{Posterior on the zero-field line at $\alpha=4.27$: exact RS susceptibilities, quartic coefficient \eqref{eq:dpost} against
+its annealed value, and the cubic and quartic barriers \eqref{eq:master}, \eqref{eq:Delta4}. Towards the KS point
+($r_3^\ast=0.1018$) the quenched $d$ departs from the annealed one, and the quartic correction to the barrier grows from $1\%$ to
+$25\%$. (These are closed-form evaluations, not simulations.)}\label{tab:posterior4}
+\end{table}
+
+\paragraph{Population-dynamics check.} A jet population dynamics (\texttt{Code/checks/pd\_jets.py}: $P=6\times10^4$, 70
+sweeps, averages over the last 30) gives at $r_3=0.2$: $\chi_2=1.12845$ (exact $1.12850$), $\chi_3=23.558$ ($23.565$),
+$\chi_4=1471.1\pm1.2$ ($1471.87$); at $r_3=0.15$: $\chi_2=1.8376$ ($1.8364$), $\chi_3=57.27$ ($57.12$), $\chi_4=5289\pm6$ ($5265$). The
+$0.3$--$0.5\%$ deviations at $r_3=0.15$ are consistent with the slower convergence of the jets at larger $\kpost$.
+
+\subsection{The shape sectors of \texorpdfstring{$\chi_4$}{chi4}}\label{sec:chi4sectors}
+It is instructive to recover \eqref{eq:chi4post} sector by sector. Splitting the sum over $(i,j,k,l)$ by index pattern, with
+the multiplicities of the patterns,
+\begin{equation}
+ \chi_4=\frac1N\Bigl[\sum_i\kappa_{iiii}+4\sum_{i\ne j}\kappa_{iiij}+3\sum_{i\ne j}\kappa_{iijj}+6\sum_i\sum_{j\ne k}\kappa_{iijk}
+ +\sum_{\mathrm{distinct}}\kappa_{ijkl}\Bigr],
+\end{equation}
+($\kappa_{ijkl}$ short for $\Epl\cavg{x_ix_jx_kx_l}$; in $\kappa_{iijk}$ the indices $j,k$ differ from $i$). At zero magnetisations
+the joint cumulant of four $\pm1$ variables is $\avg{1234}-\avg{12}\avg{34}-\avg{13}\avg{24}-\avg{14}\avg{23}$ (third moments do not
+enter), so with $x_i^2=1$ and $C_{uv}=\avg{x_ux_v}$:
+\begin{equation}
+ \kappa_{iiii}=-2,\qquad \kappa_{iiij}=-2C_{ij},\qquad \kappa_{iijj}=-2C_{ij}^2,\qquad \kappa_{iijk}=-2C_{ij}C_{ik} .
+\end{equation}
+
+\paragraph{(iiii) and (iiij).} The first gives $-2$. The second has charge $\{i,j\}$, so only the pair path contributes:
+$\Epl C_{ij}=c_2^L\Enu[C_{ij}\prod\sigma]=c_2^{2L}$, and summing over $j$, $4\cdot(-2)\sum_{L\ge1}\kpost^L=-8\kpost/(1-\kpost)$.
+
+\paragraph{(iijj): the spin-glass susceptibility.} $C_{ij}^2$ is neutral, so its planted mean is its null mean $c_2^{2L}$, and
+$3\cdot(-2)\sum_{j\ne i}\E C_{ij}^2=-6(\chiSG-1)$ with the spin-glass susceptibility $\chiSG=\sum_j\E C_{ij}^2=1/(1-\kpost)$. This
+sector is $-6\kpost/(1-\kpost)$: \emph{the spin-glass susceptibility appears directly in $\chi_4$}.
+
+\paragraph{(iijk): a worked shape sum.} $C_{ij}C_{ik}$ has charge $\{j,k\}$, so the signal is the pair path from $j$ to $k$,
+$\Lambda_{jk}=c_2^{L_{jk}}\prod\sigma$. The path from $i$ meets the path $j$--$k$ at a junction, and the evaluation depends on the
+junction:
+\begin{itemize}
+\item \emph{Variable junction $P\notin\{j,k\}$}, at distance $\ell\ge0$ from $i$, with branches of lengths $L_1,L_2\ge1$ through
+different clauses at $P$. Then $C_{ij}C_{ik}=C_{iP}^2\,C_{Pj}C_{Pk}=c_2^{2\ell}\,C_{jk}$, and $\Enu[C_{jk}\Lambda_{jk}]=c_2^{2(L_1+L_2)}$.
+The number of such configurations per $i$ is $(6\alpha)^{\ell+L_1+L_2}$ (for $\ell=0$: $\E d(d-1)=(3\alpha)^2$ ordered pairs of clauses at
+$i$, two variables each, then $(6\alpha)^{L_1-1}(6\alpha)^{L_2-1}$). Sum: $\sum_{\ell\ge0}\kpost^\ell\bigl(\frac{\kpost}{1-\kpost}\bigr)^2=\frac{\kpost^2}{(1-\kpost)^3}$.
+\item \emph{$k$ (or $j$) on the path from $i$ to $j$} ($P=k$): $C_{ij}C_{ik}=C_{ik}^2C_{kj}$, with $\ell=L_{ik}\ge1$ and $L_1\ge1$:
+$\frac{\kpost}{1-\kpost}\cdot\frac{\kpost}{1-\kpost}$, twice.
+\item \emph{Clause junction}: the three branches leave a clause $b$ through its three variables, with lengths $\ell',L_1',L_2'\ge0$
+beyond $b$. Then $C_{ij}C_{ik}=C_{iP'}^2\,c_2^2\,\sigma_b^{P'w}\sigma_b^{P'z}C_{wj}C_{zk}=c_2^{2\ell'}\,c_2\,C_{jk}$ (one factor $c_2$ for the clause
+junction, since $\sigma^{P'w}\sigma^{P'z}=\sigma^{wz}$), the count is $6\alpha(6\alpha)^{\ell'+L_1'+L_2'}$, and the sum is $\kpost c_2/(1-\kpost)^3$.
+\end{itemize}
+Altogether, with multiplicity $6$ and $\kappa=-2C_{ij}C_{ik}$,
+\begin{equation}
+ \text{(iijk)}=-12\Bigl[\frac{\kpost^2}{(1-\kpost)^3}+\frac{2\kpost^2}{(1-\kpost)^2}+\frac{c_2\kpost}{(1-\kpost)^3}\Bigr].
+\end{equation}
+
+\paragraph{(ijkl): bridges and the double spider.} Four distinct variables have charge four, and all three charge-four
+shapes contribute.
+\begin{itemize}
+\item \emph{The $c_2$ part} (shapes (a) and (b)). By \cref{ex:fourpoint}, for the topology $ij|kl$ with junctions $P\ne Q$ the
+cumulant is $-2C_{ij}C_{kl}C_{PQ}^2$, and the signal is the pair of disjoint paths $i$--$j$, $k$--$l$ (shape (a); the other two
+pairings would use the bridge twice and are not choices). The bridge enters \emph{squared}: an SG-type link. For $P=Q$ (a star)
+the cumulant is $-2\prod C$ and the signal is the cross (b$_1$) or, if the junction is one of the four variables, the claw
+(b$_2$). Summing over geometries with $A_v=1/(1-\kpost)$ (the sum of all line weights from a variable),
+\begin{equation}
+ \text{(ijkl)}_{c_2}=-2S_H,\qquad
+ \begin{aligned}[t]S_H={}&3\Bigl[\frac{(A_v^2-1)^2\kpost}{1-\kpost}+\frac{2A_v^2\kpost c_2(A_v^2-1)}{1-\kpost}+\frac{(A_v^2\kpost c_2)^2}{1-\kpost}\Bigr]\\
+ &+\bigl[(A_v-1)^4+4(A_v-1)^3\bigr].\end{aligned}
+\end{equation}
+The bracket multiplied by $3$ collects the H-shaped geometries (three pairings; the terms with $c_2$ have one or two clause
+junctions), the last bracket the crosses and claws.
+\item \emph{The $c_3$ part} (shape (c)): $108\alpha^2c_3^4/(1-\kpost)^5$, i.e.\ exactly $3\chi_3^2/\chi_2$.
+\end{itemize}
+
+\paragraph{Check.} The sum of all sectors equals \eqref{eq:chi4post} identically in $(\kpost,c_2)$
+(\texttt{Code/checks/sectors.py}). \Cref{tab:sectors} lists the sectors at point A.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lllr}\toprule
+sector & shape & closed form & point A\\\midrule
+(iiii) & empty & $-2$ & $-2.000$\\
+(iiij) & pair path & $-8\kpost/(1-\kpost)$ & $-1.028$\\
+(iijj) & empty (SG) & $-6\kpost/(1-\kpost)$ & $-0.771$\\
+(iijk) & pair path & $-12\bigl[\frac{\kpost^2}{(1-\kpost)^3}+\frac{2\kpost^2}{(1-\kpost)^2}+\frac{c_2\kpost}{(1-\kpost)^3}\bigr]$ & $-0.489$\\
+(ijkl), $c_2$ & (a), (b) & $-2S_H$ & $-0.040$\\
+(ijkl), $c_3$ & (c) & $108\alpha^2c_3^4/(1-\kpost)^5=3\chi_3^2/\chi_2$ & $1476.196$\\\midrule
+total & & \eqref{eq:chi4post} & $1471.868$\\\bottomrule
+\end{tabular}
+\caption{Sectors of $\chi_4$ for the posterior at point A. The double spider dominates $\chi_4$ but is exactly reducible; the
+quartic Landau coefficient is the sum of the small sectors, $24d\,\chi_2^4=\chi_4-3\chi_3^2/\chi_2=-4.328$.}\label{tab:sectors}
+\end{table}
+
+\subsection{Quenched versus annealed: a total-cumulance identity}
+Let $J_4$ be the value of $\chi_4$ that would reproduce the annealed quartic coefficient,
+$J_4=24d_{\mathrm{ann}}\chi_2^4+3\chi_3^2/\chi_2$. Then \eqref{eq:dpost} is equivalent to
+\begin{equation}
+ \chi_4=J_4-3S,\qquad S=\frac{2\kpost^2(1+c_2)^2}{(1-\kpost)^5}>0 .
+\end{equation}
+The form \enquote{annealed minus three times a positive variance} is that of the law of total cumulance,
+$\kappa_4(\text{joint})=\E\,\kappa_4(\cdot\,|\,F)+3\Var\,\kappa_2(\cdot\,|\,F)$ when the conditional mean vanishes, which suggests the
+interpretation $S=N\Var_F(N\Var q)$: the instance-to-instance fluctuation of the overlap susceptibility. The pieces fit: the
+fluctuation of $N\Var q=\frac1N\sum_{ij}C_{ij}$ comes from pairs of overlapping paths, whose covariance is controlled by the squared
+correlations along the shared segment, i.e.\ again by the spin-glass susceptibility, and $S$ diverges like $(1-\kpost)^{-5}$.
+\begin{statusbox}[Status]
+The identity $\chi_4=J_4-3S$ with the stated $S$ is exact. The identification of $S$ with $N\Var_F(N\Var q)$, and of $J_4$ with the
+fourth cumulant of the joint (instance $\times$ thermal) law of $Nq$, has not been checked independently; it would follow if the
+annealed free entropy generated the joint cumulants, which needs an argument (for the posterior, $Z_F$ itself fluctuates).
+\end{statusbox}

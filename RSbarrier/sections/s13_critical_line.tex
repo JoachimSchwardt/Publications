@@ -1,0 +1,103 @@
+%==================================================================================================
+\section{Simplifications on the zero-field line}\label{sec:critline}
+%==================================================================================================
+On the zero-field line $c_1=0$ the theory simplifies drastically. This section collects the simplifications, derives the
+decomposition of the bowl and the tilt into local quantities, and discusses the two class-2 families of the earlier notes as
+examples of fourth-order physics.
+
+\subsection{What drops out}
+With $c_1=0$:
+\begin{enumerate}
+\item \textbf{No caps.} Every shape with $n_1>0$ vanishes (\cref{tab:catalog}). Only pair paths, spiders and the three
+charge-four shapes remain up to fourth order.
+\item \textbf{No linear term.} $g=0$ and $\qp=0$ for every polarity-blind liquid (C1). The expansion points $q=0$ and $q=\qp$
+coincide, $(g,A,B,D)=(0,a,b,d)$, and the cubic barrier is simply $a^3/54b^2$.
+\item \textbf{Quiet planting.} Neutral statistics have their null values (C0): $Q_0$, $\lSG$, the clause-type statistics of the
+measure, the reconstruction parameter $D$, the location of the clustering transition. Everything about the measure that enters
+the shapes can be computed on \emph{random} instances.
+\item \textbf{Odd sectors with a single charge vanish.} In $\chi_3$, the repeated-index terms vanish; in $\chi_5$, the terms with a
+single odd index vanish, and so on.
+\item \textbf{Symmetric wedge cross-section.} The posterior coefficients are even in $c_1$ at fixed $c_3$; on the line itself, the
+only asymmetry of the wedge (through $c_3(\delta)$) is absent.
+\end{enumerate}
+For the posterior one has in addition $m_i\equiv0$ on every instance (exact zero-field fixed point), so all cumulants reduce to
+moments with the simple pairing formulas of \cref{sec:chi4sectors}.
+
+\subsection{Bowl and tilt as local quantities}
+\paragraph{Bowl.} Inserting \eqref{eq:pathcorr} into the pair-path sum and factorising the transfers \eqref{eq:onestep},
+$\chi_2\simeq(1-Q_0)/(1-\keff)$.
+\paragraph{Tilt.} By (C3) only spiders contribute to $\chi_3$; with \eqref{eq:spidermeasure},
+\begin{equation}
+ \chi_3=6\alpha c_3\,\Enu\Bigl[\kappa_3^{\mathrm{loc}}(\tau)\prod_{\mathrm{legs}}\Bigl(\sum_{L\ge0}(6\alpha c_2)^L\prod_{e\le L}\sigma_eT_e\Bigr)\Bigr]
+ \simeq\frac{6\alpha c_3\,\hat C_3'}{(1-\keff)^3},\qquad \hat C_3'=\Enu\kappa_3^{\mathrm{loc}}(\tau),
+\end{equation}
+where the end factors of the legs are absorbed in the definition of the local vertex (the legs end on cavity fields entering
+$b_0$). In $b=\chi_3/6\chi_2^3$ the leg factors $(1-\keff)^{-3}$ cancel:
+\begin{equation}
+ \boxed{\;a\simeq\frac{1-\keff}{1-Q_0},\qquad b\simeq\alpha c_3\,\hat C_3,\qquad \hat C_3=\frac{\hat C_3'}{(1-Q_0)^3},\qquad
+ \Delta_3\simeq\frac{(1-\keff)^3}{54\,\alpha^2c_3^2\,\hat C_3^2\,(1-Q_0)^3}\;} \label{eq:decomp}
+\end{equation}
+$\hat C_3$ is the connected parity correlation of a clause per unit local susceptibility. The planted signal enters only through
+$c_2$ (inside $\keff$) and $c_3$; everything else is a property of $p_f$ on null instances. A measure can lower the cubic barrier
+only by raising the sign-aligned pair transfer $\keff$, by raising the parity correlation $\hat C_3$, or by lowering $Q_0$.
+Frozen local fields deepen the bowl: they reduce $1-Q_0$ but also reduce $\hat C_3'$ by about $(1-Q_0)^3$, so $\hat C_3$ is nearly
+field independent and $Q_0$ acts on the bowl only.
+
+\paragraph{Class 1 as a check.} At zero cavity fields, $\sigma T=\kappa_2^{(1)}/(1-\varphi_1^2)$, $\kappa_3^{\mathrm{loc}}=\kappa_3^{(1)}$ and
+$Q_0\simeq3\alpha\varphi_1^2$ (each clause sends $u\simeq\varphi_1$ in literal units, so $m_i\simeq\varphi_1\sum_{b\ni i}s_b^i$), and
+\eqref{eq:decomp} reduces to the annealed formulas \eqref{eq:annzf}. With the full RS values (\cref{tab:class1}) the decomposition
+agrees with $a=1/\chi_2$, $b=\chi_3/6\chi_2^3$ to $10^{-3}$ for all class-1 measures computed, and $\Delta_\chi/\Delta_{\mathrm{RS}}=0.97$--$0.98$ near the
+class-1 optimum: the missing few percent are the quartic term.
+
+\input{tables/table_class1.tex}
+
+\paragraph{Reading the table.} (i) $\qp$ vanishes for every measure, as (C1) predicts. (ii) The one-step decomposition is accurate
+for all these measures. (iii) The posterior satisfies Nishimori, $\keff=\lSG=\kpost$, and saturates the Cauchy--Schwarz bound of
+\cref{sec:cs}. (iv) Near the class-1 optimum ($0.90$ and $0.97\,\td$) the bowl is only $a\approx0.85$, using $\lSG\approx0.27$, far from
+the spin-glass instability; the liquid ends by clustering at a parity correlation $\hat C_3'\approx0.43$.
+
+\subsection{Fourth order on the zero-field line}
+At fourth order the shapes are (a) two pair paths, (b) crosses and claws, (c) double spiders. Their roles:
+\begin{itemize}
+\item \textbf{(c) double spider.} Two parity vertices joined by a line. In a measure in which the two clauses interact only through
+the line (all class-1 measures at zero cavity fields, exactly for the posterior), this shape is one-particle reducible and is
+removed by the subtraction $-3\chi_3^2/\chi_2$ (\cref{sec:posterior4}). A coupling that adds a \emph{direct} interaction between the
+parities of the two clauses turns it into a genuine 1PI vertex.
+\item \textbf{(a), (b) bridges.} Their measure side contains squared correlations across the bridge between the two pairs
+(\cref{ex:fourpoint}): spin-glass links. They produce the singular part of $d$ when $\lSG\to1$.
+\end{itemize}
+The two class-2 families of the earlier notes act on exactly these two classes.
+
+\paragraph{The parity star.} $f=\sum_a\mu_{k_a}-\gamma\sum_{a<b,\,\partial a\cap\partial b\ne\emptyset}P_aP_b$ with $P_a=\prod_{j\in\partial a}\tau_a^j$.
+For two clauses sharing $j$, $P_aP_b=J_aJ_b\prod_lx_l$ over the four other variables ($x_j^2=1$): a neutral product with planted
+mean $c_3^2q^4$ at overlap $q$, i.e.\ the double spider with $L_0=0$ and zero legs. Each variable has $\E\binom{d_i}2=(3\alpha)^2/2\approx82$
+pairs of clauses, so the annealed estimate of its effect on $V$ is
+\begin{equation}
+ \delta V(q)\simeq-\gamma\,\frac{(3\alpha)^2}2\,c_3^2\,q^4=-52.5\,\gamma\,q^4 .
+\end{equation}
+At $\gamma=-0.015$ this is $+0.79q^4$; the RS computation gives $\delta d=0.95$ (effective quartic coefficient). The bowl gets worse
+(the colder clause weights are no longer needed; over the scan $\keff$ drops from $0.160$ at $\gamma=0$ to $0.096$ at $\gamma=-0.02$), and the cubic barrier rises, but the full RS
+barrier falls by $8\%$ because the positive quartic term steepens $V$ beyond $q\approx0.15$. The glass sets in at the same parity
+correlation $\hat C_3'\approx0.40$--$0.44$ as in class 1 (\cref{tab:step3}).
+
+\input{tables/table_step3.tex}
+
+\paragraph{The pair-path coupling.} With $w_a^j=\tau_a^j(\tau_a^i+\tau_a^k)$, and since $\tau_a^j\tau_b^j=s_a^js_b^j$,
+\[
+ \gamma_W\sum_j\sum_{a<b\ni j}w_a^jw_b^j=\gamma_W\sum_{\text{paths }i\text{--}a\text{--}j\text{--}b\text{--}k}\sigma_a^{ij}\sigma_b^{jk}\,x_ix_k :
+\]
+a two-body coupling between second neighbours
+with the sign of the path, i.e.\ exactly along the pair-path signal direction $\Lambda_{ik}\propto c_2^2\sigma\sigma$. It raises the
+aligned pair correlations and moves the bowl along the Kesten--Stigum frontier ($a$ from $0.850$ to $0.737$ as $\lSG$ rises from $0.27$
+to $0.93$, \cref{tab:step4}). It is paid for at fourth order: $d$ falls from $-0.16$ to $-0.60$ and to about $-2.7$ near $\lSG\to1$.
+This is the same mechanism as the singular term of the posterior's $d$: aligned pair correlations near the spin-glass instability
+feed the bridge shapes (a), (b), whose SG links diverge. The two couplings are complementary (the star makes $d$ positive, the
+pair-path coupling buys back bowl); combined, the RS barrier at the liquid edge is $0.00456$ ($-12\%$ from class 1).
+
+\input{tables/table_step4.tex}
+
+\paragraph{The quartic order is the right working approximation.} Wherever the quartic polynomial has a saddle, $\Delta_4$ reproduces the
+fixed-overlap RS barrier to within $1.7\%$, whereas the cubic estimate is off by $-37\%$ to $+24\%$ (\cref{tab:step4}). The quartic
+coefficient is a small difference of large terms ($\chi_4/\chi_2^4\approx282$ against $3\chi_3^2/\chi_2^5\approx287$ for class 1), so it must
+be computed by exact jets, not by approximate shape sums; the posterior computation of \cref{sec:posterior4} shows the same
+cancellation in closed form.

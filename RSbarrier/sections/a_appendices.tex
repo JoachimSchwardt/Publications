@@ -1,0 +1,124 @@
+%==================================================================================================
+\section{Lagrange inversion and the Landau coefficients}\label{app:lagrange}
+%==================================================================================================
+Let $\Phi(h)-\Phi(0)=\sum_{n\ge1}\chi_nh^n/n!$ and $\delta q=q-\qp=\Phi'(h)-\chi_1=\sum_{n\ge1}\chi_{n+1}h^n/n!$. Inverting the power series,
+\begin{equation}
+ h(\delta q)=\frac{\delta q}{\chi_2}-\frac{\chi_3}{2\chi_2^3}\,\delta q^2+\frac{3\chi_3^2-\chi_2\chi_4}{6\chi_2^5}\,\delta q^3+O(\delta q^4).
+\end{equation}
+\emph{Derivation of the second coefficient:} insert $h=\delta q/\chi_2+\beta_2\delta q^2$ into $\delta q=\chi_2h+\frac12\chi_3h^2+\dots$; the
+$\delta q^2$ terms are $\chi_2\beta_2+\chi_3/2\chi_2^2$, which must vanish. The third follows in the same way. Integrating $V'=-h$ from $\qp$,
+\begin{equation}
+ V=-\frac{\delta q^2}{2\chi_2}+\frac{\chi_3}{6\chi_2^3}\delta q^3+\frac{\chi_2\chi_4-3\chi_3^2}{24\chi_2^5}\delta q^4+\dots,
+\end{equation}
+in agreement with \cref{prop:landau}. In general, $-V'=h$ is the compositional inverse of $\Phi'-\chi_1$, and the Lagrange inversion formula
+gives its coefficients as sums over trees (equivalently, partial Bell polynomials in the $\chi_n$); the numbers $1,3,10,15,105$ of
+\eqref{eq:Vn} are the corresponding tree counts. \texttt{Code/checks/lagrange.py} verifies \eqref{eq:Vn} to sixth order by comparing the
+repeated-derivative formulas with the direct inversion.
+
+%==================================================================================================
+\section{Laplace and Fourier inversion}\label{app:fourier}
+%==================================================================================================
+\paragraph{Laplace.} The two-sided bound of \cref{sec:legendre} gives \eqref{eq:legendre} up to $O(\ln N/N)$ for each instance, provided the
+maximiser is unique; self-averaging of $\frac1N\ln Z_F(q)$ (in the RS liquid) allows exchanging the instance average with the maximum.
+\paragraph{Fourier.} For any real $h_*$, since $Z_F(h)$ is an entire function of $h$ and $e^{-hNq}Z_F(h)$ is $\pi\mathrm i$-periodic in $h$
+(because $Nq$ is even or odd together with $N$),
+\[
+ Z_F(q)=\frac1{\pi\mathrm i}\int_{h_*-\mathrm i\pi/2}^{h_*+\mathrm i\pi/2}e^{-hNq}Z_F(h)\,\dd h .
+\]
+Choose $h_*=h(q)$, the real solution of $\Phi'(h)=q$. On the vertical line $h=h_*+\mathrm i\theta$ the exponent
+$N[\Phi(h)-hq]$ has a stationary point at $\theta=0$ with second derivative $-N\Phi''(h_*)$ in $\theta$. If $\Phi''(h_*)>0$ (concave part of $V$)
+this is a maximum along the contour and Laplace's method gives $\frac1N\ln Z_F(q)=\Phi(h_*)-h_*q+O(\ln N/N)$. If $\Phi''(h_*)<0$ (convex part,
+the liquid branch continued beyond its spinodal) the contour has to be deformed through the saddle along its steepest-descent direction;
+the exponential order is unchanged, only the prefactor changes. This presupposes that the liquid branch of $\Phi$ is analytic in a
+neighbourhood of the real segment used, which is the content of the RS fixed-overlap computation.
+
+%==================================================================================================
+\section{Cumulant combinatorics}\label{app:cumulants}
+%==================================================================================================
+\paragraph{Joint cumulants.} For random variables $X_1,\dots,X_n$,
+\[
+ \kappa(X_1,\dots,X_n)=\sum_\pi(\abs\pi-1)!\,(-1)^{\abs\pi-1}\prod_{B\in\pi}\E\prod_{i\in B}X_i ,
+\]
+the sum over set partitions $\pi$. Cumulants are multilinear, which gives $\kappa_n(\sum_ix_i)=\sum_{i_1\dots i_n}\kappa(x_{i_1},\dots,x_{i_n})$ and hence
+\eqref{eq:chin}. If all means vanish, the fourth cumulant is $\E[1234]-\E[12]\E[34]-\E[13]\E[24]-\E[14]\E[23]$; third moments do not enter.
+
+\paragraph{Repeated indices for $\pm1$ variables.} With $x^2=1$ and zero means: $\kappa(x,x)=1$, $\kappa(x,x,x,x)=1-3=-2$,
+$\kappa(x_i,x_i,x_i,x_j)=C_{ij}-3C_{ij}=-2C_{ij}$, $\kappa(x_i,x_i,x_j,x_j)=1-1-2C_{ij}^2$, $\kappa(x_i,x_i,x_j,x_k)=C_{jk}-C_{jk}-2C_{ij}C_{ik}$.
+
+\paragraph{Multiplicities in $\chi_4$.} In the ordered sum over $(i_1,i_2,i_3,i_4)$ the pattern $iiij$ (one index thrice) occurs in $4$
+position patterns, $iijj$ in $3$ (splits of four positions into two pairs; the ordered sum over $i\ne j$ covers both labellings), $iijk$ in
+$\binom42=6$, and $ijkl$ once per ordered tuple of distinct indices.
+
+\paragraph{Charges of cumulants.} Under $G_v$ each moment $\avg{x_{i_1}\cdots x_{i_m}}$ is multiplied by $(-1)^{\#\{k:i_k=v\}}$. In a cumulant
+every term is a product of moments over the blocks of a partition of the indices, so it is multiplied by the same sign. Hence the charge of
+a cumulant is the set of indices occurring an odd number of times.
+
+\paragraph{Tree Ising identity.} In a zero-field Ising model on a tree the bond variables $x_ux_v$ ($(u,v)$ an edge) are independent with means
+$t_{uv}$, so $\avg{\prod_{v\in S}x_v}$ is the product of $t$ over the edges in the symmetric difference of any pairing of $S$ by paths
+(independent of the pairing), and vanishes if $\abs S$ is odd. This gives \eqref{eq:fourpointIsing}.
+
+%==================================================================================================
+\section{Algebra of the sign polynomials}\label{app:signalgebra}
+%==================================================================================================
+With $s_i^2=1$:
+\begin{itemize}
+\item $e_1^2=\sum_is_i^2+2\sum_{i<j}s_is_j=3+2e_2$;
+\item $e_1e_2=\sum_is_i\sum_{j<k}s_js_k$: for each pair $\{j,k\}$ the term $i\notin\{j,k\}$ gives $e_3$ (three pairs, so $3e_3$), the terms
+$i=j$ and $i=k$ give $s_k+s_j$; summed over the three pairs each $s_l$ appears twice, so $e_1e_2=2e_1+3e_3$;
+\item $e_1e_3=\sum_i\prod_{j\ne i}s_j=e_2$, $e_2e_3=e_1$, $e_3^2=1$;
+\item $e_2^2=3+2\sum(\text{products of two different pairs})=3+2e_2$, since $(s_1s_2)(s_1s_3)=s_2s_3$ etc.;
+\item $e_1^3=e_1(3+2e_2)=3e_1+2(2e_1+3e_3)=7e_1+6e_3$;
+\item $e_1^2e_2=(3+2e_2)e_2=3e_2+2(3+2e_2)=6+7e_2$;
+\item $e_1^4=(3+2e_2)^2=9+12e_2+4(3+2e_2)=21+20e_2$.
+\end{itemize}
+With $\E e_k=\binom3kc_k$ these give the moment table of \cref{sec:annealed}; e.g.\ $\E e_1^2e_2=6+21c_2$ and $\E e_1^4=21+60c_2$.
+
+%==================================================================================================
+\section{Jets: exact field derivatives in population dynamics}\label{app:jets}
+%==================================================================================================
+\paragraph{What a jet is.} The susceptibilities are derivatives with respect to the source: $\chi_n=\E[\partial_h^{n-1}m]$ at $h=0$, because
+$\Phi'(h)=\E m$ per variable and derivatives commute with the average. Every quantity in the cavity iteration (a message, a normalisation, a
+magnetisation) is a smooth function $X(h)$; its jet of order three at $h=0$ is $\bar X=(X,X',X'',X''')$, i.e.\ its Taylor polynomial truncated
+after $h^3$ (forward-mode automatic differentiation). Jets are added, multiplied and divided by the rules of Taylor polynomials:
+\begin{align}
+ \overline{XY}&=\bigl(XY,\ X'Y+XY',\ X''Y+2X'Y'+XY'',\ X'''Y+3X''Y'+3X'Y''+XY'''\bigr),\\
+ \overline{X/Y}&=(Q,Q',Q'',Q''')\quad\text{with}\quad Q=\tfrac XY,\quad Q'=\tfrac{X'-QY'}Y,\notag\\
+ &\hphantom{{}=(Q,Q',Q'',Q''')\quad\text{with}\quad}Q''=\tfrac{X''-2Q'Y'-QY''}Y,\quad Q'''=\tfrac{X'''-3Q''Y'-3Q'Y''-QY'''}Y .\notag
+\end{align}
+\paragraph{How they are used.} The source enters each variable update only through $e^{\pm h}$, with jets $(1,\pm1,1,\pm1)$. Every population
+member stores jets instead of numbers, every update is done in jet arithmetic, and the magnetisation of a freshly built member is the jet
+$(m,\partial m,\partial^2m,\partial^3m)$, whose population averages give $\qp,\chi_2,\chi_3,\chi_4$. For class 1 with field-parametrised
+messages one carries $(h,h',h'',h''')$ and the analytic derivatives of $u(y_j,y_k)$; with $m=\tanh h$,
+$\chi_2=\E[(1-m^2)h']$, $\chi_3=\E[(1-m^2)h''-2m(1-m^2)h'^2]$, and so on.
+\paragraph{Convergence and precision.} The derivative parts iterate linearly; their mean contracts by $\keff$ per generation and their
+fluctuations by $\lSG$, so the jets converge whenever the liquid is stable, slowly and noisily as $\lSG\to1$. There is no finite-difference
+error. Finite differences in $h$ are dangerous because of the nearby field spinodal $h_{\mathrm{sp}}=a^2/12b$ ($\approx0.04$ at the class-1
+optimum): already at $h=\pm0.01$ a central difference for $\chi_4$ is $10\%$ off. Since $d$ is a small difference of large terms, the
+statistical precision of $\chi_4$ matters: $\delta d\approx\delta\chi_4/(24\chi_2^4)$.
+
+%==================================================================================================
+\section{Earlier numerical results}\label{app:numerics}
+%==================================================================================================
+\paragraph{Susceptibilities from Metropolis.} The aim of \enquote{step 2} of the class-2 note was a barrier estimate from simulation alone.
+At reachable sizes the liquid is close to its barrier ($N\Delta\approx5$ at $N=800$), so the estimator measures $\avg q$ and $N\Var q$ at
+negative fields, fits $h(q)=aq-3bq^2+cq^3$ (the Landau expansion itself, which, unlike $q(h)$, is not limited by the field spinodal), and
+continues to positive $q$. Metropolis reproduces the RS overlap fluctuations within errors and the RS response to $1.6\%$, but the
+extracted barrier comes out $20$--$25\%$ low (\cref{tab:step2}): the small offset of the response is amplified by the extrapolation to the
+saddle. For screening, the cavity route is far cheaper and exact within RS.
+
+\input{tables/table_step2.tex}
+
+\paragraph{Scripts used for the internal checks of this note} (directory \texttt{Code/checks/}):
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+script & checks\\\midrule
+\texttt{lagrange.py} & Landau coefficients to sixth order against direct series inversion\\
+\texttt{annealed.py} & annealed $g,A,B,D$ for general CTD and Walsh ratios\\
+\texttt{posterior\_exact.py} & exact posterior $\chi_4$, $d$, singular part, $S$\\
+\texttt{sectors.py} & sector decomposition of $\chi_4$ against the closed form\\
+\texttt{de\_beta.py} & message expansion, $\kappa_3$, $\btil$ and the variance-equation consistency\\
+\texttt{pd\_jets.py} & jet population dynamics for $\chi_2,\chi_3,\chi_4$ of the posterior\\
+\texttt{pd\_wedge.py} & plain population dynamics near the wedge boundary\\
+\texttt{wedge\_numbers.py}, \texttt{wedge\_curves.py} & wedge boundaries (LO, DE, annealed); writes \texttt{data/wedge\_*.dat}\\\bottomrule
+\end{tabular}
+\end{center}

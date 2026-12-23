@@ -1,0 +1,128 @@
+%==================================================================================================
+\section{Barriers, spinodals, and why they bound local algorithms}\label{sec:barrier}
+%==================================================================================================
+
+\subsection{Barrier formulas}
+\paragraph{Cubic, no linear term.} For $V=-\frac a2q^2+bq^3$ (around $\qp$), \eqref{eq:master} gives
+$\qs=a/3b$ and $\Delta_3=a^3/54b^2$. The bowl enters cubed and the tilt squared: a $10\%$ smaller bowl lowers the barrier
+by $27\%$, a $10\%$ larger tilt by $17\%$.
+
+\paragraph{Cubic with a linear term.} For $V=gq-\frac A2q^2+Bq^3$ (around $q=0$) with $A,B>0$,
+$V'(q)=g-Aq+3Bq^2$ vanishes at
+\begin{equation}
+ q_\mp=\frac{A\mp\sqrt{A^2-12Bg}}{6B} .
+\end{equation}
+The smaller root $q_-$ is the liquid (a local maximum of $V$, $V''<0$) and $q_+$ the saddle. Since
+$V'=3B(q-q_-)(q-q_+)$,
+\begin{equation}
+ V(q_+)-V(q_-)=3B\int_{q_-}^{q_+}(q-q_-)(q-q_+)\,\dd q=-\frac B2\,(q_+-q_-)^3 ,\qquad q_+-q_-=\frac{\sqrt{A^2-12Bg}}{3B},
+\end{equation}
+and therefore
+\begin{equation}
+ \boxed{\;\Delta=\frac{\bigl(A^2-12Bg\bigr)^{3/2}}{54\,B^2},\qquad\text{spinodal: }A^2=12Bg .\;} \label{eq:Deltag}
+\end{equation}
+For $g=0$ this is $A^3/54B^2$. At the spinodal the liquid maximum and the saddle merge at $q=A/6B$, the barrier vanishes
+like $\varepsilon^{3/2}$ in the distance $\varepsilon$ to the spinodal, and beyond it $V$ is monotone near $q=0$: nothing
+holds the measure at small overlap. A field $h$ on the overlap simply adds to $g$, so the \emph{field spinodal} of the
+zero-field liquid is $h_{\mathrm{sp}}=a^2/12b$, the maximum of $h(q)=aq-3bq^2$.
+
+\paragraph{Quartic.} For $V=-\frac a2q^2+bq^3+dq^4$, $V'/q=-a+3bq+4dq^2$, and the saddle is its first positive root,
+\begin{equation}
+ q_4=\frac{-3b+\sqrt{9b^2+16ad}}{8d},\qquad \Delta_4=-V(q_4). \label{eq:Delta4}
+\end{equation}
+If $9b^2+16ad<0$ (possible for $d<0$) the truncated potential has no saddle. To first order in $d$, $q_4\simeq\frac
+a{3b}-\frac{4da^2}{27b^3}$ and, since $V'(q_4)=0$ makes the shift of the saddle a second-order effect,
+\begin{equation}
+ \Delta_4\simeq\frac{a^3}{54b^2}-\frac{d\,a^4}{81\,b^4} .
+\end{equation}
+A negative $d$ \emph{raises} the barrier. At point A, the exact posterior value $d=-0.1112$ (\cref{sec:posterior4}) raises
+$\Delta$ from $1.725\times10^{-3}$ to $1.741\times10^{-3}$.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=0.42\textwidth,xmin=-0.05,xmax=0.32,ymin=-0.006,ymax=0.004,
+ xlabel={$q$},ylabel={$V(q)-V(0)$},legend pos=south west,legend style={font=\footnotesize},
+ tick label style={font=\footnotesize},scaled y ticks=false,yticklabel style={/pgf/number format/fixed}]
+ \addplot[blue!70!black,thick,domain=-0.05:0.32,samples=120] {-0.886/2*x^2+2.733*x^3};
+ \addlegendentry{$g=0$}
+ \addplot[orange!80!black,thick,domain=-0.05:0.32,samples=120] {0.012*x-0.886/2*x^2+2.733*x^3};
+ \addlegendentry{$g=0.012$}
+ \addplot[red!70!black,thick,domain=-0.05:0.32,samples=120] {0.0239*x-0.886/2*x^2+2.733*x^3};
+ \addlegendentry{$g=A^2/12B$}
+\end{axis}
+\end{tikzpicture}
+\caption{The cubic potential $gq-\frac A2q^2+Bq^3$ with the posterior values $A=0.886$, $B=2.733$ of point A, for three
+linear terms. As $g$ grows the liquid maximum moves to positive $q$ and approaches the saddle; at $g=A^2/12B$ they merge
+(spinodal). Off the zero-field line the role of $g$ is played by $3\alpha c_1^2$.}\label{fig:cubicg}
+\end{figure}
+
+\subsection{Benchmarks}
+The barrier is measured in nats per variable. Empirical running times of \tsat{} on planted instances at point A grow like
+$(1+10^{-b_{\mathrm{T}}})^N$, i.e.\ $\Delta=\ln(1+10^{-b_{\mathrm{T}}})$ in the parametrisation of the class-1 notes. The benchmarks quoted there
+are $\Delta=0.0091$ (\tsat{} slope), $0.0063$ (fit at $N\simeq1500$) and $0.0045$ ($N\simeq2000$). The best class-1 RS barrier
+is $\Delta^\ast\simeq0.0051$, and class-2 couplings lower it to $0.00456$ (\cref{sec:critline}).
+
+\subsection{The flow argument}\label{sec:flow}
+Let $(x_t)$ be a Markov chain on assignments that is reversible with respect to $p_f$ and changes at most $k=O(1)$
+variables per step, so that $Nq$ changes by at most $2k$. Let $X=\{x:\ q(x)<\qs\}$ be the assignments below the saddle and
+$\partial X=\{x\in X:\ q(x)\ge\qs-2k/N\}$ those from which one step can leave $X$. The equilibrium probability flow out of $X$
+per step is
+\begin{equation}
+ Q(X,X^c)=\sum_{x\in X,\,y\notin X}p_f(x)\,P(x,y)\le p_f(\partial X),
+\end{equation}
+since $P(x,y)=0$ unless $x\in\partial X$, and $\sum_yP(x,y)\le1$.
+
+\begin{lemma}[bottleneck, cf.\ \cite{rsb.LevinPeresWilmer}]\label{lem:bottleneck}
+Started from $p_f$ conditioned on $X$, the probability to leave $X$ within $t$ steps is at most $t\,Q(X,X^c)/p_f(X)$.
+\end{lemma}
+\begin{proof}
+Let $\pi_X=p_f(\cdot\,|\,X)$. For the chain killed on leaving $X$, $\pi_X$ is sub-invariant,
+\[
+ \sum_{x\in X}\pi_X(x)P(x,y)\le\pi_X(y)\qquad(y\in X)
+\]
+(reversibility gives $\sum_xp_f(x)P(x,y)=p_f(y)$ over all $x$, and dropping $x\notin X$ can only
+decrease the sum). By induction, the law of the killed chain at every time $s$ is dominated pointwise by $\pi_X$. The
+probability to exit at step $s$ is therefore at most
+$\sum_{x\in X,\,y\notin X}\pi_X(x)P(x,y)=Q(X,X^c)/p_f(X)$; a union bound over
+$s\le t$ gives the claim.
+\end{proof}
+With $p_f(X)\simeq e^{NV(\qp)}=1$ and $p_f(\partial X)\simeq e^{NV(\qs)}$ up to polynomial factors, the expected exit time is
+\begin{equation}
+ \tau\gtrsim\frac{p_f(X)}{p_f(\partial X)}\simeq e^{N\Delta} . \label{eq:tau}
+\end{equation}
+Reaching $x^\ast$ (at $q=1$) requires leaving $X$, so \eqref{eq:tau} lower-bounds the time to find the planted solution.
+
+\paragraph{An intuitive version.} Watch only the overlap $q_t$ of the chain. Because each step changes $q$ by $O(1/N)$, $q_t$
+moves quasi-continuously, and in quasi-equilibrium it performs a random walk in the effective landscape $-V(q)$: the
+probability of finding it at overlap $q$ is $e^{NV(q)}$. Any path from $\qp$ to $q=1$ passes through every intermediate
+shell, in particular through $\qs$, where it is exponentially unlikely to be. The time scale is the ratio of the weight
+below the saddle to the weight at the saddle, which is $e^{N\Delta}$ (Kramers). An algorithm that changes extensively many
+variables at once (e.g.\ a global restart, or BP on the whole instance) is not constrained by this argument; neither is one
+that is far from equilibrium.
+
+\subsection{The tilted plane and the holes}
+A useful picture from the class-1 notes: think of $-V(q)$ as a landscape for $q$. Near $\qp$ it rises like $\frac a2q^2$:
+entropy ($\frac12q^2$) minus the pair attraction of the measure towards $x^\ast$. Further out there is a tilt $-bq^3$
+towards the planted state, almost entirely due to the parity channel ($\alpha c_3$ times the measure's parity
+correlation). Fixing a coupling direction $\bm g$ and a temperature $T$, $\bm\mu=\bm g/T$, at high temperature
+$\varphi_k\simeq\hat g_k/(T\hat g_0)$, so $a\to1$ and $b\propto1/T$: the barrier \emph{grows} like $T^2$. From $V$ alone one would
+conclude that $T=0$ is best. But a cold ball falls into every hole of the plane: as $T$ decreases the measure clusters
+(dynamical glass transition at $\td$), and a local chain gets trapped in one cluster. $V$ does not see the holes: for $T$
+between the condensation and the dynamical transition the RS potential is still correct, because the sum over clusters
+reproduces the liquid. The optimal measure therefore sits just above the clustering point, and the bound is the minimum of
+$\Delta$ over \emph{liquids}.
+
+\begin{statusbox}[Assumptions of the barrier bound]
+\begin{enumerate}[leftmargin=1.4em]
+\item The algorithm's stationary state is (close to) a polarity-blind Gibbs measure $p_f$, and the algorithm is in
+quasi-equilibrium within the liquid, i.e.\ it equilibrates below the saddle much faster than it escapes.
+\item The algorithm changes $O(1)$ variables per step.
+\item $p_f$ is a liquid. If it is clustered, the first assumption fails: a local chain is trapped in a cluster and the
+relevant barrier is that between clusters (plausibly larger, but not computed here).
+\item The bound concerns the overlap bottleneck. Additional bottlenecks (a second barrier at large $q$, possible for
+measures that penalise strongly determined variables) only make things slower; they must be checked separately, since a
+small-$q$ expansion cannot see them.
+\end{enumerate}
+The identification of the empirical running-time exponent of \tsat{} with the minimum RS barrier over liquids is a working
+hypothesis, supported by the agreement of their orders of magnitude.
+\end{statusbox}

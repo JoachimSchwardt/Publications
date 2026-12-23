@@ -1,0 +1,184 @@
+%==================================================================================================
+\section{The counting lemma and the catalog of shapes}\label{sec:catalog}
+%==================================================================================================
+
+\subsection{Hypergraph language}
+For a choice $E$ drop the clauses with $e_b=\emptyset$ and regard the remaining $e_b$ as hyperedges on the vertex set
+$\bigcup_be_b$. The \emph{degree} of a vertex is the number of hyperedges containing it; a vertex is \emph{odd} if its
+degree is odd, and the set of odd vertices is exactly $\partial E$. The number of \emph{incidences} is
+$I=\sum_b\abs{e_b}=\sum_v\deg v$. Two hyperedges are connected if they share a vertex, which defines \emph{components}. We
+write $n_k$ for the number of hyperedges of size $k\in\{1,2,3\}$ in a component (\emph{caps}, \emph{line clauses},
+\emph{triples}). If the factor graph is a tree near the variables involved, the incidence graph (vertices and hyperedges,
+linked when $v\in e_b$) is a subgraph of the factor graph and hence a forest.
+
+\subsection{The counting lemma}
+\begin{lemma}[counting]\label{lem:count}
+On a tree, every component of a choice, with $n_1$ caps and $n_3$ triples, has
+\begin{equation}
+ \boxed{\;\abs O=2+n_3-n_1+s,\qquad s=\sum_{v\ \mathrm{even}}(\deg v-2)+\sum_{v\ \mathrm{odd}}(\deg v-1)\;} \label{eq:count}
+\end{equation}
+odd vertices. Each term of $s$ is even and nonnegative, so $s\in\{0,2,4,\dots\}$; $s=0$ iff every even vertex has degree
+$2$ and every odd vertex degree $1$.
+\end{lemma}
+\begin{proof}
+Let the component have $n=n_1+n_2+n_3$ hyperedges, $V$ vertices and $I$ incidences. Its incidence graph is a tree with $n+V$
+nodes and $I$ edges, so $I=n+V-1$. Hence
+\[
+ 2V-I=2(I-n+1)-I=I-2n+2=2+\sum_b(\abs{e_b}-2)=2+n_3-n_1 .
+\]
+On the other hand, splitting $\sum_v(2-\deg v)$ into even and odd vertices,
+\[
+ 2V-I=\sum_v(2-\deg v)=\sum_{v\ \mathrm{odd}}1-\Bigl[\sum_{v\ \mathrm{even}}(\deg v-2)+\sum_{v\ \mathrm{odd}}(\deg v-1)\Bigr]=\abs O-s .
+\]
+An even vertex has even degree $\ge2$ and an odd vertex odd degree $\ge1$, so every term of $s$ is even and nonnegative.
+\end{proof}
+
+\paragraph{Reading the lemma.} A component with $s=0$ is a tree of $n_3$ triple vertices connected by lines; it has $n_3+2$ free
+line ends (for $n_3=0$, a single line with two ends), and each free end is either a charge or a cap. Caps therefore
+\emph{remove} odd vertices (they terminate a line without creating a charge), triples \emph{add} one, and every
+\emph{variable junction} (a variable where more than two line ends meet) adds to $s$: an internal variable of degree $4$ or a
+charge of degree $3$ adds $2$. Summing \eqref{eq:count} over components,
+\begin{equation}
+ \abs A+n_1=2\,\#\text{components}+n_3+s . \label{eq:totalorder}
+\end{equation}
+We call $\abs A+n_1$ the \emph{total order} of a shape. It counts charges and caps, i.e.\ powers of $q$ and of $c_1$ in the
+Landau expansion, and every shape that can enter $V$ at total degree $K$ in $(q,c_1)$ has total order $\le K$.
+
+\subsection{Selection rules on the zero-field line}
+\begin{proposition}[selection rules, $c_1=0$, tree]\label{prop:rules}
+Let $X$ have charge $A$.
+\begin{enumerate}
+\item[(C0)] $A=\emptyset$: $\Epl X=\Enu X$.
+\item[(C1)] $A=\{i\}$: $\Epl X=0$. In particular $\qp=\Epl m_i=0$ for every polarity-blind liquid.
+\item[(C2)] $A=\{i,j\}$: only the pair path contributes, $\Epl X=c_2^L\,\Enu[X\prod_{e\in\mathrm{path}}\sigma_e]$.
+\item[(C3)] $A=\{i,j,k\}$ distinct: $\Epl X=0$ unless the three paths from $i,j,k$ meet at a clause $b_0$; then only the
+spider contributes, $\Epl X=c_3c_2^{L_1+L_2+L_3}\,\Enu[XJ_{b_0}\prod_{\mathrm{legs}}\sigma_e]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+With $n_1=0$, \eqref{eq:count} gives $\abs{O_c}\ge2$ for every component, and odd vertices of different components are
+different. (C0): no odd vertex allowed, so only the empty choice survives, with coefficient $1$. (C1): one odd vertex is not
+enough for any component. (C2): one component with $n_3=s=0$: all hyperedges pairs, $i,j$ of degree $1$, all others of
+degree $2$, i.e.\ a path, unique on a tree. (C3): one component (two would need four odd vertices). Since
+$\sum_v\deg v=2n_2+3n_3$, the number of odd vertices has the parity of $n_3$, so $n_3$ is odd, and $n_3\le\abs O-2=1$ gives
+$n_3=1$, $s=0$: one triple with three legs. If the three paths met at a variable instead, that variable would have degree $3$,
+against $s=0$.
+\end{proof}
+(C0) is quiet planting at the level of local statistics; (C1) says there is no linear term in $V$ on the zero-field line for
+any polarity-blind measure; (C2) and (C3) say that the bowl is built from the pair channel and the tilt needs exactly one
+parity vertex.
+
+\subsection{The catalog to total order four}
+By \eqref{eq:totalorder}, a shape of total order $\le4$ is one of: a single line ($2$), a single component with one triple
+($3$), and at order $4$ either two lines, or one component with two triples, or one component with a single variable
+junction. Each free end is a charge or a cap. \Cref{tab:catalog} lists all of them, \cref{fig:charge4} draws the charge-four
+shapes of the zero-field line.
+
+\begin{table}[t]\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cp{3.3cm}lp{4.6cm}l}\toprule
+total order & structure & $(\abs A,n_1)$ & name & signal weight\\\midrule
+$2$ & one line & $(2,0)$ & pair path & $c_2^L$, $L\ge1$\\
+ & & $(1,1)$ & field line & $c_1c_2^L$, $L\ge0$\\
+ & & $(0,2)$ & closed capped line & $c_1^2c_2^L$, $L\ge0$\\\midrule
+$3$ & one triple, three legs & $(3,0)$ & spider & $c_3c_2^{L_1+L_2+L_3}$\\
+ & & $(2,1)$ & capped spider & $c_1c_3c_2^{\sum L}$\\
+ & & $(1,2)$ & Y-cap & $c_1^2c_3c_2^{\sum L}$\\
+ & & $(0,3)$ & tripod & $c_1^3c_3c_2^{\sum L}$\\\midrule
+$4$ & two lines & $(4,0)$ & (a) two pair paths & $c_2^{L+L'}$\\
+ & & $(3,1)$ & pair path $+$ field line & $c_1c_2^{L+L'}$\\
+ & & $(2,2)$ & two field lines; pair path $+$ closed capped line & $c_1^2c_2^{L+L'}$\\
+ & & $(1,3)$ & field line $+$ closed capped line & $c_1^3c_2^{L+L'}$\\
+ & & $(0,4)$ & two closed capped lines & $c_1^4c_2^{L+L'}$\\
+ & two triples joined by a line $L_0\ge0$ & $(4-n_1,n_1)$ & (c) double spider, $n_1$ legs capped & $c_1^{n_1}c_3^2c_2^{L_0+\sum L}$\\
+ & internal variable of degree $4$ & $(4-n_1,n_1)$ & (b$_1$) cross, $n_1$ arms capped & $c_1^{n_1}c_2^{\sum L}$\\
+ & charge of degree $3$ & $(4-n_1,n_1)$, $n_1\le3$ & (b$_2$) claw, $n_1$ arms capped & $c_1^{n_1}c_2^{\sum L}$\\\bottomrule
+\end{tabular}
+\caption{All signal shapes of total order $\abs A+n_1\le4$ on a tree. Lines between two junctions or from a junction to a
+charge have length $\ge1$, except that a leg of a triple may have length $0$ (the charge is a variable of the triple) and a cap
+may sit directly at a junction or charge. On the zero-field line only the rows with $n_1=0$ survive.}\label{tab:catalog}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tabular}{cccc}
+\begin{tikzpicture}
+ \node[chg] (a) at (0,0.6) {}; \node[chg] (b) at (2,0.6) {};
+ \node[chg] (c) at (0,-0.6) {}; \node[chg] (d) at (2,-0.6) {};
+ \draw[sline] (a)--node[lbl,above]{$L$}(b); \draw[sline] (c)--node[lbl,below]{$L'$}(d);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[var] (v) at (0,0) {};
+ \foreach \ang/\l in {45/1,135/2,225/3,315/4}{\node[chg] (e\l) at (\ang:1.1) {}; \draw[sline] (v)--(e\l);}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[chg,minimum size=7pt] (v) at (0,0) {};
+ \foreach \ang/\l in {90/1,210/2,330/3}{\node[chg] (e\l) at (\ang:1.1) {}; \draw[sline] (v)--(e\l);}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[sv] (t1) at (0,0) {3}; \node[sv] (t2) at (1.6,0) {3};
+ \draw[sline] (t1)--node[lbl,above]{$L_0$}(t2);
+ \node[chg] (a) at (-0.9,0.8) {}; \node[chg] (b) at (-0.9,-0.8) {};
+ \node[chg] (c) at (2.5,0.8) {}; \node[chg] (d) at (2.5,-0.8) {};
+ \draw[sline] (t1)--(a); \draw[sline] (t1)--(b); \draw[sline] (t2)--(c); \draw[sline] (t2)--(d);
+\end{tikzpicture}
+\\[2pt]
+\small (a) two pair paths & \small (b$_1$) cross & \small (b$_2$) claw & \small (c) double spider\\
+\small $c_2^{L+L'}$ & \small $c_2^{\sum L}$ & \small $c_2^{\sum L}$ & \small $c_3^2c_2^{L_0+\sum L}$
+\end{tabular}
+\caption{The charge-four shapes on the zero-field line. (b$_1$): four lines meet at an internal variable (degree $4$);
+(b$_2$): three lines end at one of the charges (degree $3$). (c) with $L_0=0$: the two triple clauses share a
+variable; this is the structure the parity-star coupling acts on.}\label{fig:charge4}
+\end{figure}
+
+\begin{figure}[t]\centering
+\begin{tabular}{ccc}
+\begin{tikzpicture}
+ \node[sv] (t) at (0,0) {3};
+ \node[chg] (a) at (-1.2,0.7) {}; \node[chg] (b) at (1.2,0.7) {}; \node[sv] (c) at (0,-1.2) {1};
+ \draw[sline] (t)--(a); \draw[sline] (t)--(b); \draw[sline] (t)--node[lbl,right]{$L$}(c);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[sv] (c1) at (0,0) {1}; \node[chg] (a) at (1.8,0) {};
+ \draw[sline] (c1)--node[lbl,above]{$L$}(a);
+ \node[chg] (b) at (0,-0.9) {}; \node[chg] (d) at (1.8,-0.9) {};
+ \draw[sline] (b)--node[lbl,below]{$L'$}(d);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+ \node[chg,minimum size=7pt] (v) at (0,0) {};
+ \foreach \ang/\l in {90/1,210/2,330/3}{\node[sv] (e\l) at (\ang:1.1) {1}; \draw[sline] (v)--(e\l);}
+\end{tikzpicture}
+\\[2pt]
+\small capped spider, $c_1c_3$ & \small pair path $+$ field line, $c_1c_2^{L+L'}$ & \small claw with three caps, $c_1^3$
+\end{tabular}
+\caption{Three shapes with caps. Off the zero-field line every shape of \cref{fig:charge4} has relatives in which some of the
+free ends are capped; each cap removes a charge and costs $c_1$.}\label{fig:capped}
+\end{figure}
+
+\subsection{Signal norms}
+The norm $\omega_A=\sum_{E:\partial E=A}c_E^2$ of a charge sector depends only on the channel and the graph. Summed over the
+positions of the charges relative to a fixed variable, it becomes a pure counting problem, because each line clause has on
+average $6\alpha$ continuations. The basic sums, per variable, are:
+\begin{itemize}
+\item pair paths of length $L$: $\sum_{j:d(i,j)=L}\omega_{ij}=(6\alpha c_2^2)^L=\kpost^L$;
+\item spiders with legs $L_1,L_2,L_3$: $6\alpha c_3^2\,\kpost^{L_1+L_2+L_3}$ ($6\alpha$ ordered triples of variables in one
+clause per variable);
+\item field lines of length $L$: $3\alpha c_1^2\,\kpost^L$ ($3\alpha$ clauses at the end of each path);
+\item double spiders with $L_0=0$: a weight $c_3^4\,\kpost^{\sum L}$ for each unordered pair of clauses that share a variable,
+of which there are $\E\binom{d_i}2=(3\alpha)^2/2$ per variable (times the number of ways to assign the four charges to the
+four outer variables).
+\end{itemize}
+These counting factors are the second factor of the Cauchy--Schwarz bound in \cref{sec:cs}. Every line contributes
+$\kpost$ per clause to the signal norm; every junction contributes a local factor ($6\alpha c_3^2$ for a triple, $3\alpha c_1^2$
+for a cap, a combinatorial factor for a variable junction).
+
+\subsection{Loops}
+On the full random graph, a choice may also contain closed even structures (cycles of pair choices, \cref{ex:neutralloop}).
+Their weight is a sum over cycle lengths $\ell\ge2$ of terms of order $\kpost^\ell/2\ell$ per variable, finite whenever
+$\kpost<1$ and about $10^{-2}$ at point A. Loops of length $O(\ln N)$ are typical but each carries a weight that vanishes like
+$\kpost^{\ell}$. We neglect loops throughout; they would renormalise all shapes by a common factor $1+O(\kpost^2)$ and add
+loop-shaped corrections to the neutral sector. Near the KS point ($\kpost\to1$) they deserve a separate analysis.

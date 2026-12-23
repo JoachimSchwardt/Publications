@@ -1,0 +1,226 @@
+%==================================================================================================
+\section{The planted 3-SAT ensemble}\label{sec:ensemble}
+%==================================================================================================
+In this section we fix notation for instances, define the planted and the null ensemble, and reduce the planted
+ensemble to three numbers $c_1,c_2,c_3$: the Walsh coefficients of the law of the literal signs of one clause. Everything
+later depends on the CTD only through these numbers (and the clause density $\alpha$).
+
+\subsection{Instances and factor graphs}
+An instance $F$ of 3-SAT has $N$ Boolean variables $x_i\in\{\pm1\}$, $i=1,\dots,N$ ($+1$ means true), and $M=\alpha N$
+clauses $a=1,\dots,M$, with clause density $\alpha$. Clause $a$ contains a set $\partial a$ of three distinct variables,
+and variable $i$ appears in clause $a$ with a \emph{literal sign} $s_a^i\in\{\pm1\}$: the literal is $x_i$ if $s_a^i=+1$
+and $\lnot x_i$ if $s_a^i=-1$. The \emph{literal value}
+\begin{equation}
+ \tau_a^i(x)=s_a^ix_i\in\{\pm1\}
+\end{equation}
+is $+1$ iff the literal is true, and clause $a$ is satisfied iff at least one of its three literal values is $+1$. The
+number of true literals of clause $a$ in the assignment $x$ is
+\begin{equation}
+ k_a(x)=\#\{i\in\partial a:\ \tau_a^i(x)=+1\}=\sum_{i\in\partial a}\frac{1+\tau_a^i(x)}2\in\{0,1,2,3\},
+\end{equation}
+the \emph{true literal count} (TLC) of the clause; the clause is violated iff $k_a=0$.
+
+The set of clauses that contain $i$ is $\partial i$, and $d_i=\abs{\partial i}$ is the degree of $i$. Variables and
+clauses form the \emph{factor graph}, the bipartite graph with an edge $(i,a)$ whenever $i\in\partial a$. The factor
+graph does not depend on the signs. The \emph{distance} $d(i,j)$ between two variables is the number of clauses on a
+shortest path $i=v_0,a_1,v_1,a_2,\dots,a_L,v_L=j$ in the factor graph.
+
+\paragraph{Local structure.} If each clause picks its three variables uniformly at random, independently of all other
+clauses, then for $N\to\infty$:
+\begin{itemize}
+\item the degree $d_i$ is Poisson distributed with mean $3\alpha$ (there are $3M=3\alpha N$ slots, each filled by $i$
+with probability $1/N$);
+\item a variable reached by following a random edge from a clause has a \emph{size-biased} degree, and the number of
+\emph{further} clauses it lies in is again Poisson($3\alpha$);
+\item the neighbourhood of any fixed radius of a typical variable is a tree; cycles have length $O(\ln N)$.
+\end{itemize}
+Consequently the mean number of variables at distance exactly $L$ from a given variable is $(6\alpha)^L$: each step
+goes through one of (on average) $3\alpha$ further clauses and then to one of its two other variables. At $\alpha=4.27$,
+$3\alpha=12.81$ and $6\alpha=25.62$. This number appears in every path sum below.
+
+\subsection{Planted and null ensembles}
+\paragraph{Null ensemble.} The factor graph is drawn as above and the $3M$ signs are independent and uniform,
+$\Pr(s_a^i=\pm1)=\frac12$. This is random 3-SAT, whose satisfiability threshold is $\alpha_{\mathrm{c}}\approx4.267$. We write
+$\Enu$ for averages over the null ensemble. The null ensemble contains no planted solution; it is a reference measure.
+
+\paragraph{Planted ensemble.} A hidden assignment $x^\ast$ is drawn first and only clauses satisfied by $x^\ast$ are
+admitted. We work throughout in the \emph{planted gauge} $x^\ast=(+1,\dots,+1)$; \cref{sec:gauge} shows that this is no
+loss of generality. The \emph{type} of a clause is its TLC at the planted solution,
+\begin{equation}
+ t_a=k_a(x^\ast)=\#\{i\in\partial a:\ s_a^i=+1\}\in\{1,2,3\},
+\end{equation}
+i.e.\ the number of plus signs. Type $0$ does not occur because $x^\ast$ satisfies every clause. The order of the
+literals in a clause is irrelevant, so the planted ensemble is described by the same graph law as the null ensemble
+together with a \emph{clause-type distribution} (CTD)
+\begin{equation}
+ \rr=(r_1,r_2,r_3),\qquad r_t\ge0,\qquad r_1+r_2+r_3=1 :
+\end{equation}
+exactly $Mr_t$ clauses have type $t$; they are assigned to the clauses in random order, and the $t$ plus signs of a
+type-$t$ clause sit at uniformly random positions among its three slots. We write $\Epl$ for averages over the planted
+ensemble, and $\E$ without subscript also means $\Epl$. The CTD space (CTDS) is the triangle $\{r_1,r_2\ge0,
+r_1+r_2\le1\}$; it has two degrees of freedom.
+
+\paragraph{The overlap.} In the planted gauge the overlap of an assignment with the hidden solution is
+\begin{equation}
+ q(x)=\frac1N\sum_{i=1}^Nx_i\in[-1,1],
+\end{equation}
+so $q=1$ is $x^\ast$ itself and $q=0$ is an assignment that agrees with $x^\ast$ on half of the variables.
+
+\subsection{Coordinates on the CTDS}
+Two coordinates are convenient. The first is $r_3$. The second measures the mean TLC per clause at $x^\ast$,
+$\sum_ttr_t=\frac32+\delta$. Solving with $r_1+r_2+r_3=1$,
+\begin{equation}
+ r_1=\tfrac12+r_3-\delta,\qquad r_2=\tfrac12-2r_3+\delta . \label{eq:rdelta}
+\end{equation}
+For $\delta=0$, each literal of a random clause is true under $x^\ast$ with probability $\frac12$ (the mean TLC is
+$\frac32$, as for a uniformly random assignment of signs). Then a variable receives, on average, no net push towards
+$x^\ast$ from the clauses that contain it: the first moment of the signs carries no information. We call $\delta=0$ the
+\emph{zero-field line} or \emph{critical line}. It runs from $(r_1,r_2)=(\frac12,\frac12)$ at $r_3=0$ to
+$(\frac34,0)$ at $r_3=\frac14$.
+
+\paragraph{Point A.} Our reference point is $\rr=(0.7,0.1,0.2)$, i.e.\ $r_3=0.2$, $\delta=0$. Most numbers of the earlier
+notes refer to it, at $\alpha=4.27$.
+
+\subsection{The law of the signs of one clause}\label{sec:signlaw}
+\paragraph{Walsh monomials.} Fix a clause and order its three slots. A function $g$ on sign triples
+$s=(s^1,s^2,s^3)\in\{\pm1\}^3$ can be expanded in the eight monomials $s^S=\prod_{i\in S}s^i$, $S\subseteq\{1,2,3\}$
+($s^\emptyset=1$). They are orthogonal,
+\begin{equation}
+ \sum_ss^Ss^{S'}=8\,\delta_{SS'},
+\end{equation}
+because $s^Ss^{S'}=s^{S\symdiff S'}$ and $\sum_ss^T=0$ unless $T=\emptyset$. Hence
+\begin{equation}
+ g(s)=\frac18\sum_S\hat g_S\,s^S,\qquad \hat g_S=\sum_sg(s)\,s^S \qquad\text{(Walsh--Fourier expansion).}
+\end{equation}
+Grouping monomials by degree gives the elementary symmetric polynomials
+\begin{equation}
+ e_0=1,\qquad e_1(s)=s^1+s^2+s^3,\qquad e_2(s)=s^1s^2+s^1s^3+s^2s^3,\qquad e_3(s)=s^1s^2s^3 .
+\end{equation}
+
+\paragraph{The planted sign law.} Let $P(s)$ be the probability that a planted clause has the sign triple $s$. Since
+the plus signs are placed uniformly at random, $P$ is invariant under permutations of the slots, and
+$P(s)=r_t/\binom3t$ for every triple $s$ of type $t$ (there are $\binom3t$ such triples). The Walsh coefficient
+$\hat P_S=\sum_sP(s)s^S=\E\,s^S$ is a moment of the signs, and by permutation invariance it depends only on $\abs S$.
+We call it $c_{\abs S}$, with $c_0=1$:
+\begin{equation}
+ \boxed{\;P(s)=\frac18\Bigl[1+c_1e_1(s)+c_2e_2(s)+c_3e_3(s)\Bigr],\qquad c_1=\E s^i,\quad c_2=\E s^is^j\ (i\ne j),\quad c_3=\E s^1s^2s^3 .\;}
+ \label{eq:Ps}
+\end{equation}
+
+\paragraph{The $c_k$ in terms of the CTD.} For a clause of type $t$ the symmetric polynomials do not depend on where the
+signs sit:
+\begin{equation}
+ S_1(t):=e_1=2t-3,\qquad S_2(t):=e_2=\tbinom t2+\tbinom{3-t}2-t(3-t)=\tfrac12\bigl(S_1^2-3\bigr),\qquad S_3(t):=e_3=(-1)^{3-t}.
+\end{equation}
+($S_2$ counts pairs of equal signs minus pairs of unequal signs.) Explicitly:
+\begin{center}
+\begin{tabular}{cccccc}\toprule
+type $t$ & example triple & $S_1$ & $S_2$ & $S_3$ & $P(s)$\\\midrule
+$1$ & $(+,-,-)$ & $-1$ & $-1$ & $+1$ & $r_1/3$\\
+$2$ & $(+,+,-)$ & $+1$ & $-1$ & $-1$ & $r_2/3$\\
+$3$ & $(+,+,+)$ & $+3$ & $+3$ & $+1$ & $r_3$\\
+($0$) & $(-,-,-)$ & $-3$ & $+3$ & $-1$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Within a type all $\binom3k$ monomials of degree $k$ have the same conditional mean, $\E[s^S\,|\,t]=S_{\abs S}(t)/\binom3{\abs S}$.
+Averaging over types with weights $r_t$, and writing $\Sb k=\sum_tr_tS_k(t)$,
+\begin{equation}
+ c_1=\frac{\Sb1}3=\frac{-r_1+r_2+3r_3}3,\qquad c_2=\frac{\Sb2}3=\frac{-r_1-r_2+3r_3}3,\qquad c_3=\Sb3=r_1-r_2+r_3 . \label{eq:ck}
+\end{equation}
+A compact form valid for all $k$ is $c_k=r_3+\frac{r_2}3(3-2k)+\frac{r_1}3(2k^2-6k+3)$. In the coordinates
+\eqref{eq:rdelta},
+\begin{equation}
+ \boxed{\;c_1=\tfrac23\,\delta,\qquad c_2=\tfrac13(4r_3-1),\qquad c_3=4r_3-2\delta .\;} \label{eq:ckdelta}
+\end{equation}
+The zero-field line is $c_1=0$. At point A,
+\begin{equation}
+ c_1=0,\qquad c_2=-\tfrac1{15},\qquad c_3=\tfrac45 .
+\end{equation}
+
+\paragraph{The SAT constraint.} The all-minus triple has $(e_1,e_2,e_3)=(-3,3,-1)$, so
+\begin{equation}
+ P(-,-,-)=\tfrac18\bigl(1-3c_1+3c_2-c_3\bigr)=0\qquad\Longleftrightarrow\qquad c_3=1-3c_1+3c_2 . \label{eq:satconstraint}
+\end{equation}
+Check with \eqref{eq:ckdelta}: $1-2\delta+(4r_3-1)-(4r_3-2\delta)=0$. So the three $c_k$ are not independent; the CTDS is
+the part of the plane \eqref{eq:satconstraint} where all $r_t\ge0$. Inverting \eqref{eq:ck} on that plane,
+\begin{equation}
+ r_3=\frac{1+3c_2}4,\qquad r_2=\frac32(c_1-c_2),\qquad r_1=\frac{3-6c_1+3c_2}4 , \label{eq:rofc}
+\end{equation}
+so the CTDS is $\{c_2\ge-\frac13,\ c_1\ge c_2,\ 2c_1-c_2\le1\}$. The SAT constraint places the planted law exactly on
+the boundary of positivity of $P$: one of the eight triples has probability zero.
+
+\paragraph{Interpretation as a noisy channel.} At point A, the clause parity $e_3=s^1s^2s^3$ agrees with
+$x^\ast$ (i.e.\ equals $+1$) with probability $(1+c_3)/2=0.9$, while pairs of signs are almost uncorrelated
+($c_2=-1/15$) and single signs carry no bias ($c_1=0$). So, viewed as a channel that transmits information about $x^\ast$,
+a planted instance at point A is mostly a noisy 3-XOR channel plus a weak (antiferromagnetic) pair channel. Moving along
+the zero-field line towards $r_3\to0$ strengthens the pair channel ($c_2\to-\frac13$) and weakens the parity channel
+($c_3\to0$); moving off the line switches on a single-variable channel $c_1$.
+
+\subsection{Products of sign polynomials}\label{sec:signalgebra}
+Since $(s^i)^2=1$, products of the $e_k$ reduce to linear combinations of the $e_k$. We need the following relations
+repeatedly (derivations in \cref{app:signalgebra}):
+\begin{equation}
+ e_1^2=3+2e_2,\quad e_1e_2=2e_1+3e_3,\quad e_1e_3=e_2,\quad e_2^2=3+2e_2,\quad e_2e_3=e_1,\quad e_3^2=1,\quad e_1^3=7e_1+6e_3 .
+ \label{eq:ealgebra}
+\end{equation}
+Combined with $\E e_k=\binom3kc_k$ (i.e.\ $\E e_1=3c_1$, $\E e_2=3c_2$, $\E e_3=c_3$), they give all moments of the
+type functions, for example
+\begin{equation}
+ \Sb{1^2}:=\E e_1^2=3+6c_2,\qquad \E e_1e_2=6c_1+3c_3,\qquad \E e_1^3=21c_1+6c_3,\qquad \E e_2^2=3+6c_2 .
+\end{equation}
+On the zero-field line these are the class-1 type averages $\overline{S_1^2}=8r_3+1$, $\overline{S_1S_2}=12r_3$ and
+$\overline{S_1^3}=24r_3$ (at $\delta=0$).
+
+\subsection{The Bayes posterior and the Kesten--Stigum point}\label{sec:posterior}
+Given a candidate assignment $x$, the planted model generates each clause so that its literal values
+$\tau_a(x)=(s_a^ix_i)_{i\in\partial a}$ have law $P$. The likelihood of the observed signs is
+$\prod_aP(\tau_a(x))$, and the \emph{Bayes posterior} is
+\begin{equation}
+ p_{\mathrm{post}}(x)\propto\prod_aP\bigl(\tau_a(x)\bigr)\propto\prod_aw_{k_a(x)},\qquad w_k=\frac{r_k}{\binom3k}\ (w_0=0) .
+ \label{eq:posterior}
+\end{equation}
+It is a clause-weight (\enquote{class-1}) measure whose clause weight, viewed as a function of the literal values, has
+Walsh coefficients exactly $c_1,c_2,c_3$. This coincidence between the measure and the channel is behind all the exact
+results for the posterior in this note (Nishimori property).
+
+The pair channel transmits information along paths of the factor graph. Along a path of $L$ clauses the product of the
+pair signs has planted mean $c_2^L$, and there are $(6\alpha)^L$ such paths from a typical variable. The resulting growth
+rate
+\begin{equation}
+ \boxed{\;\kpost=6\alpha c_2^2\;} \label{eq:kpost}
+\end{equation}
+is the Kesten--Stigum (KS) parameter \cite{rsb.KestenStigum_1966,rsb.Decelle_2011} of the pair channel. On the
+zero-field line, $\kpost=1$ at
+\begin{equation}
+ r_3^\ast=\frac14\Bigl(1-\sqrt{\frac3{2\alpha}}\Bigr),\qquad r_3^\ast(4.27)=0.1018,\qquad (r_1,r_2)=(0.6018,\,0.2964).
+ \label{eq:KSpoint}
+\end{equation}
+(The other root, $c_2=+1/\sqrt{6\alpha}$, lies at $r_3>\frac14$, outside the zero-field segment.) At point A,
+$\kpost=0.1139$. For $r_3<r_3^\ast$ on the zero-field line the zero-field fixed point of posterior BP is linearly unstable
+and BP finds the planted cluster from a random start \cite{rsb.KMZ_2014}; this is the apex of the critical wedge of
+\cref{sec:wedge}.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=0.62\textwidth,xmin=0,xmax=1,ymin=0,ymax=1,
+  xlabel={$r_1$},ylabel={$r_2$},axis equal image,legend pos=north east,legend style={font=\footnotesize},
+  tick label style={font=\footnotesize}]
+ \addplot[black,thick] coordinates {(0,0) (1,0) (0,1) (0,0)};
+ \addlegendentry{CTDS}
+ \addplot[blue!60!black,thick,dashed,domain=0:0.25] ({0.5+x},{0.5-2*x});
+ \addlegendentry{zero-field line $\delta=0$}
+ \addplot[red!70!black,thick] table[x=de_p_r1,y=de_p_r2]{data/wedge_r1r2.dat};
+ \addlegendentry{wedge boundary (DE)}
+ \addplot[red!70!black,thick,forget plot] table[x=de_m_r1,y=de_m_r2]{data/wedge_r1r2.dat};
+ \addplot[only marks,mark=*,mark size=1.8pt] coordinates {(0.7,0.1)};
+ \node[font=\footnotesize,anchor=west] at (axis cs:0.71,0.11) {A};
+ \addplot[only marks,mark=square*,mark size=1.8pt,blue!60!black] coordinates {(0.6018,0.2964)};
+ \node[font=\footnotesize,anchor=east] at (axis cs:0.59,0.30) {KS};
+\end{axis}
+\end{tikzpicture}
+\caption{The clause-type distribution space in the coordinates $(r_1,r_2)$, $r_3=1-r_1-r_2$. Dashed: the zero-field line
+$c_1=0$; square: the Kesten--Stigum point \eqref{eq:KSpoint}; dot: point A. Solid: boundary of the critical wedge
+(\cref{sec:wedge}), computed for $r_3\le\frac14$ from the density-evolution criterion \eqref{eq:wedgeDE}; the wedge is the
+region between the two branches. Data: \texttt{data/wedge\_r1r2.dat} (internal check, not production data).}
+\label{fig:ctds}
+\end{figure}

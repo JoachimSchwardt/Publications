@@ -1,0 +1,140 @@
+%==================================================================================================
+\section{Measures, gauge symmetry and charges}\label{sec:measures}
+%==================================================================================================
+
+\subsection{Gibbs measures on assignments}
+A \emph{measure} in this note is a Gibbs weight on assignments,
+\begin{equation}
+ p_f(x)=\frac{e^{f(x;F)}}{Z_F},\qquad Z_F=\sum_{x\in\{\pm1\}^N}e^{f(x;F)}, \label{eq:pf}
+\end{equation}
+where the statistic $f$ may depend on the instance $F$ in any way subject to one condition, polarity blindness
+(\cref{sec:gauge}). We usually write $f(x)$. Angle brackets denote \emph{thermal} averages in one instance,
+$\avg A=\sum_xA(x)\,p_f(x)$; the symbols $\E,\Epl,\Enu$ always denote averages over \emph{instances}. We write
+\begin{equation}
+ m_i=\avg{x_i},\qquad Q_0=\E\,m_i^2
+\end{equation}
+for the magnetisation and its mean square, and use joint cumulants (connected correlations)
+$\cavg{x_{i_1}\cdots x_{i_n}}$, e.g.
+\begin{align}
+ \cavg{x_ix_j}&=\avg{x_ix_j}-m_im_j,\\
+ \cavg{x_ix_jx_k}&=\avg{x_ix_jx_k}-m_i\avg{x_jx_k}-m_j\avg{x_ix_k}-m_k\avg{x_ix_j}+2m_im_jm_k .
+\end{align}
+Indices may repeat. Since $x_i^2=1$, cumulants with repeated indices reduce to lower ones; for example
+$\cavg{x_ix_i}=1-m_i^2$, and at zero magnetisations $\cavg{x_ix_ix_jx_j}=-2\cavg{x_ix_j}^2$ (\cref{app:cumulants}).
+
+\subsection{Classes of measures}
+\paragraph{Class 1: clause weights.} $f(x)=\sum_a\mu_{k_a(x)}$, i.e.\ each clause carries the weight
+$W_k=e^{\mu_k}$ according to its TLC. A common shift of all $\mu_k$ drops out, so we may set $\mu_1=0$. Examples:
+\begin{itemize}
+\item the uniform measure on all assignments: $f=0$;
+\item the uniform measure on solutions: $W_0=0$, $W_1=W_2=W_3$;
+\item the Bayes posterior \eqref{eq:posterior}: $W_k\propto r_k/\binom3k$;
+\item the measures sampled by \tsat{} and \walksat{}-type heuristics at stationarity, to the extent that their
+stationary state is a clause-weight measure.
+\end{itemize}
+
+\paragraph{Class 2: local polarity-blind statistics.} $f=\sum_\ell f_\ell$ is a sum of local terms. Each $f_\ell$ depends
+on the literal values $\tau_b^j$ of the clauses within a fixed graph distance $R$ of some centre $\ell$ (a variable or a
+clause), possibly on the local graph structure (degrees, short cycles), but on $x$ \emph{only through literal values}.
+Class 1 is the case $R=0$ with clause centres. Two class-2 families computed in the earlier notes will serve as
+examples:
+\begin{itemize}
+\item the \emph{parity star} $-\gamma\sum_{a<b:\,\partial a\cap\partial b\ne\emptyset}P_aP_b$, with the clause parity
+$P_a=\prod_{j\in\partial a}\tau_a^j$;
+\item the \emph{pair-path coupling} $\gamma_W\sum_j\sum_{a<b\ni j}w_a^jw_b^j$ with $w_a^j=\tau_a^j(\tau_a^i+\tau_a^k)$,
+which couples second neighbours along the sign pattern of the path between them (\cref{sec:critline}).
+\end{itemize}
+
+\subsection{The gauge symmetry}\label{sec:gauge}
+For a variable $v$ let $G_v$ act on assignments by flipping $x_v$, and on instances by flipping the signs $s_b^v$ of all
+clauses $b\in\partial v$, leaving the graph unchanged. Every literal value $\tau_b^v=s_b^vx_v$ is invariant if both are
+flipped. Therefore a statistic that depends on $x$ only through literal values satisfies
+\begin{equation}
+ f(G_vx;\,G_vF)=f(x;\,F)\qquad\text{for every }v . \label{eq:gauge}
+\end{equation}
+We call such statistics (and their measures) \emph{polarity-blind}: they cannot tell whether a variable has been
+replaced by its negation throughout the instance. This is the only structural property of $f$ used in
+Parts~\ref{part:setting}--\ref{part:class2}; locality enters only through the decay of correlations.
+
+\paragraph{The planted gauge is no loss.} If the hidden assignment has $x_v^\ast=-1$, applying $G_v$ to the instance
+gives an instance in which $x^\ast$ with $x_v^\ast$ flipped is a solution with the same clause types, and every
+polarity-blind measure is transported along. Applying $G_v$ for every $v$ with $x_v^\ast=-1$ thus maps any planted
+instance to one in the planted gauge $x^\ast=(+1,\dots,+1)$, without changing anything a polarity-blind algorithm can
+see.
+
+\paragraph{Transformation of thermal averages.} Since $G_v^2=1$, \eqref{eq:gauge} gives $f(x;G_vF)=f(G_vx;F)$. Summing
+over $x$ gives $Z_{G_vF}=Z_F$, hence $p_f(x;G_vF)=p_f(G_vx;F)$: the measure on the transformed instance is the old measure
+with $x_v$ flipped. For any function $A$ of the assignment,
+\begin{equation}
+ \avg A_{G_vF}=\sum_xA(x)\,p_f(G_vx;F)=\sum_yA(G_vy)\,p_f(y;F)=\avg{A\circ G_v}_F , \label{eq:gaugeavg}
+\end{equation}
+substituting $y=G_vx$.
+
+\paragraph{What is excluded.} A term that depends on the raw signs in another way, e.g.\ a uniform field $h\sum_ix_i$ in
+the \emph{original} gauge, is excluded: it is a field in a direction unrelated to $x^\ast$. The field $h\sum_ix_i$ in the
+\emph{planted} gauge, which we use as a source in \cref{sec:potential}, does break \eqref{eq:gauge}; it is a device to
+generate cumulants, and all statements about measures are made at $h=0$ unless said otherwise.
+
+\subsection{Charges}
+\begin{definition}[charge]
+A function $X(F)$ of the instance has \emph{charge} $A$ (a set of variables), written $\charge X=A$, if
+\[
+ X(G_vF)=(-1)^{[v\in A]}\,X(F)\qquad\text{for every variable }v,
+\]
+where $[\cdot]$ is the indicator. $X$ is \emph{neutral} if $\charge X=\emptyset$.
+\end{definition}
+Not every function has a charge, but every function is a sum of functions with definite charges (expand in the signs,
+\cref{sec:com}). Charges multiply as sets under the symmetric difference $\symdiff$ (the elements contained in an odd
+number of the sets):
+\begin{equation}
+ \charge(XY)=\charge X\symdiff\charge Y . \label{eq:chargeproduct}
+\end{equation}
+
+\begin{example}[charges of thermal correlation functions]\label{ex:charges}
+By \eqref{eq:gaugeavg}, $m_i(G_vF)=\avg{(G_vx)_i}_F=(-1)^{[v=i]}m_i(F)$, so $\charge m_i=\{i\}$. In general a product
+$x_{i_1}\cdots x_{i_n}$ picks up one factor $-1$ for every occurrence of $v$ among the indices, and the same holds for its
+joint cumulant (a polynomial in moments, each of which transforms in the same way). Hence:
+\begin{center}
+\begin{tabular}{ll}\toprule
+quantity & charge\\\midrule
+$m_i$ & $\{i\}$\\
+$\cavg{x_ix_j}$, $i\ne j$ & $\{i,j\}$\\
+$\cavg{x_ix_i}=1-m_i^2$ & $\emptyset$\\
+$\cavg{x_ix_jx_k}$, distinct & $\{i,j,k\}$\\
+$\cavg{x_ix_ix_k}$ & $\{k\}$\\
+$\cavg{x_ix_ix_jx_k}$, $i,j,k$ distinct & $\{j,k\}$\\
+$\cavg{x_ix_ix_jx_j}$, $\cavg{x_ix_ix_ix_i}$ & $\emptyset$\\
+$\cavg{x_ix_ix_ix_j}$ & $\{i,j\}$\\
+$\cavg{x_ix_j}^2$, $m_i^2$ & $\emptyset$\\\bottomrule
+\end{tabular}
+\end{center}
+\emph{Rule:} the charge of $\cavg{x_{i_1}\cdots x_{i_n}}$ is the set of indices that occur an \emph{odd} number of times.
+So the terms of an $n$-point sum have charges of size $n,n-2,n-4,\dots$.
+\end{example}
+
+\begin{example}[charges of sign monomials]
+A sign $s_b^v$ flips only under $G_v$, so $\charge s_b^v=\{v\}$, and the sign monomial $s_b^e=\prod_{v\in e}s_b^v$
+($e\subseteq\partial b$) has charge $e$. In particular the pair product $\sigma_b^{uv}=s_b^us_b^v$ has charge $\{u,v\}$ and the
+clause parity $J_b=s_b^1s_b^2s_b^3$ has charge $\partial b$. Consequently the following products are neutral:
+$\sigma_a^{ij}\cavg{x_ix_j}$, $J_a\cavg{x_ix_jx_k}$ with $\{i,j,k\}=\partial a$, $s_a^im_i$. Any function of the literal
+values alone (clause types, $k_a(x)$, the parity $P_a$) and any function of the graph alone is neutral.
+\end{example}
+
+\subsection{Null averages of charged quantities vanish}
+\begin{lemma}\label{lem:neutral}
+For every function $X$ with a charge, $\Enu X=0$ unless $X$ is neutral.
+\end{lemma}
+\begin{proof}
+In the null ensemble the signs are independent and uniform, so $G_v$ (which flips some signs and leaves the graph
+alone) is a bijection of instances that preserves their null probability. Hence $\Enu X=\Enu[X\circ G_v]$, where
+$(X\circ G_v)(F)=X(G_vF)$. If $v\in\charge X$, then $X\circ G_v=-X$ and so $\Enu X=-\Enu X=0$.
+\end{proof}
+The planted ensemble is \emph{not} invariant under $G_v$: it prefers signs that agree with $x^\ast$. This is the only way
+charged quantities can acquire nonzero planted averages, and \cref{sec:com} makes it quantitative.
+
+\begin{example}
+$\Enu m_i=0$ for every polarity-blind measure on random 3-SAT: without a planted direction there is nothing to align
+with. Likewise $\Enu\cavg{x_ix_j}=0$ for $i\ne j$, while $\Enu\cavg{x_ix_j}^2>0$ in general. In the planted ensemble,
+$\Epl m_i$ is the mean overlap of the measure with $x^\ast$; we will see that it vanishes on the zero-field line for every
+polarity-blind liquid.
+\end{example}
