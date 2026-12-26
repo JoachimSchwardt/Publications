@@ -59,12 +59,13 @@ Inside the wedge the posterior barrier is, to the same order,
 which equals $(1-\kpost)^3/54\alpha^2c_3^4$ on the zero-field line ($1.73\times10^{-3}$ at point A) and vanishes like
 $\varepsilon^{3/2}$ at the boundary. Two remarks put this number in context.
 \begin{itemize}
-\item The minimum RS barrier over class-1 \emph{liquids} at point A is $0.0051$, three times larger. If the posterior were a liquid
-it would beat every class-1 liquid by that factor. So at point A the posterior is not a liquid: its small-overlap state is
-clustered, as expected for the Bayes posterior in a hard phase (where reconstruction is possible). Its barrier is therefore not a
-bound for local Monte Carlo; it is the barrier that BP-like global iterations face.
-\item The wedge is a statement about posterior BP, a global algorithm. Inside it, BP needs a good initialisation; the class-1 and
-class-2 barriers then quantify the cost for local algorithms.
+\item The minimum RS barrier over class-1 \emph{liquids} at point A is $0.0051$, three times larger. The posterior is itself a class-1
+measure ($W_k\propto r_k/\binom3k$), so if it were a liquid it would contradict that minimum. Hence at point A the posterior is not a liquid:
+its small-overlap state is clustered, as expected for the Bayes posterior in a hard phase (where reconstruction is possible). Its RS barrier is
+therefore not the cost of any known algorithm; whether part of the gain can be realised is discussed in \cref{sec:beyondBP}.
+\item Inside the wedge posterior BP needs an initialisation correlated with $x^\ast$. On the zero-field line no initialisation, kick or
+modification of the message passing that does not use $x^\ast$ can supply one in a bounded number of rounds (\cref{prop:nogo1,prop:nogo2});
+the class-1 and class-2 barriers then quantify the cost for local algorithms.
 \end{itemize}
 
 \subsection{Outside: the number of sweeps}\label{sec:sweeps}

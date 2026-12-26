@@ -50,8 +50,10 @@ reproduces an exact closed form for $\chi_4$; (v) compute the \emph{critical wed
 belief propagation fails, to leading order everywhere and correctly near its apex, where a soft spin-glass mode
 invalidates the naive cubic Landau theory; (vi) list the simplifications on the zero-field line; (vii) prove the
 Kesten--Stigum-type bowl bound $a\ge1-\sqrt{\kappa_{\mathrm{post}}\lambda_{\mathrm{SG}}}$ for every polarity-blind liquid by
-Cauchy--Schwarz, and extend the argument shape by shape; and (viii) discuss the role of the spin-glass parameter
-$\lambda_{\mathrm{SG}}$. All numerics beyond simple internal checks are deferred to production runs.
+Cauchy--Schwarz, and extend the argument shape by shape; (viii) discuss the role of the spin-glass parameter
+$\lambda_{\mathrm{SG}}$; (ix) restate the theory as three diagrammatic rules valid for any polarity-blind statistic, including loops; and
+(x) show that on the zero-field line no polarity-blind algorithm with a bounded number of rounds can escape the liquid, while off it
+amplified message passing shrinks the wedge. All numerics beyond simple internal checks are deferred to production runs.
 \end{abstract}
 \vspace{1em}
 \tableofcontents
@@ -82,6 +84,10 @@ $\lambda_{\mathrm{SG}}$. All numerics beyond simple internal checks are deferred
 \part{Bounds}\label{part:bounds}
 \input{sections/s14_cauchy_schwarz}
 \input{sections/s15_spin_glass}
+
+\part{Diagrams and algorithms}\label{part:diagrams}
+\input{sections/s17_diagrams}
+\input{sections/s18_beyond_bp}
 
 \input{sections/s16_summary}
 

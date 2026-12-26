@@ -79,6 +79,12 @@ $a\ge1-\sqrt{\kpost\lSG}>1-\sqrt{\kpost}$; the Bayes posterior saturates the $\l
 \item \textbf{Role of $\lSG$} (\cref{sec:lsg}): the spin-glass parameter sets the Cauchy--Schwarz ceiling on every chain
 of every shape, appears directly in $\chi_4$, and is smooth across the clustering transition; what limits the junctions
 of shapes is clustering, which no linear stability parameter sees.
+\item \textbf{Diagrammatic rules} (\cref{sec:diagrams}): three exact rules (Fourier expansion, contraction with Parseval, an Euler
+relation $\abs O=2+n_3-n_1+s-2C$ that includes loops) reproduce the charge sectors, the shape catalog and the bowl bound for \emph{any}
+polarity-blind statistic, including algorithms; drawn in a reduced notation without variable nodes.
+\item \textbf{Escaping the liquid} (\cref{sec:beyondBP}): on the zero-field line no polarity-blind algorithm with a bounded number of rounds
+gains overlap, whatever its initialisation, and overlap growth is bounded by spin-glass growth, $\keff\le\sqrt{\kpost\lSG}$; off the line,
+amplified message passing shrinks the wedge (by a factor of two to four in a toy estimate).
 \end{enumerate}
 \end{summarybox}
 
@@ -105,9 +111,11 @@ they bound local algorithms (\cref{sec:barrier}). Part~\ref{part:class2} introdu
 (\cref{sec:catalog}), and evaluates them, including the exact posterior computation (\cref{sec:evaluation}).
 Part~\ref{part:wedge} computes the critical wedge (\cref{sec:wedge}) and collects the simplifications on the zero-field
 line (\cref{sec:critline}). Part~\ref{part:bounds} proves the bowl bound and its shape-by-shape extension
-(\cref{sec:cs}) and discusses the spin-glass parameter (\cref{sec:lsg}). \Cref{sec:summary} summarises and lists open
-problems. The appendices collect algebra that would interrupt the main line.
+(\cref{sec:cs}) and discusses the spin-glass parameter (\cref{sec:lsg}). Part~\ref{part:diagrams} restates the signal-shape theory as
+three diagrammatic rules valid for any polarity-blind statistic (\cref{sec:diagrams}) and uses them to ask whether algorithms built around
+posterior BP can escape the liquid (\cref{sec:beyondBP}). \Cref{sec:summary} summarises and lists open problems. The appendices collect algebra that would interrupt the main line.
 
 \paragraph{Reading guide.} Readers interested only in the wedge can read \cref{sec:ensemble,sec:potential,sec:landau}
 and then jump to \cref{sec:wedge}. Readers interested in the bound can read \cref{sec:measures,sec:com,sec:shapes} and
-then \cref{sec:cs,sec:lsg}.
+then \cref{sec:cs,sec:lsg}. Readers who prefer pictures can read \cref{sec:diagrams} right after \cref{sec:com}; it is self-contained
+apart from the notation.

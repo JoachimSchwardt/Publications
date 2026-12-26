@@ -19,6 +19,13 @@ the soft spin-glass mode renormalises $c_3^2\to\btil$; population dynamics confi
 $\pi/\sqrt{\beta\varepsilon_F}$ sweeps.
 \item Every polarity-blind liquid on the zero-field line has $a\ge1-\sqrt{\kpost\lSG}$; the posterior lies on this frontier. Chains of every
 shape obey the same Cauchy--Schwarz bound; junctions are limited by clustering, not by $\lSG$.
+\item Three diagrammatic rules (Fourier expansion with selection, contraction with Parseval, the Euler relation
+$\abs O=2+n_3-n_1+s-2C$) contain the charge sectors, the shape catalog, the bowl bound and the first loop corrections, for any polarity-blind
+statistic; in the reduced notation a diagram is its incidence graph with the variable nodes suppressed.
+\item On the zero-field line every polarity-blind algorithm with a bounded number of rounds has zero overlap, whatever its initialisation, and
+every modified message passing satisfies $\keff\le\sqrt{\kpost\lSG}$, so it meets the spin-glass instability long before an overlap
+instability. Off the line, amplified message passing shrinks the wedge. The posterior's small barrier at point A reflects a clustered liquid;
+using it requires sampling that liquid.
 \end{enumerate}
 
 \subsection{Open problems}
@@ -33,9 +40,10 @@ $d\simeq d_{\mathrm{reg}}-C/(1-\lSG)$.
 \item \textbf{Total-cumulance identity.} Independent check of $S=N\Var_F(N\Var q)$ and of the relation between the annealed free entropy and
 the joint cumulants (\cref{sec:evaluation}).
 \item \textbf{Shell bound.} Shell-by-shell verification of $S_L\le\lSG^L$.
-\item \textbf{Loops and global algorithms.} Short loops carry the weight $\kpost^\ell/2\ell$; global algorithms that accumulate loop witnesses
-(e.g.\ warm-starting posterior BP from an eigenvector of a matrix of trapping sets) can exploit them, at an exponential cost whose exponent we
-have not computed.
+\item \textbf{Loops and global algorithms.} Loop diagrams (\cref{sec:loops}) carry weights $\kpost^\ell/2\ell$; global algorithms that accumulate
+loop witnesses (spectral methods on non-backtracking or trapping-set matrices) can exploit them, at a cost we have not computed.
+\item \textbf{Escaping the liquid} (\cref{sec:beyondBP}): the smallest wedge of BP for a class-1 measure under $\lSG<1$; the effective rate of practical
+samplers of the clustered posterior; the 1RSB barrier as a function of the measure past $\td$; a proof of the $O(\ln N)$-round no-go below KS.
 \item \textbf{Clustered measures.} For measures beyond the clustering point the relevant barrier is between clusters; whether it is larger
 than the liquid barrier at the edge, as assumed, is not established.
 \item \textbf{The wedge for $c_2>0$} ($r_3>\frac14$) has not been analysed.
@@ -51,6 +59,8 @@ $h_0\ne0$ off the zero-field line, with population-size extrapolation;
 to \eqref{eq:sweeps};
 \item reconstruction scans to locate the clustering surface in the space of junction strengths;
 \item shell-resolved spin-glass susceptibilities $S_L$;
+\item population dynamics of amplified and tempered posterior BP inside the wedge; restart experiments at $N\approx10^3$--$10^4$ measuring the
+exponent of the success rate; counts of distinct BP fixed points from strong random initialisations on the zero-field line;
 \item first-passage times of \tsat{} and Metropolis on planted instances across the wedge, to compare with the RS barriers and the BP sweep
 counts.
 \end{itemize}

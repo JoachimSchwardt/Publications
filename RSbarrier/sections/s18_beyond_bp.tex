@@ -1,0 +1,150 @@
+%==================================================================================================
+\section{Beyond posterior BP: can the liquid be escaped?}\label{sec:beyondBP}
+%==================================================================================================
+At point A the zero-field barrier of the posterior is $\Delta_{\mathrm{post}}=1.7\times10^{-3}$, three times smaller than the smallest RS barrier of any
+class-1 liquid ($0.0051$), and smaller than the best class-2 value ($0.00456$, \cref{tab:step4}). Posterior BP does not profit from this: it is
+attracted by the liquid fixed point and stays there (\cref{sec:wedge}). Since the barrier enters as $e^{N\Delta}$, a factor of three in the exponent
+would be an enormous gain. This section asks whether an algorithm built around posterior BP (repelled from the liquid by strong random
+initialisations, by kicks, by amplifying its own fields, or by restarts) can use it. The answer has three parts: on the zero-field line, two
+structural no-go results make every such scheme either useless or glassy; off the line, amplification genuinely shrinks the wedge; and in
+exponential time the question becomes one about sampling a clustered measure. Statements are labelled by their status.
+
+\subsection{What it would take to use \texorpdfstring{$\Delta_{\mathrm{post}}$}{the posterior barrier}}
+$\Delta_{\mathrm{post}}$ is a static large-deviation rate: the posterior's liquid component reaches overlap $\qs\approx0.11$ with $x^\ast$ with probability
+$e^{-N\Delta_{\mathrm{post}}}$. Beyond $\qs$ the potential decreases, so local dynamics, or posterior BP started from such a configuration, flows to the
+planted state. There are two generic ways to exploit a static rate:
+\begin{itemize}
+\item a \emph{walk in $q$}: run local dynamics in equilibrium with the liquid, i.e.\ MCMC on the posterior itself;
+\item \emph{restarts}: generate independent samples of the liquid, each of which lands beyond $\qs$ with probability $e^{-N\Delta_{\mathrm{post}}}$, and
+run posterior BP or local dynamics from each.
+\end{itemize}
+For a liquid that can be sampled in polynomial time the two cost the same exponent, which is why the barrier of \cref{sec:barrier} is the right
+measure for class 1. Both require sampling the posterior's liquid, and the factor of three says that this is hard: the posterior is itself a class-1
+measure ($W_k\propto r_k/\binom3k$), and its RS barrier lies below the class-1 liquid minimum, so it cannot be a liquid. Its small-overlap state is
+clustered ($D>0$), as expected for Bayes-optimal inference in a hard phase. \emph{The gain is exactly what clustering hides.}
+
+\subsection{No-go I: initialisations and kicks on the zero-field line}
+\begin{proposition}[local polarity-blind algorithms, $c_1=0$]\label{prop:nogo1}
+Let $c_1=0$. Consider an algorithm whose updates are polarity-blind (they access the signs only through literal values) and which does not use
+$x^\ast$; its initialisation and internal randomness (random initial fields of any size, random kicks, random update orders) are arbitrary. Suppose
+that its output $\sigma_i\in[-1,1]$ at variable $i$ depends only on the instance and the randomness within a fixed graph distance $R$ of $i$
+($R$ independent of $N$; for $T$ rounds of message passing, $R=T$). Then $\Epl[x_i^\ast\sigma_i]=O(1/N)$, and the overlap
+$\frac1N\sum_ix_i^\ast\sigma_i\to0$ in probability.
+\end{proposition}
+\begin{proof}
+In the planted gauge every initialisation that does not use $x^\ast$ has a gauge-invariant law (\cref{sec:diagrams}), so $\sigma_i$ is a charged
+statistic with charge $\{i\}$ and $x_i^\ast\sigma_i=\sigma_i$. For a fixed factor graph, Rule 2 gives $\Epl\sigma_i=\sum_{\partial E=\{i\}}c_E\hat\sigma_E$,
+and by locality only diagrams inside the ball of radius $R$ around $i$ contribute. If the ball is a tree, \cref{cor:sectors}(1) leaves no diagram,
+so the conditional mean vanishes exactly; the ball contains a cycle with probability $O(1/N)$, and $\abs{\sigma_i}\le1$. For the variance, $\sigma_i$
+and $\sigma_j$ are independent given the graph when their balls are disjoint (different clauses have independent signs, and the randomness is local),
+which is the case for all but $O(N)$ of the $N^2$ pairs, so $\Var(\frac1N\sum_i\sigma_i)=O(1/N)$.
+\end{proof}
+\noindent\emph{Status: rigorous for fixed $R$.} The statement is the zero-field-line version of the known fact that local algorithms cannot exploit
+quiet planting \cite{rsb.KMZ_2014,rsb.ZdeborovaKrzakala_2016}, and of the limits of local algorithms on sparse random graphs
+\cite{rsb.GamarnikSudan_2017}. Three remarks:
+\begin{itemize}
+\item \emph{The size of the initial fields is irrelevant.} Large random fields do not repel BP from the liquid in a useful direction; at most they
+send it to one of the many fixed points of the clustered liquid, all with zero overlap. (Counting the distinct fixed points reached from strong
+random initialisations would be a cheap diagnostic of that clustering.)
+\item \emph{It holds for any $\kpost$}, also above the KS point, for fixed $T$. Above KS posterior BP escapes because the $O(N^{-1/2})$ random overlap is
+amplified by $\kpost^T$, which needs $T\gtrsim\ln N/\ln\kpost$ rounds; the proposition is not violated, since $R$ then grows with $N$. Below KS the
+linearised dynamics contracts these fluctuations, so we expect $T=O(\ln N)$ rounds not to help either (\emph{heuristic}; the nonlinear dynamics over
+times that grow with $N$ is exactly the glassy regime that the barrier describes).
+\item Monte Carlo after $O(1)$ sweeps is covered; after $\mathrm{poly}(N)$ sweeps it is not, and that is where barriers live.
+\end{itemize}
+
+\subsection{No-go II: the spin-glass instability comes first}
+The only way out of the liquid in $O(\ln N)$ rounds is a linear instability in the overlap direction. The bowl bound says it never comes first.
+\begin{proposition}[overlap growth is bounded by spin-glass growth, $c_1=0$]\label{prop:nogo2}
+Let a polarity-blind message passing (BP for any polarity-blind measure, possibly with amplified, reinforced or damped messages) have a fixed point
+with zero overlap, and let $R_{ij}=\partial m_j/\partial h_i$ be its linear response on a tree, a statistic of charge $\{i,j\}$. Define its growth
+rates in the overlap and in the spin-glass direction,
+\[
+ \keff=\lim_{L\to\infty}\Bigl|\Epl\!\!\sum_{j:\,d(i,j)=L}\!\!R_{ij}\Bigr|^{1/L},\qquad \lSG=\lim_{L\to\infty}\Bigl(\Enu\!\!\sum_{j:\,d(i,j)=L}\!\!R_{ij}^2\Bigr)^{1/L}.
+\]
+Then $\keff\le\sqrt{\kpost\lSG}$. In particular the fixed point can become unstable in the overlap direction ($\keff\ge1$) only if
+$\lSG\ge1/\kpost$, i.e.\ only after it has become unstable in the spin-glass direction ($\lSG\ge1$) by a wide margin; at point A, $1/\kpost=8.8$.
+\end{proposition}
+\begin{proof}
+Exactly as for \cref{prop:bowl}: by \cref{cor:sectors}(2) the planted shell sum is $\E_G\sum_jc_2^L\hat R_{\mathrm{path}(ij)}$; Cauchy--Schwarz and
+Parseval bound it by $\kpost^{L/2}(\Enu\sum_jR_{ij}^2)^{1/2}$. Take the $L$-th root.
+\end{proof}
+\noindent\emph{Status: rigorous on the tree, given the limits.} For the posterior $\keff=\lSG=\kpost$, so the inequality is an equality: the posterior's
+response is aligned with the planted signs (\cref{sec:cs}). Any other message passing pays for overlap growth with more spin-glass growth. For BP, $\lSG<1$ is the condition for the
+messages to converge on single instances; $\lSG>1$ means non-convergent, chaotic messages, the RS instability of the measure that BP is computing.
+
+\paragraph{Example: amplified posterior BP.} Multiply all messages by $s>1$ (a crude model of reinforcement, of a lower temperature, or of periodic
+kicks along the current fields). At the zero-field fixed point the response along a path is multiplied by $s^L$, so $\keff=s\kpost$ and $\lSG=s^2\kpost$:
+the spin-glass direction becomes unstable at $s=\kpost^{-1/2}\approx3.0$, the overlap direction only at $s=\kpost^{-1}\approx8.8$, in accordance with
+\cref{prop:nogo2}.
+
+\begin{summarybox}[On the zero-field line below KS]
+Combining the two propositions: an algorithm that is polarity-blind, does not use $x^\ast$, and runs for $O(1)$ (heuristically $O(\ln N)$) rounds
+has zero overlap; and every attempt to create a linear instability towards $x^\ast$ by modifying the message passing passes through a spin-glass
+instability first. The \enquote{poor man's class-2} worry is therefore well founded on the zero-field line: whatever escapes the liquid does so through a
+glassy regime, whose cost is a barrier question again.
+\end{summarybox}
+
+\subsection{Off the zero-field line: amplification shrinks the wedge}
+Inside the wedge but off the line, $g=3\alpha c_1\artanh c_1>0$ drives the overlap directly, and the no-go results do not apply. In the scalar model
+\eqref{eq:scalarflow}, amplifying the messages by $s$ gives $\mu'=s(g+\kpost\mu+\beta\mu^2)$, whose low fixed point exists iff
+\begin{equation}
+ (1-s\kpost)^2\ \ge\ 4s^2\beta g . \label{eq:ampwedge}
+\end{equation}
+Amplification lowers the left side and raises the right side, so the wedge shrinks. Stopping at the spin-glass edge $s=\kpost^{-1/2}$ (beyond it BP no
+longer converges), the symmetric half-widths ($c_3=4r_3$, $\beta=3\alpha\btil$ from \eqref{eq:btilde}) are
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+$r_3$ & $\kpost$ & $s_{\mathrm{SG}}=\kpost^{-1/2}$ & $\delta_w$, posterior BP & $\delta_w$, amplified to $s_{\mathrm{SG}}$\\\midrule
+$0.11$ & $0.893$ & $1.06$ & $0.0169$ & $0.0082$\\
+$0.12$ & $0.770$ & $1.14$ & $0.0316$ & $0.0148$\\
+$0.15$ & $0.456$ & $1.48$ & $0.0555$ & $0.0224$\\
+$0.20$ & $0.114$ & $2.96$ & $0.0653$ & $0.0165$\\\bottomrule
+\end{tabular}
+\end{center}
+(\texttt{Code/checks/amplified\_wedge.py}). So the region where a BP-type algorithm fails would shrink by a factor of two to four.
+\emph{Status: indicative only.} The model keeps the posterior's $\beta$, although amplified messages violate the Nishimori relation $v=\mu+\kappa_3/3$ on
+which \eqref{eq:btilde} rests; and at $s\to s_{\mathrm{SG}}$ the spin-glass mode becomes soft, the regime in which the soft mode renormalised $\beta$ near the
+apex (\cref{sec:apex}). Towards $r_3=\frac14$, where $\kpost\to0$ and $s_{\mathrm{SG}}\to\infty$, the model is meaningless. The mechanism, however, is robust: a
+nonzero $g$ is a genuine drive towards $x^\ast$, and every amplification that keeps BP convergent helps it.
+
+\paragraph{A computable family.} Amplified BP is roughly BP for a different class-1 measure, and each measure $p_f$ has its own wedge, the spinodal of its
+own potential, $A_f^2=12B_fg_f$ to leading order, with the annealed coefficients \eqref{eq:annABD} for general $\varphi$ (posterior: $\varphi=c$). The
+smallest wedge over $f$, subject to convergence ($\lSG<1$, hence $\keff\le\sqrt{\kpost}$ by \cref{prop:nogo2}), is a pure theory calculation. After the
+escape one switches back to posterior BP (or decimates): once the overlap is beyond the unstable fixed point of the posterior flow, posterior BP converges
+to the planted state.
+
+\subsection{Exponential time: restarts and sampling}
+In exponential time the question is how fast one can produce configurations whose overlap with $x^\ast$ has the large-deviation rate $\Delta_{\mathrm{post}}$. An
+exact sampler of the posterior's liquid would give a restart algorithm with cost $e^{N\Delta_{\mathrm{post}}}$ up to polynomial factors; any imperfect sampler gives
+some $\Delta_{\mathrm{eff}}\ge\Delta_{\mathrm{post}}$. Sequential samplers that tilt the measure towards their own current estimate (BP-guided decimation
+\cite{rsb.MRS_2007}, algorithmic stochastic localisation \cite{rsb.AMS_2022}) are the \enquote{kicks along the current fields} made systematic. With BP as the
+mean oracle they compute the liquid branch, not the true (planted-dominated) posterior mean, so each run samples, at best, the liquid; by \cref{prop:nogo1} its
+first steps carry no information about $x^\ast$, and each run succeeds only if its final configuration happens to lie beyond $\qs$, i.e.\ with probability
+$e^{-N\Delta_{\mathrm{eff}}}$. Whether $\Delta_{\mathrm{eff}}$ is close to $\Delta_{\mathrm{post}}$ depends on how well such samplers handle the clustered liquid, which is not
+known; in the clustered phase they are generally believed to fail.
+
+The asymptotic rate is not the only thing that matters. Up to prefactors, the expected number of restarts $e^{N\Delta}$ is:
+\begin{center}\small
+\begin{tabular}{lcccc}\toprule
+ & $N=1000$ & $N=2000$ & $N=5000$ & $N=10^4$\\\midrule
+$\Delta_{\mathrm{post}}=0.0017$ & $5.5$ & $30$ & $4.9\times10^3$ & $2.4\times10^7$\\
+class 2 combined, $0.00456$ & $96$ & $9.1\times10^3$ & $7.9\times10^9$ & $6.4\times10^{19}$\\
+class-1 liquid minimum, $0.0051$ & $164$ & $2.7\times10^4$ & $1.2\times10^{11}$ & $1.4\times10^{22}$\\\bottomrule
+\end{tabular}
+\end{center}
+At accessible sizes a rough sampler of the posterior (tempering, population annealing) could therefore pay off even if its rate is well above $\Delta_{\mathrm{post}}$.
+
+\paragraph{The proper theory question.} For a measure past its clustering point the RS potential is not the right object: the barrier seen by dynamics that
+equilibrate within clusters is the Franz--Parisi potential at the one-step RSB level ($m=1$), which is at least as large. The class-1 optimum sits at the
+liquid edge because we imposed liquidity; replacing that constraint by an explicit sampling cost (the 1RSB barrier, or the equilibration time of the
+sampler) presumably moves the optimum somewhat past $\td$, along the path from the class-1 optimum towards the posterior on which the RS barrier keeps
+falling. How far is open.
+
+\begin{statusbox}[Summary of status]
+\textbf{Rigorous (tree level):} \cref{prop:nogo1} for fixed radius; \cref{prop:nogo2} given the limits. \textbf{Heuristic:} no-go for $O(\ln N)$ rounds below KS;
+the amplified-wedge numbers. \textbf{Open:} the optimal BP-type measure off the line under $\lSG<1$; the effective rate $\Delta_{\mathrm{eff}}$ of practical samplers of
+the clustered posterior; the 1RSB barrier as a function of the measure past $\td$. \textbf{Production runs:} population dynamics of amplified and tempered
+posterior BP inside the wedge; restart experiments at $N\approx10^3$--$10^4$ measuring the exponent of the success rate; counts of distinct BP fixed points from
+strong random initialisations on the zero-field line.
+\end{statusbox}

@@ -56,6 +56,7 @@ coverage.xml
 *.djvu
 *.png
 *.npy
+*.npz
 data/
 logs/
 */*/.vscode/
@@ -66,4 +67,6 @@ logs/
 *.a
 *.p
 *.bin
+*.xz
+*.csv
 *.claude

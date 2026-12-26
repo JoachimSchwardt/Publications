@@ -1,0 +1,351 @@
+%==================================================================================================
+\section{Diagrammatic rules}\label{sec:diagrams}
+%==================================================================================================
+Parts~\ref{part:setting} and~\ref{part:class2} reached the signal shapes in several steps: gauge charges, the projection formula,
+the hyperforest picture and the counting lemma, and a separate Cauchy--Schwarz argument for the bowl. This section collects the same
+content into three exact rules and one drawing convention. The rules apply to \emph{any} statistic that treats the two polarities of
+each variable alike, not only to Gibbs correlations, so they also cover the iterates of message-passing algorithms and the state of a
+Monte Carlo chain; this is what \cref{sec:beyondBP} needs. They also include loops, which the earlier treatment excluded. Nothing
+here is new in substance; it is a more economical way to say it, and in our experience a better visual tool.
+
+\subsection{Statistics and charges}
+For a variable $v$, the gauge flip $G_v$ flips $x_v$ and all signs $s_b^v$ of the clauses $b\ni v$, leaving every literal value
+$s_b^vx_v$ unchanged (\cref{sec:gauge}). A statistic $X(F)$ of the instance, possibly with internal randomness, has \emph{charge} $A$
+if $X(G_vF)=-X(F)$ for $v\in A$ and $X(G_vF)=X(F)$ otherwise (for randomised $X$: in distribution, or after averaging over the internal
+randomness). Every procedure whose only access to the signs is through literal values produces charged statistics:
+\begin{itemize}
+\item Gibbs averages of a polarity-blind measure: $\avg{x_i}$ has charge $\{i\}$, $\cavg{x_ix_j}$ charge $\{i,j\}$
+(\cref{ex:charges});
+\item the magnetisations after $T$ iterations of belief propagation, or of any message passing whose update treats literals by
+their values, from an initialisation that does not use $x^\ast$ (charge $\{i\}$; see below for the initialisation);
+\item the configuration of a Monte Carlo chain after $T$ sweeps from a uniformly random start (charge $\{i\}$ for $x_i(T)$);
+\item the $i$-th entry of an eigenvector of a matrix built from products of literal values (charge $\{i\}$, up to a global sign);
+\item counts of structures with given sign patterns (neutral).
+\end{itemize}
+Products of statistics have as charge the symmetric difference of their charges.
+
+\paragraph{Initialisations.} On a real instance $x^\ast$ is uniform and unknown. An initialisation that does not depend on $x^\ast$
+(all fields $+1$, i.i.d.\ random fields, a random configuration) becomes, after the gauge transformation to the planted gauge
+$x^\ast=+\bm1$, an initialisation whose law is invariant under every $G_v$: for instance all fields $+1$ become the fields $x^\ast_i$, i.i.d.\
+uniform signs. So \emph{every algorithm that is polarity-blind in its updates and does not use $x^\ast$ produces charged statistics in
+the planted gauge.} This is the only assumption the rules make about an algorithm.
+
+\subsection{The three rules}
+A \emph{diagram} $E=(e_b)_b$ picks in every clause $b$ a subset $e_b\subseteq\partial b$, mostly empty, exactly as the choices of
+\cref{sec:com}. Its sign monomial is $s^E=\prod_b\prod_{v\in e_b}s_b^v$, its weight $c_E=\prod_bc_{\abs{e_b}}$, and its odd set $\partial E$
+is the set of variables picked by an odd number of the $e_b$.
+
+\paragraph{Rule 1 (Fourier expansion and selection).} For a fixed factor graph the null signs are independent and uniform, so the
+monomials are orthonormal, $\Enu[s^Es^{E'}]=\delta_{EE'}$, and every statistic has the expansion
+\begin{equation}
+ X=\sum_E\hat X_E\,s^E,\qquad \hat X_E=\Enu\bigl[X\,s^E\bigr]\quad\text{(graph fixed)}. \label{eq:rule1}
+\end{equation}
+\emph{Selection:} $\hat X_E=0$ unless $\partial E=\charge X$. Indeed $G_v$ maps the null ensemble onto itself, so
+$\Enu[Xs^E]=\Enu[(Xs^E)\circ G_v]$, and $Xs^E$ has charge $\charge X\symdiff\partial E$; for $v$ in this set the two sides have opposite
+signs. \emph{Locality:} if $X$ depends only on the signs inside a region $R$ of the instance, then $\hat X_E=0$ unless $E$ lies inside $R$,
+because a sign outside $R$ in $s^E$ is independent of $X$ and has mean zero.
+
+\paragraph{Rule 2 (contraction and Parseval).} The planted law of the signs is the null law reweighted by $\Lambda=\prod_b8P(s_b)$, and
+since $8P(s)=\sum_{e\subseteq\partial b}c_{\abs e}s^e$ (\cref{eq:fourier}), $\Lambda=\sum_Ec_E\,s^E$. Inserting \eqref{eq:rule1} into
+$\Epl X=\Enu[X\Lambda]$ and using orthonormality,
+\begin{equation}
+ \boxed{\;\Epl X=\E_G\!\!\sum_{\partial E=\charge X}\!\!c_E\,\hat X_E,\qquad \Enu X^2=\E_G\sum_E\hat X_E^2\;} \label{eq:rule2}
+\end{equation}
+where $\E_G$ averages over factor graphs. The planted mean is the inner product of the statistic's Fourier coefficients with those of
+the channel; the second identity (Parseval) gives its null size. Both are exact, and the first is \cref{prop:projection} written in
+coordinates.
+
+\paragraph{Rule 3 (Euler relation).} Take a connected diagram with $n$ picked subsets, $n_1$ of them singletons and $n_3$ triples, on $V$
+variables with $I=\sum_b\abs{e_b}$ incidences. Its incidence graph (picked subsets and variables, linked when $v\in e_b$) has $n+V$ nodes and
+$I$ edges; let $C=I-n-V+1\ge0$ be its number of independent cycles. With $O$ the odd set and the excess degree $s$ of \eqref{eq:count},
+\begin{equation}
+ \boxed{\;\abs O=2+n_3-n_1+s-2C\;} \label{eq:euler}
+\end{equation}
+\emph{Proof.} $\sum_b(\abs{e_b}-2)=n_3-n_1$, and this also equals $I-2n=2V-I-2+2C$ (using $n=I-V+1-C$). Splitting $2V-I=\sum_v(2-\deg v)$
+into even and odd vertices gives $2V-I=\abs O-s$ as in the proof of \cref{lem:count}. \hfill$\square$
+
+In words: \emph{each triple adds an external leg, each singleton removes one, each excess degree adds, and each loop removes two.} For
+$C=0$ this is the counting lemma. For a diagram with several components the odd sets add up.
+
+\subsection{Drawing diagrams}\label{sec:drawing}
+\Cref{fig:gallery} draws six diagrams in three notations side by side, from the most explicit to the most compact. All three carry the same
+information.
+
+\paragraph{Explicit notation.} A diagram can be drawn on the factor graph (\cref{fig:gallery}, left column): variables as circles, clauses as
+squares; a membership is thick if the clause picks that variable and dotted grey if it does not; clauses are coloured by how many variables
+they pick, i.e.\ by their factor (green one, $c_1$; blue two, $c_2$; orange three, $c_3$, a parity vertex); a variable is filled black if it is
+picked an odd number of times (external), open if an even number of times, grey if not at all. This notation is ideal for explaining the
+rules on explicit clause sets, but it is crowded.
+
+\paragraph{Reduced notation.} In all other drawings we leave out the variable nodes and draw clauses as small circles (\cref{fig:gallery},
+middle column):
+\begin{itemize}
+\item every clause is a coloured circle with exactly \emph{three legs}, one per variable;
+\item a picked membership is a thick leg, an unpicked one a short dotted leg ending in the void;
+\item a variable picked by two clauses is a thick line joining their circles; a variable picked by one clause only is a thick \emph{free
+leg} (an external leg); a variable picked by three or more clauses is a point where that many thick lines meet;
+\item a thick line labelled $L$ abbreviates a chain of $L$ blue clauses (each with one dotted leg); unlabelled means $L=0$.
+\end{itemize}
+The colour of a circle repeats what its number of thick legs already says. The map from diagrams (up to relabelling) to drawings is
+one-to-one: the drawing \emph{is} the incidence graph, with the degree-two variable nodes smoothed into lines and the degree-one variable
+nodes turned into free ends. Everything the rules need can be read off: the weight is $c_1^{\#\text{green}}c_2^{\#\text{blue}}c_3^{\#\text{orange}}$;
+the odd set consists of the free ends and the meeting points of an odd number of lines; $s$ counts the excess lines at meeting points; and
+$C$ is the number of independent cycles of the drawing. The dotted legs carry no identity: which variables they end at is a property of
+the \emph{instance}, not of the diagram. It enters the coefficient $\hat X_E$ through the measure, never the weight $c_E$.
+
+\paragraph{Bare notation.} Since colour and dotted legs only repeat what the solid lines say, both can be dropped (\cref{fig:gallery},
+right column): every clause is an open black circle, every picked membership a solid black line, and nothing else is drawn. A clause
+is then recognised by its \emph{degree}: one line for a $c_1$ clause (a cap), two for a $c_2$ clause, three for a parity vertex. The map is still
+one-to-one, and the rules read as follows:
+\begin{itemize}
+\item \emph{weight:} one factor $c_k$ for each circle of degree $k$;
+\item \emph{odd set:} the free ends, plus the bare meeting points of an odd number of lines;
+\item \emph{Euler relation} \eqref{eq:euler}: each circle of degree three adds a free end, each of degree one removes one, each excess line
+at a meeting point adds one, each closed cycle removes two.
+\end{itemize}
+This is the quickest way to check a diagram by eye. We use the reduced notation in the rest of the note, because the colours make the
+weight and the dotted legs make the three-leg structure of each clause visible at a glance.
+
+\newcommand{\fglink}[3][pk]{\draw[#1] (#2)--(#3);}
+% reduced drawings, reused for the bare notation: \galX{} gives the reduced drawing, \galX{bare} the bare one
+\newcommand{\galA}[1]{\begin{tikzpicture}[scale=0.7,#1]
+ \node[cB] (a) at (1,0) {}; \node[cB] (b) at (3,0) {};
+ \draw[pk] (a)--(b); \draw[pk] (a)--++(-1,0) node[left,lbl]{1}; \draw[pk] (b)--++(1,0) node[right,lbl]{3};
+ \stubs{a}{-90}\stubs{b}{-90}
+\end{tikzpicture}}
+\newcommand{\galB}[1]{\begin{tikzpicture}[scale=0.7,#1]
+ \node[cC] (b0) at (0,0) {}; \node[cB] (a) at (-1.4,0) {}; \node[cB] (c) at (1.4,0) {};
+ \draw[pk] (b0)--(a); \draw[pk] (b0)--(c); \draw[pk] (b0)--++(0,-0.9) node[below,lbl]{3};
+ \draw[pk] (a)--++(-1,0) node[left,lbl]{1}; \draw[pk] (c)--++(1,0) node[right,lbl]{5};
+ \stubs{a}{-90}\stubs{c}{-90}
+\end{tikzpicture}}
+\newcommand{\galC}[1]{\begin{tikzpicture}[scale=0.7,#1]
+ \node[cC] (a) at (-0.6,0) {}; \node[cC] (b) at (0.6,0) {};
+ \draw[pk] (a)--(b);
+ \draw[pk] (a)--++(150:0.9) node[left,lbl]{1}; \draw[pk] (a)--++(210:0.9) node[left,lbl]{2};
+ \draw[pk] (b)--++(30:0.9) node[right,lbl]{4}; \draw[pk] (b)--++(-30:0.9) node[right,lbl]{5};
+\end{tikzpicture}}
+\newcommand{\galD}[1]{\begin{tikzpicture}[scale=0.7,#1]
+ \node[cB] (a) at (0,1) {}; \node[cB] (b) at (1,2) {}; \node[cB] (c) at (2,1) {}; \node[cB] (d) at (1,0) {};
+ \draw[pk] (a)--(b)--(c)--(d)--(a);
+ \stubs{a}{180}\stubs{b}{90}\stubs{c}{0}\stubs{d}{-90}
+\end{tikzpicture}}
+\newcommand{\galE}[1]{\begin{tikzpicture}[scale=0.7,#1]
+ \node[cC] (b0) at (0,0) {}; \node[cB] (a) at (-0.7,1.2) {}; \node[cB] (b) at (0.7,1.2) {}; \node[cB] (c) at (0,-1.1) {};
+ \draw[pk] (b0)--(a)--(b)--(b0); \draw[pk] (b0)--(c); \draw[pk] (c)--++(0,-0.9) node[below,lbl]{5};
+ \stubs{a}{150}\stubs{b}{30}\stubs{c}{0}
+\end{tikzpicture}}
+\newcommand{\galF}[1]{\begin{tikzpicture}[scale=0.7,#1]
+ \node[cA] (a) at (0,0) {}; \node[cB] (b) at (1.3,0) {}; \node[cA] (c) at (2.6,0) {};
+ \draw[pk] (a)--(b)--(c);
+ \stubs{a}{135,225}\stubs{b}{-90}\stubs{c}{45,-45}
+\end{tikzpicture}}
+\newcommand{\galname}[1]{\parbox[c]{3.3cm}{\raggedright#1}}
+\begin{figure}[p]\centering\small
+\begin{tabular}{@{}l@{\hspace{8pt}}c@{\hspace{10pt}}c@{\hspace{10pt}}c@{}}
+ & \textbf{explicit} & \textbf{reduced} & \textbf{bare}\\\midrule\addlinespace[6pt]
+% ---------------- (a) pair path
+\galname{(a) pair path\\ weight $c_2^2$\\ odd set $\{1,3\}$} &
+\begin{tikzpicture}[scale=0.7]
+ \node[fvx,label=above:{\scriptsize1}] (v1) at (0,0) {}; \node[fcB,label=above:{\scriptsize a}] (a) at (1,0) {};
+ \node[fve,label=above:{\scriptsize2}] (v2) at (2,0) {}; \node[fcB,label=above:{\scriptsize b}] (b) at (3,0) {};
+ \node[fvx,label=above:{\scriptsize3}] (v3) at (4,0) {};
+ \node[fvu,label=below:{\scriptsize7}] (v7) at (1,-1) {}; \node[fvu,label=below:{\scriptsize8}] (v8) at (3,-1) {};
+ \fglink{v1}{a}\fglink{a}{v2}\fglink{v2}{b}\fglink{b}{v3}\fglink[stub]{a}{v7}\fglink[stub]{b}{v8}
+\end{tikzpicture}
+& \galA{} & \galA{bare}\\\addlinespace[14pt]
+% ---------------- (b) tripod
+\galname{(b) tripod\\ weight $c_3c_2^2$\\ odd set $\{1,3,5\}$} &
+\begin{tikzpicture}[scale=0.7]
+ \node[fcC,label=above:{\scriptsize b$_0$}] (b0) at (0,0) {};
+ \node[fve,label=above:{\scriptsize2}] (v2) at (-1,0) {}; \node[fve,label=above:{\scriptsize4}] (v4) at (1,0) {};
+ \node[fvx,label=right:{\scriptsize3}] (v3) at (0,-1) {};
+ \node[fcB,label=above:{\scriptsize a}] (a) at (-2,0) {}; \node[fvx,label=above:{\scriptsize1}] (v1) at (-3,0) {};
+ \node[fvu,label=below:{\scriptsize7}] (v7) at (-2,-1) {};
+ \node[fcB,label=above:{\scriptsize c}] (c) at (2,0) {}; \node[fvx,label=above:{\scriptsize5}] (v5) at (3,0) {};
+ \node[fvu,label=below:{\scriptsize9}] (v9) at (2,-1) {};
+ \fglink{b0}{v2}\fglink{b0}{v4}\fglink{b0}{v3}\fglink{v2}{a}\fglink{a}{v1}\fglink[stub]{a}{v7}
+ \fglink{v4}{c}\fglink{c}{v5}\fglink[stub]{c}{v9}
+\end{tikzpicture}
+& \galB{} & \galB{bare}\\\addlinespace[14pt]
+% ---------------- (c) two parity vertices
+\galname{(c) two parity vertices\\ weight $c_3^2$\\ odd set $\{1,2,4,5\}$} &
+\begin{tikzpicture}[scale=0.7]
+ \node[fve,label=above:{\scriptsize3}] (v3) at (0,0) {};
+ \node[fcC,label=above:{\scriptsize a}] (a) at (-1,0) {}; \node[fcC,label=above:{\scriptsize b}] (b) at (1,0) {};
+ \node[fvx,label=left:{\scriptsize1}] (v1) at (-1.8,0.6) {}; \node[fvx,label=left:{\scriptsize2}] (v2) at (-1.8,-0.6) {};
+ \node[fvx,label=right:{\scriptsize4}] (v4) at (1.8,0.6) {}; \node[fvx,label=right:{\scriptsize5}] (v5) at (1.8,-0.6) {};
+ \fglink{a}{v3}\fglink{v3}{b}\fglink{a}{v1}\fglink{a}{v2}\fglink{b}{v4}\fglink{b}{v5}
+\end{tikzpicture}
+& \galC{} & \galC{bare}\\\addlinespace[14pt]
+% ---------------- (d) pair cycle
+\galname{(d) pair cycle\\ weight $c_2^4$, $C=1$\\ neutral} &
+\begin{tikzpicture}[scale=0.7]
+ \node[fve,label=left:{\scriptsize1}] (v1) at (0,0) {}; \node[fve,label=left:{\scriptsize2}] (v2) at (0,2) {};
+ \node[fve,label=right:{\scriptsize3}] (v3) at (2,2) {}; \node[fve,label=right:{\scriptsize4}] (v4) at (2,0) {};
+ \node[fcB] (a) at (0,1) {}; \node[fcB] (b) at (1,2) {}; \node[fcB] (c) at (2,1) {}; \node[fcB] (d) at (1,0) {};
+ \node[fvu] (v6) at (-0.8,1) {}; \node[fvu] (v7) at (1,2.8) {}; \node[fvu] (v8) at (2.8,1) {}; \node[fvu] (v9) at (1,-0.8) {};
+ \fglink{v1}{a}\fglink{a}{v2}\fglink{v2}{b}\fglink{b}{v3}\fglink{v3}{c}\fglink{c}{v4}\fglink{v4}{d}\fglink{d}{v1}
+ \fglink[stub]{a}{v6}\fglink[stub]{b}{v7}\fglink[stub]{c}{v8}\fglink[stub]{d}{v9}
+\end{tikzpicture}
+& \galD{} & \galD{bare}\\\addlinespace[14pt]
+% ---------------- (e) lollipop
+\galname{(e) lollipop\\ weight $c_3c_2^3$, $C=1$\\ odd set $\{5\}$} &
+\begin{tikzpicture}[scale=0.7]
+ \node[fcC,label=left:{\scriptsize b$_0$}] (b0) at (0,0) {};
+ \node[fve,label=left:{\scriptsize1}] (v1) at (-0.8,0.8) {}; \node[fve,label=right:{\scriptsize2}] (v2) at (0.8,0.8) {};
+ \node[fcB,label=left:{\scriptsize a}] (a) at (-0.8,1.7) {}; \node[fcB,label=right:{\scriptsize b}] (b) at (0.8,1.7) {};
+ \node[fve,label=above:{\scriptsize4}] (v4) at (0,2.4) {};
+ \node[fvu] (v6) at (-1.6,2.1) {}; \node[fvu] (v7) at (1.6,2.1) {};
+ \node[fve,label=left:{\scriptsize3}] (v3) at (0,-0.9) {}; \node[fcB,label=left:{\scriptsize c}] (c) at (0,-1.7) {};
+ \node[fvx,label=below:{\scriptsize5}] (v5) at (0,-2.5) {}; \node[fvu] (v8) at (0.8,-1.7) {};
+ \fglink{b0}{v1}\fglink{b0}{v2}\fglink{v1}{a}\fglink{a}{v4}\fglink{v4}{b}\fglink{b}{v2}\fglink{b0}{v3}\fglink{v3}{c}\fglink{c}{v5}
+ \fglink[stub]{a}{v6}\fglink[stub]{b}{v7}\fglink[stub]{c}{v8}
+\end{tikzpicture}
+& \galE{} & \galE{bare}\\\addlinespace[14pt]
+% ---------------- (f) two singletons
+\galname{(f) two singletons\\ weight $c_1^2c_2$\\ neutral} &
+\begin{tikzpicture}[scale=0.7]
+ \node[fcA,label=above:{\scriptsize a}] (a) at (0,0) {}; \node[fve,label=above:{\scriptsize3}] (v3) at (1,0) {};
+ \node[fcB,label=above:{\scriptsize b}] (b) at (2,0) {}; \node[fve,label=above:{\scriptsize2}] (v2) at (3,0) {};
+ \node[fcA,label=above:{\scriptsize c}] (c) at (4,0) {};
+ \node[fvu,label=left:{\scriptsize1}] (v1) at (-0.6,-1) {}; \node[fvu,label=below:{\scriptsize5}] (v5) at (2,-1.8) {};
+ \node[fvu,label=below:{\scriptsize4}] (v4) at (3,-1) {};
+ \fglink{a}{v3}\fglink{v3}{b}\fglink{b}{v2}\fglink{v2}{c}
+ \fglink[stub]{a}{v1}\fglink[stub]{a}{v5}\fglink[stub]{b}{v4}\fglink[stub]{c}{v4}\fglink[stub]{c}{v5}
+\end{tikzpicture}
+& \galF{} & \galF{bare}\\
+\end{tabular}
+\caption{Six diagrams in three notations. \emph{Explicit:} the factor graph; squares are clauses, coloured by their factor; circles are
+variables, filled if external, open if internal, grey if not picked; thick lines are picked memberships, dotted ones unpicked.
+\emph{Reduced:} no variable nodes; circles are clauses with three legs each; dotted legs end in the void. \emph{Bare:} the reduced drawing
+without colours and dotted legs; the type of a clause is its number of lines. (a)--(c) are tree diagrams on the zero-field line; (d), (e)
+the simplest loop diagrams; (f) a tree diagram with two singletons. In (f) the instance has a short cycle through the unpicked variables 4
+and 5, visible in the explicit drawing; the diagram does not use it, and in the reduced and bare drawings it is, correctly, invisible.}
+\label{fig:gallery}
+\end{figure}
+
+\subsection{Worked examples}\label{sec:diagexamples}
+Each example lists the clauses by their variables, an observable, the subset each clause picks, the picked counts, and the result of Rule~2.
+
+\begin{example}[pair path, $L=2$]\label{ex:dpath}
+Clauses $a=(1,2,7)$, $b=(2,3,8)$; observable $X=\cavg{x_1x_3}$, charge $\{1,3\}$. The diagram picks $\{1,2\}$ in $a$ and $\{2,3\}$ in $b$.
+Picked counts: variable 1 once, 2 twice, 3 once, so $\partial E=\{1,3\}$. Monomial $s_a^1s_a^2\,s_b^2s_b^3=\sigma_a^{12}\sigma_b^{23}$, weight $c_2^2$,
+\[
+ \Epl\cavg{x_1x_3}=c_2^2\,\Enu\bigl[\cavg{x_1x_3}\,\sigma_a^{12}\sigma_b^{23}\bigr].
+\]
+On a tree this is the only diagram with odd set $\{1,3\}$: by \eqref{eq:euler} with $C=0$, $n_1=0$, two external legs force $n_3=s=0$.
+Reduced drawing: two blue circles joined by a line, two free legs.
+\end{example}
+
+\begin{example}[tripod]
+Clauses $a=(1,2,7)$, $b_0=(2,3,4)$, $c=(4,5,9)$; observable $\cavg{x_1x_3x_5}$. Picks: $\{1,2\}$ in $a$, all of $b_0$, $\{4,5\}$ in $c$. Counts:
+1, 3, 5 once, 2 and 4 twice, so $\partial E=\{1,3,5\}$. Monomial $\sigma_a^{12}J_{b_0}\sigma_c^{45}$, weight $c_3c_2^2$: a tripod with legs $1,0,1$
+(variable 3 sits on the parity vertex directly, so its leg is a bare free leg of the orange circle).
+\end{example}
+
+\begin{example}[two parity vertices at a variable]
+Clauses $a=(1,2,3)$, $b=(3,4,5)$; observable $\cavg{x_1x_2x_4x_5}$. Both clauses pick all their variables; variable 3 is picked twice,
+$\partial E=\{1,2,4,5\}$, monomial $J_aJ_b$, weight $c_3^2$. Since $P_aP_b=J_aJ_b\,x_1x_2x_4x_5$, this is the diagram fed directly by the
+parity-star coupling (\cref{sec:critline}).
+\end{example}
+
+\begin{example}[pair cycle]
+Clauses $a=(1,2,6)$, $b=(2,3,7)$, $c=(3,4,8)$, $d=(4,1,9)$, each picking its two cycle variables. Every cycle variable is picked twice:
+neutral, weight $c_2^4$, monomial the sign product around the cycle. Rule 3: $n_3=s=0$, $C=1$, $\abs O=0$.
+\end{example}
+
+\begin{example}[lollipop]
+Parity vertex $b_0=(1,2,3)$, clauses $a=(1,4,6)$, $b=(4,2,7)$ closing a loop $1$--$4$--$2$ through it, and a tail $c=(3,5,8)$. Counts: 1, 2, 3, 4
+twice, 5 once: $\partial E=\{5\}$, weight $c_3c_2^3$. A planted bias on $x_5$ on the zero-field line, possible only because of the loop
+($n_3=1$, $C=1$: $\abs O=2+1-2=1$).
+\end{example}
+
+\begin{example}[two singletons]
+$a=(1,3,5)$ picks $\{3\}$, $b=(2,3,4)$ picks $\{2,3\}$, $c=(2,4,5)$ picks $\{2\}$. Variables 2 and 3 are picked twice: neutral, weight
+$c_1^2c_2$ (the closed capped line of \cref{sec:shapes} with $L=1$). The instance has a short cycle ($b$ and $c$ share variables 2 and 4,
+$a$ and $c$ share 5), but the diagram does not use it, $C=0$; it vanishes only because of $c_1$.
+\end{example}
+
+\subsection{Consequences on trees}
+For a statistic that depends only on a finite neighbourhood (any Gibbs correlation of a liquid, any finite number of message-passing
+iterations), only diagrams inside that neighbourhood contribute (locality). A random factor graph is locally a tree, so these diagrams have
+$C=0$; diagrams with $C\ge1$ need a short cycle nearby, which is present with probability $O(1/N)$. On the zero-field line $n_1=0$ and
+\eqref{eq:euler} reads
+\begin{equation}
+ \abs O=2+n_3+s\ \text{ per component},\qquad\text{so}\quad \abs O\ge2,\quad \abs O\equiv n_3\pmod2 . \label{eq:treeEuler}
+\end{equation}
+This reproduces the selection rules (C0)--(C3) of \cref{prop:rules} and the charge-four list of \cref{tab:catalog} in one line each, now
+for an arbitrary charged statistic:
+\begin{corollary}[charge sectors on a tree, $c_1=0$]\label{cor:sectors}
+Let $X$ be a charged statistic that depends on a tree-like neighbourhood.
+\begin{enumerate}
+\item[(0)] Neutral $X$: only the empty diagram, $\Epl X=\Enu X$.
+\item[(1)] Charge $\{i\}$: no diagram, $\Epl X=0$. In particular any polarity-blind statistic of finite range, liquid magnetisations and the
+magnetisations of $T$ rounds of message passing alike, has zero mean overlap with $x^\ast$.
+\item[(2)] Charge $\{i,j\}$: the pair path, $\Epl X=c_2^L\hat X_{\mathrm{path}}$.
+\item[(3)] Charge $\{i,j,k\}$: the tripod, $\Epl X=c_3c_2^{L_1+L_2+L_3}\hat X_{\mathrm{tripod}}$.
+\item[(4)] Charge of size four: two pair paths; a junction with $s=2$ (four lines at a point, or three at a point that is itself external);
+or two parity vertices joined by a line of length $L_0\ge0$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Read off from \eqref{eq:treeEuler}: components have disjoint odd sets of size $2+n_3+s\ge2$, and $s$ is even.
+\end{proof}
+
+The signal shapes of \cref{fig:dictionary,fig:charge4,fig:capped} are drawn in reduced notation throughout; \cref{fig:charge4} is
+item (4) of the corollary.
+
+\paragraph{The coefficients.} For a correlation function of a Gibbs measure, $\hat X_E=\Enu[Xs^E]$ is a null-ensemble correlation of the measure
+with a sign pattern; for the pair path it is the sign-aligned correlation $\Enu[\cavg{x_ix_j}\prod_e\sigma_e]$ of \cref{sec:measureside}. The rules
+separate the problem cleanly: \emph{the channel supplies $c_E$, the statistic supplies $\hat X_E$, and topology decides which diagrams exist.}
+
+\subsection{The bowl bound in two lines}
+By \cref{cor:sectors}(2) and Cauchy--Schwarz over the graph average and the shell at distance $L$,
+\begin{equation}
+ \Bigl|\sum_{j:\,d(i,j)=L}\Epl X_{ij}\Bigr|=\Bigl|\E_G\!\!\sum_{j:\,d(i,j)=L}\!\!c_2^L\hat X_{\mathrm{path}(ij)}\Bigr|
+ \le\Bigl(\E_G\!\!\sum_jc_2^{2L}\Bigr)^{1/2}\Bigl(\E_G\!\!\sum_j\hat X_{\mathrm{path}(ij)}^2\Bigr)^{1/2}\le\kpost^{L/2}\,S_L^{1/2},
+\end{equation}
+where the last step uses Parseval: one Fourier coefficient is bounded by the sum of all squares, $\hat X_{\mathrm{path}}^2\le\sum_E\hat X_E^2=\Enu X_{ij}^2$.
+This is \cref{prop:bowl}. In this language the Kesten--Stigum bound is a statement about the \emph{Fourier spectrum} of a statistic: of its total null
+weight $\Enu X^2$, only the part on the one diagram that the channel feeds counts towards the planted mean. The bound is attained when $X_{ij}$
+has a single Fourier component, the path, with coefficient $c_2^L$: the Bayes posterior on a tree.
+
+\subsection{Landau coefficients}
+By Rule 2 each $\chi_n$ is a sum over diagrams with $n$ external legs, counted with multiplicity (repeated indices give smaller charges), and
+\cref{cor:sectors} lists them: $\chi_2$ (bowl) pair paths; $\chi_3$ (tilt) tripods, with one factor $c_3$; $\chi_4$ (quartic) two paths, junctions,
+and double tripods. Which of these survive in the 1PI combination $\chi_4-3\chi_3^2/\chi_2$ depends on the statistic side: for class 1 two parity
+vertices sharing a variable interact only through that variable, so the double tripod is reducible (exactly so for the posterior,
+\cref{sec:posterior4}); the parity-star coupling gives it a direct coefficient $\hat X_E$, the pair-path coupling gives one to the length-two paths
+of $\chi_2$. The rules say \emph{which} diagram a statistic must feed to act on a given order; the cavity method computes \emph{how much} it feeds.
+
+\subsection{Loops}\label{sec:loops}
+Diagrams with $C\ge1$ exist only where the factor graph has cycles. A random 3-SAT factor graph has $O(1)$ cycles of each fixed length $\ell$ in
+total (about $(6\alpha)^\ell/2\ell$ of them), so a fixed variable lies near one with probability $O(1/N)$. The lowest loop diagrams are:
+\begin{itemize}
+\item \textbf{Pair cycle} (\cref{fig:gallery}d): $n_3=0$, $C=1$, neutral, weight $c_2^\ell$. In planted instances the sign product around a cycle
+is biased by $c_2^\ell$. Summed over the instance the squared weights give $\sum_\ell\kpost^\ell/2\ell=-\frac12\ln(1-\kpost)$, finite below the KS
+point: the known weak, non-local signal of short cycles, sufficient for detection only above KS.
+\item \textbf{Lollipop} (\cref{fig:gallery}e): $n_3=1$, $C=1$, $\abs O=1$, weight $c_3c_2^{\ell'}$. The simplest way for a single variable to acquire
+a planted bias on the zero-field line. It needs a nearby short cycle, so its contribution to the overlap is $O(1/N)$ per variable.
+\end{itemize}
+Off the zero-field line, singletons give tree diagrams of every charge (\cref{fig:gallery}f), so neutral statistics such as $\E m_i^2$ differ between
+planted and null instances at order $c_1^2$.
+
+\subsection{What the rules do and do not do}
+\begin{center}\small
+\begin{tabular}{p{0.44\textwidth}p{0.48\textwidth}}\toprule
+result of Parts~\ref{part:setting}--\ref{part:class2} and~\ref{part:bounds} & from the rules\\\midrule
+change of measure, Fourier expansion of $\Lambda$, charges (\cref{sec:com,sec:gauge}) & Rules 1--2\\
+counting lemma and selection rules (C0)--(C3) (\cref{lem:count,prop:rules}) & Euler relation \eqref{eq:euler} with $C=0$, $n_1=0$\\
+$\qp=0$ for every liquid on the zero-field line & \cref{cor:sectors}(1), now for any finite-range statistic\\
+shapes of $\chi_2,\chi_3,\chi_4$ (\cref{tab:catalog}) & \cref{cor:sectors}(2)--(4)\\
+bowl bound (\cref{prop:bowl}) & Cauchy--Schwarz with Parseval\\
+loop corrections & \eqref{eq:euler} with $C\ge1$ (new)\\\bottomrule
+\end{tabular}
+\end{center}
+The rules do \emph{not} compute $\hat X_E$. For a Gibbs measure one can expand the clause weights in their own Walsh basis and obtain $\hat X_E$ as a
+second layer of diagrams (a high-temperature expansion with the disorder average done exactly), but that series is formal and does not converge near
+the clustering point; the cavity method is its resummation over trees and remains the working tool. Nor do they give running times: the barrier of a
+Gibbs measure enters only through its Landau coefficients, i.e.\ through specific $\hat X_E$. Loop and fixed-count corrections are estimated, not
+computed.

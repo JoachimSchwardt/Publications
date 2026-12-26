@@ -9,61 +9,57 @@ the pictures through examples; the systematic classification and the proofs foll
 
 \subsection{The diagram dictionary}
 A choice $E$ with odd set $A$ picks, in each clause $b$, a subset $e_b$. Drop the clauses with $e_b=\emptyset$. What remains
-is a collection of hyperedges of size $1$, $2$ or $3$ on the variables, and on a tree it is a forest. We draw it with the
-following conventions (\cref{fig:dictionary}):
+is a collection of hyperedges of size $1$, $2$ or $3$ on the variables, and on a tree it is a forest. We draw it in the
+\emph{reduced notation} of \cref{sec:drawing}, which leaves out the variable nodes (\cref{fig:dictionary}; \cref{fig:gallery} shows
+explicit clause sets in both notations side by side):
 \begin{itemize}
-\item a \textbf{charge} (a variable in $A$) is a filled dot;
-\item an \textbf{internal variable} (picked an even number of times) is an open circle, drawn only where lines meet;
-\item a clause with $\abs{e_b}=2$ is a step along a \textbf{line}; a line of $L$ such clauses is a thick line labelled $L$ and
-carries the weight $c_2^L$; its sign monomial is the product of the pair signs $\sigma$ along it;
-\item a clause with $\abs{e_b}=3$ is a \textbf{triple vertex}, a square labelled $3$ with three lines attached; weight $c_3$,
-sign monomial $J_b$;
-\item a clause with $\abs{e_b}=1$ is a \textbf{cap}, a square labelled $1$ at the end of a line; weight $c_1$, sign monomial
-$s_b^v$.
+\item every clause is a small circle with three legs, one per variable; a picked membership is a thick leg, an unpicked one a short
+dotted leg ending in the void;
+\item a clause with $\abs{e_b}=2$ (blue) is a step along a \textbf{line}; a line of $L$ such clauses is drawn as one thick line labelled $L$
+and carries the weight $c_2^L$; its sign monomial is the product of the pair signs $\sigma$ along it;
+\item a clause with $\abs{e_b}=3$ (orange) is a \textbf{parity vertex} (triple vertex) with three thick legs; weight $c_3$, sign monomial $J_b$;
+\item a clause with $\abs{e_b}=1$ (green) is a \textbf{cap}, one thick leg and two dotted ones; weight $c_1$, sign monomial $s_b^v$;
+\item a variable picked once is a \textbf{free end} of a thick line, a variable picked twice an interior point of a line, and a variable
+picked three or more times a point where that many lines meet (a \textbf{junction}).
 \end{itemize}
 The \emph{signal weight} of a shape is
 \begin{equation}
  c_E=c_1^{\#\text{caps}}\;c_2^{\#\text{line clauses}}\;c_3^{\#\text{triple vertices}},
 \end{equation}
-and the \emph{odd-set condition} says: the charges are exactly the variables of odd degree. A line passing through a
-variable gives it degree $2$, a line ending at it degree $1$.
+and the \emph{odd-set condition} says: the charges are exactly the variables of odd degree, i.e.\ the free ends and the junctions where
+an odd number of lines meet. A line passing through a variable gives it degree $2$, a line ending at it degree $1$.
 
-\begin{figure}[t]\centering
+\begin{figure}[t]\centering\small
 \begin{tabular}{ccccc}
 \begin{tikzpicture}
- \node[chg] (a) at (0,0) {}; \node[chg] (b) at (2,0) {};
- \draw[sline] (a)--node[lbl,above]{$L$}(b);
+ \draw[pk] (0,0)--node[lbl,above]{$L$}(1.8,0);
 \end{tikzpicture}
 &
 \begin{tikzpicture}
- \node[sv] (t) at (0,0) {3};
- \node[chg] (a) at (-1.2,0.7) {}; \node[chg] (b) at (1.2,0.7) {}; \node[chg] (c) at (0,-1.2) {};
- \draw[sline] (t)--node[lbl,above]{$L_1$}(a); \draw[sline] (t)--node[lbl,above]{$L_2$}(b); \draw[sline] (t)--node[lbl,right]{$L_3$}(c);
+ \node[cC] (t) at (0,0) {};
+ \draw[pk] (t)--node[lbl,auto]{$L_1$}++(150:1.2); \draw[pk] (t)--node[lbl,auto]{$L_2$}++(30:1.2);
+ \draw[pk] (t)--node[lbl,right]{$L_3$}++(-90:1.1);
 \end{tikzpicture}
 &
 \begin{tikzpicture}
- \node[sv] (a) at (0,0) {1}; \node[chg] (b) at (2,0) {};
- \draw[sline] (a)--node[lbl,above]{$L$}(b);
+ \node[cA] (c) at (0,0) {}; \draw[pk] (c)--node[lbl,above]{$L$}(1.8,0); \stubs{c}{135,225}
 \end{tikzpicture}
 &
 \begin{tikzpicture}
- \node[sv] (a) at (0,0) {1}; \node[sv] (b) at (2,0) {1};
- \draw[sline] (a)--node[lbl,above]{$L$}(b);
+ \node[cA] (c) at (0,0) {}; \node[cA] (d) at (1.8,0) {}; \draw[pk] (c)--node[lbl,above]{$L$}(d); \stubs{c}{135,225}\stubs{d}{45,-45}
 \end{tikzpicture}
 &
 \begin{tikzpicture}
- \node[sv] (t) at (0,0) {3};
- \node[sv] (a) at (-1.2,0.7) {1}; \node[sv] (b) at (1.2,0.7) {1}; \node[chg] (c) at (0,-1.2) {};
- \draw[sline] (t)--(a); \draw[sline] (t)--(b); \draw[sline] (t)--node[lbl,right]{$L$}(c);
+ \node[cC] (t) at (0,0) {}; \node[cA] (a) at (-1.1,0.7) {}; \node[cA] (b) at (1.1,0.7) {};
+ \draw[pk] (t)--(a); \draw[pk] (t)--(b); \draw[pk] (t)--node[lbl,right]{$L$}(0,-1.1); \stubs{a}{120,200}\stubs{b}{60,-20}
 \end{tikzpicture}
 \\[2pt]
-\small pair path & \small spider & \small field line & \small closed capped line & \small Y-cap\\
-\small $c_2^L$, $\abs A=2$ & \small $c_3c_2^{L_1+L_2+L_3}$, $\abs A=3$ & \small $c_1c_2^L$, $\abs A=1$ & \small $c_1^2c_2^L$, $\abs A=0$ &
-\small $c_1^2c_3c_2^{\sum L}$, $\abs A=1$
+pair path & tripod & field line & closed capped line & Y-cap\\
+$c_2^L$, $\abs A=2$ & $c_3c_2^{L_1+L_2+L_3}$, $\abs A=3$ & $c_1c_2^L$, $\abs A=1$ & $c_1^2c_2^L$, $\abs A=0$ & $c_1^2c_3c_2^{\sum L}$, $\abs A=1$
 \end{tabular}
-\caption{The five basic signal shapes. Filled dots: charges; squares: single clauses with $\abs{e_b}=1$ (cap) or $3$ (triple
-vertex); thick lines: chains of clauses with $\abs{e_b}=2$, each contributing $c_2$. The first two survive on the zero-field
-line; the last three need $c_1\ne0$.}\label{fig:dictionary}
+\caption{The five basic signal shapes in reduced notation. Circles: clauses, coloured by their factor (green $c_1$, blue $c_2$, orange $c_3$);
+thick lines labelled $L$: chains of $L$ blue clauses (unlabelled: $L=0$); dotted legs: unpicked variables, ending in the void; free ends of thick
+lines: charges. The first two survive on the zero-field line; the last three need $c_1\ne0$.}\label{fig:dictionary}
 \end{figure}
 
 \subsection{Example 1: the pair path and \texorpdfstring{$\chi_2$}{chi2}}
@@ -97,19 +93,19 @@ $\Enu[X_{ij}\prod\sigma_e]=c_2^L$. Hence
 The bowl closes ($a\to0$) at the Kesten--Stigum point.
 \end{example}
 
-\subsection{Example 2: the spider and \texorpdfstring{$\chi_3$}{chi3}}
+\subsection{Example 2: the tripod and \texorpdfstring{$\chi_3$}{chi3}}
 In $\chi_3$, terms with a repeated index, $\cavg{x_ix_ix_k}$, have charge $\{k\}$; at $c_1=0$ no choice has a single odd
 vertex (Example in \cref{sec:com}), so they vanish. For distinct $i,j,k$ we need odd set $\{i,j,k\}$. Three line ends could
 meet at a variable, but then that variable would have degree $3$ and be odd itself. They can instead meet at a clause $b_0$
 whose \emph{three} variables are picked, $e_{b_0}=\partial b_0$: the triple vertex. From the three variables of $b_0$, lines
-(\enquote{legs}) of lengths $L_1,L_2,L_3\ge0$ run to $i,j,k$. This is the \emph{spider}, with weight $c_3c_2^{L_1+L_2+L_3}$ and
+(\enquote{legs}) of lengths $L_1,L_2,L_3\ge0$ run to $i,j,k$. This is the \emph{tripod}, with weight $c_3c_2^{L_1+L_2+L_3}$ and
 monomial $J_{b_0}\prod_{\mathrm{legs}}\sigma_e$. If the three paths from $i,j,k$ meet at a variable instead of a clause, there is no
-spider and the planted average vanishes.
+tripod and the planted average vanishes.
 
 \begin{example}[posterior]
 At zero cavity fields the connected three-point function of the literal values of a posterior clause is
 $\kappa_3=\varphi_3-3\varphi_1\varphi_2+2\varphi_1^3=c_3$. Along each leg the response factor is $c_2\sigma$ per clause as before,
-and converting the three literal values to physical spins gives $J_{b_0}$. So the measure side of the spider is
+and converting the three literal values to physical spins gives $J_{b_0}$. So the measure side of the tripod is
 $c_3\,c_2^{L_1+L_2+L_3}$ and the shape contributes $c_3^2(c_2^2)^{\sum L}$. Per variable there are $6\alpha$ ordered triples of
 distinct variables in one clause ($3!$ orderings of each of the $\alpha N$ clauses, divided by $N$), and each leg of length $L$
 comes with $(6\alpha)^L$ continuations:
@@ -155,7 +151,7 @@ susceptibilities on the zero-field line are:
 cumulant & index pattern & charge & shapes\\\midrule
 $\chi_1=\qp$ & $i$ & $\{i\}$ & none: $\qp=0$\\
 $\chi_2$ & $ii$ / $ij$ & $\emptyset$ / $\{i,j\}$ & empty / pair path\\
-$\chi_3$ & $iii$, $iij$ / $ijk$ & $\{i\}$, $\{j\}$ / $\{i,j,k\}$ & none / spider\\
+$\chi_3$ & $iii$, $iij$ / $ijk$ & $\{i\}$, $\{j\}$ / $\{i,j,k\}$ & none / tripod\\
 $\chi_4$ & $iiii$, $iijj$ & $\emptyset$ & empty\\
  & $iiij$, $iijk$ & $\{i,j\}$, $\{j,k\}$ & pair path\\
  & $ijkl$ & $\{i,j,k,l\}$ & (a) two pair paths, (b) four lines at a variable, (c) two triples joined by a line\\\bottomrule

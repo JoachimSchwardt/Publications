@@ -77,5 +77,27 @@
   sline/.style={line width=1.4pt},
   mline/.style={dashed,line width=0.8pt},
   lbl/.style={font=\scriptsize,inner sep=1pt},
-  every picture/.append style={baseline=(current bounding box.center)}
+  every picture/.append style={baseline=(current bounding box.center)},
+  % --- reduced diagram notation (no variable nodes; clauses as circles) ---
+  cA/.style={circle,draw=black,fill=green!55!black!70,inner sep=0pt,minimum size=7pt},   % clause picking 1 variable: c1
+  cB/.style={circle,draw=black,fill=blue!55!white,inner sep=0pt,minimum size=7pt},       % clause picking 2 variables: c2
+  cC/.style={circle,draw=black,fill=orange!85!white,inner sep=0pt,minimum size=7pt},     % clause picking 3 variables: c3
+  pk/.style={line width=1.3pt},                                     % picked membership / shared variable / free (external) leg
+  stub/.style={densely dotted,gray,line width=0.7pt},               % unpicked membership: a leg ending in the void
+  % --- bare notation: the reduced drawing in pure black, solid lines and open circles only, no stubs ---
+  bare/.style={cA/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=6pt},
+               cB/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=6pt},
+               cC/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=6pt},
+               pk/.style={line width=0.8pt},
+               stub/.style={draw=none}},
+  % --- explicit factor-graph notation (worked examples only) ---
+  fvx/.style={circle,draw=black,fill=black,inner sep=0pt,minimum size=6pt},        % external variable (picked an odd number of times)
+  fve/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=6pt},        % internal variable (picked an even number of times)
+  fvu/.style={circle,draw=gray,fill=gray!25,inner sep=0pt,minimum size=6pt},       % variable not picked
+  fcA/.style={rectangle,draw=black,fill=green!55!black!70,inner sep=0pt,minimum size=7pt},
+  fcB/.style={rectangle,draw=black,fill=blue!55!white,inner sep=0pt,minimum size=7pt},
+  fcC/.style={rectangle,draw=black,fill=orange!85!white,inner sep=0pt,minimum size=7pt},
+  fcO/.style={rectangle,draw=gray,fill=white,inner sep=0pt,minimum size=7pt}
 }
+% a clause circle with its unpicked memberships drawn as stubs: \stubs{node}{angle list}
+\newcommand{\stubs}[2]{\foreach \stA in {#2}{\draw[stub] (#1.\stA) -- ++(\stA:0.3);}}
